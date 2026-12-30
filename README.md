@@ -13,6 +13,10 @@
   <img src="assets/screenshot.png" alt="RexCut editor screenshot" width="900">
 </p>
 
+## ▶️ Try it live
+
+**https://anutoshray209-hue.github.io/RexCut/** — open it and start editing, nothing to install.
+
 ## Features
 
 - **Media bin** — upload video, image and audio files by click or drag & drop,
