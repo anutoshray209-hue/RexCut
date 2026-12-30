@@ -389,6 +389,112 @@
   }
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
+  /* ---------- Rex AI panel ---------- */
+  .rail-btn .rail-rexy{width:27px;height:27px;display:block}
+  .tool-page[data-page="ai"].active{display:flex;flex-direction:column;height:100%;min-height:0}
+  .ai-head{display:flex;gap:11px;align-items:center;margin:2px 0 10px}
+  .rexy-wrap{position:relative;width:66px;height:66px;flex:none}
+  .rexy-wrap svg{width:66px;height:66px;display:block;overflow:visible}
+  .rexy-bob{animation:rexyBob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
+  @keyframes rexyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .rexy-eye{transform-box:fill-box;transform-origin:50% 50%;animation:rexyBlink 4.2s infinite}
+  @keyframes rexyBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+  .rexy-tail{transform-box:fill-box;transform-origin:0% 80%;animation:rexyTail 1.8s ease-in-out infinite}
+  @keyframes rexyTail{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-9deg)}}
+  .rexy-arm-wave{transform-box:fill-box;transform-origin:15% 85%;animation:rexyWave 2.2s ease-in-out infinite}
+  @keyframes rexyWave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-24deg)}}
+  .rexy-arm-type{transform-box:fill-box;transform-origin:20% 20%}
+  .rexy-scarf-tail{transform-box:fill-box;transform-origin:20% 0%;animation:rexyScarf 2s ease-in-out infinite}
+  @keyframes rexyScarf{0%,100%{transform:rotate(0deg)}50%{transform:rotate(10deg)}}
+  .rexy-wrap.mood-thinking .rexy-bob{animation-duration:.9s}
+  .rexy-wrap.mood-coding .rexy-arm-type{animation:rexyType .28s ease-in-out infinite alternate}
+  .rexy-wrap.mood-coding .rexy-arm-wave{animation:rexyType .34s ease-in-out infinite alternate-reverse}
+  @keyframes rexyType{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(3.5px) rotate(7deg)}}
+  .rexy-wrap.mood-happy svg{animation:rexyJump .55s ease-in-out 3}
+  @keyframes rexyJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px) rotate(-2deg)}}
+  .rexy-thought{
+    position:absolute;top:-4px;right:-6px;background:#fff;border:1.5px solid var(--line);
+    border-radius:999px;padding:3px 8px;display:none;gap:3px;box-shadow:0 3px 10px rgba(9,12,20,.12);
+  }
+  .rexy-thought i{width:5px;height:5px;border-radius:50%;background:var(--cyan-dark);display:block;animation:rexyDot 1s infinite}
+  .rexy-thought i:nth-child(2){animation-delay:.18s}.rexy-thought i:nth-child(3){animation-delay:.36s}
+  @keyframes rexyDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-2.5px)}}
+  .rexy-wrap.mood-thinking .rexy-thought,.rexy-wrap.mood-coding .rexy-thought{display:flex}
+  @media (prefers-reduced-motion:reduce){
+    .rexy-bob,.rexy-eye,.rexy-tail,.rexy-arm-wave,.rexy-arm-type,.rexy-scarf-tail,
+    .rexy-wrap.mood-happy svg,.rexy-thought i{animation:none !important}
+  }
+  .ai-head-info{flex:1;min-width:0}
+  .ai-head-info b{font-size:15px;display:block}
+  .ai-head-info small{color:var(--muted);font-size:12px;line-height:1.4;display:block;margin-top:2px}
+  .ai-status{
+    display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 10px;border-radius:999px;
+    background:var(--bg);border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--muted);
+  }
+  .ai-status .dot{width:7px;height:7px;border-radius:50%;background:#b6c2ca;flex:none}
+  .ai-status.loading .dot{background:#f5a623;animation:rexyDot 1s infinite}
+  .ai-status.ready{color:var(--cyan-dark);border-color:#9fd8e4;background:#e2f8fc}
+  .ai-status.ready .dot{background:var(--green)}
+  .ai-status.error{color:#c0392b;border-color:#f0c4c0;background:#fdf0ef}
+  .ai-status.error .dot{background:var(--red)}
+  .ai-model-card{border:1.5px solid #b9e2ec;background:linear-gradient(160deg,#f2fcfe,#e8f7fb);border-radius:14px;padding:12px;margin-bottom:10px}
+  .ai-model-card b{font-size:13.5px}
+  .ai-model-card p{margin:4px 0 10px;color:var(--muted);font-size:12px;line-height:1.5}
+  .ai-model-card p code{font-size:11px;background:rgba(9,12,20,.06);padding:1px 5px;border-radius:5px;word-break:break-all}
+  .ai-progress{height:10px;background:#dcebf0;border-radius:999px;overflow:hidden;margin:8px 0 5px}
+  .ai-progress i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--cyan-soft),var(--cyan));transition:width .25s}
+  .ai-progress-label{font-size:11.5px;font-weight:700;color:var(--cyan-dark);min-height:15px}
+  .ai-byok-link{display:block;margin:8px auto 0;font-size:12px;font-weight:700;color:var(--cyan-dark);text-decoration:underline;min-height:28px}
+  .ai-byok{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+  .ai-byok .field{margin-bottom:9px}
+  .ai-byok input[type=password],.ai-byok input[type=text],.ai-byok select{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;background:#fff;color:var(--ink);
+  }
+  .ai-helpers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px}
+  .ai-helper{
+    border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 4px;
+    font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.25;min-height:44px;
+  }
+  .ai-helper:hover{border-color:var(--cyan);color:var(--cyan-dark);background:#e2f8fc}
+  .ai-helper:disabled{opacity:.5;cursor:default}
+  .ai-helper small{display:block;font-weight:600;color:var(--muted);font-size:10px;margin-top:2px}
+  #aiChat{
+    flex:1;min-height:104px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;
+    background:#f7fafb;padding:11px;display:flex;flex-direction:column;gap:9px;
+  }
+  .ai-msg{max-width:92%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+  .ai-msg.user{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}
+  .ai-msg.assistant{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+  .ai-msg.setup{align-self:stretch;max-width:100%;background:#fff;border:1.5px dashed #9fd8e4}
+  .ai-msg .ai-tag{
+    display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--cyan-dark);background:#e2f8fc;border-radius:6px;padding:2px 7px;margin-bottom:6px;
+  }
+  .ai-msg .ai-copy{
+    display:block;margin-top:7px;font-size:11px;font-weight:700;color:var(--cyan-dark);
+    min-height:24px;padding:2px 0;text-decoration:underline;
+  }
+  .ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .ai-chip{
+    background:#e6f7ee;border:1px solid #a9dfc2;color:#0a6b45;font-size:11.5px;font-weight:700;
+    border-radius:999px;padding:4px 10px;line-height:1.3;
+  }
+  .ai-chip.fail{background:#fdf0ef;border-color:#f0c4c0;color:#a93226}
+  .ai-quick{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+  .ai-quick button{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 12px;height:34px;min-height:34px;
+    font-size:12px;font-weight:700;
+  }
+  .ai-quick button:hover{border-color:var(--cyan);color:var(--cyan-dark);background:#e2f8fc}
+  .ai-input-row{display:flex;gap:8px;align-items:flex-end}
+  .ai-input-row textarea{
+    flex:1;min-width:0;border:1.5px solid var(--line);border-radius:13px;padding:10px 12px;font:inherit;
+    resize:none;background:#fff;color:var(--ink);max-height:96px;
+  }
+  .ai-input-row textarea:focus{border-color:var(--cyan);outline:none}
+  #aiSendBtn{flex:none;height:44px;padding:0 18px}
+  #aiStopBtn{flex:none;height:44px;padding:0 14px;background:#fdf0ef;border-color:#f0c4c0;color:#a93226}
+
   /* ---------- Mobile ---------- */
   @media (max-width:900px){
     #app{
@@ -409,6 +515,8 @@
     .rail-btn{min-width:58px;padding:6px 2px 4px}
     #panel{border-right:none;border-top:1px solid var(--line);display:none;max-height:216px}
     #panel.open{display:flex}
+    #panel.open.panel-ai{max-height:58dvh}
+    #aiChat{min-height:130px}
     #panelHead{padding:10px 14px 4px}
     #panelClose{display:grid}
     #panelBody{padding:2px 14px 14px}
@@ -458,6 +566,9 @@
 
   <!-- Tool rail -->
   <nav id="rail" aria-label="Editor tools">
+    <button type="button" class="rail-btn" data-tool="ai">
+      <svg class="rail-rexy" viewBox="0 0 60 56" aria-hidden="true"><polygon points="16,12 9,2 26,8" fill="#0077c8"/><polygon points="30,8 27,0 40,6" fill="#0077c8"/><circle cx="28" cy="29" r="22" fill="#00b8d8"/><ellipse cx="44" cy="37" rx="13" ry="9" fill="#8becfc"/><circle cx="51" cy="33" r="1.6" fill="#0b4a5e"/><path d="M36 42 Q45 47 53 41" fill="none" stroke="#0b4a5e" stroke-width="2" stroke-linecap="round"/><polygon points="42,43.5 46,43.5 44,48.5" fill="#ffffff"/><g class="rexy-eye"><circle cx="23" cy="25" r="5" fill="#090c14"/><circle cx="24.8" cy="23" r="1.7" fill="#ffffff"/></g><circle cx="13" cy="36" r="4" fill="#ff9db1" opacity="0.6"/></svg>AI
+    </button>
     <button type="button" class="rail-btn active" data-tool="media">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5.5-5.5 3 3L17 11l3 3.5"/></svg>Media
     </button>
@@ -496,6 +607,109 @@
       </button>
     </div>
     <div id="panelBody">
+
+      <!-- REX AI -->
+      <section class="tool-page" data-page="ai">
+        <div class="ai-head">
+          <div class="rexy-wrap mood-idle" id="rexyPet" role="img" aria-label="Rexy, the RexCut AI pet">
+            <svg viewBox="0 0 120 112" aria-hidden="true">
+              <defs>
+                <linearGradient id="rexyGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#37dcf2"/><stop offset="1" stop-color="#0090d8"/>
+                </linearGradient>
+              </defs>
+              <g class="rexy-bob">
+                <path class="rexy-tail" d="M80 86 Q110 90 105 64 Q102 50 91 56 Q101 72 82 77 Z" fill="#0097ab"/>
+                <ellipse cx="39" cy="104" rx="11" ry="5.5" fill="#0097ab"/>
+                <ellipse cx="73" cy="104" rx="11" ry="5.5" fill="#0097ab"/>
+                <ellipse cx="56" cy="82" rx="29" ry="24" fill="url(#rexyGrad)"/>
+                <ellipse cx="56" cy="88" rx="16" ry="14" fill="#dff7fc"/>
+                <g class="rexy-arm-wave"><ellipse cx="21" cy="56" rx="7" ry="14" transform="rotate(28 21 56)" fill="url(#rexyGrad)"/></g>
+                <polygon points="33,21 24,7 44,14" fill="#0077c8"/>
+                <polygon points="50,14 45,1 61,10" fill="#0077c8"/>
+                <polygon points="67,16 68,4 78,16" fill="#0077c8"/>
+                <circle cx="54" cy="42" r="29" fill="url(#rexyGrad)"/>
+                <ellipse cx="76" cy="52" rx="17" ry="12" fill="#8becfc"/>
+                <circle cx="86" cy="47" r="1.9" fill="#0b4a5e"/>
+                <path d="M65 58 Q77 65 88 57" fill="none" stroke="#0b4a5e" stroke-width="2.4" stroke-linecap="round"/>
+                <polygon points="73,60.5 78,60.5 75.5,67" fill="#ffffff"/>
+                <g class="rexy-eye"><circle cx="47" cy="36" r="6.6" fill="#090c14"/><circle cx="49.4" cy="33.4" r="2.2" fill="#ffffff"/></g>
+                <circle cx="35" cy="50" r="5.2" fill="#ff9db1" opacity="0.6"/>
+                <path d="M29 63 Q54 76 81 63 L81 72 Q54 85 29 72 Z" fill="#ff8a3c"/>
+                <path class="rexy-scarf-tail" d="M73 70 L86 69 L84 89 L71 84 Z" fill="#f97316"/>
+                <rect x="37" y="87" width="38" height="25" rx="3.5" fill="#17202e"/>
+                <rect x="40.5" y="90.5" width="31" height="18" rx="2" fill="#0b2b3a"/>
+                <text x="56" y="103.5" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" text-anchor="middle" fill="#00cae0">&lt;/&gt;</text>
+                <g class="rexy-arm-type"><ellipse cx="82" cy="84" rx="12" ry="6" transform="rotate(-18 82 84)" fill="url(#rexyGrad)"/></g>
+              </g>
+            </svg>
+            <div class="rexy-thought" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="ai-head-info">
+            <b>Rex AI</b>
+            <small>Rexy tumhari timeline sach me edit karta hai — bolo, ho jayega.</small>
+            <span class="ai-status" id="aiStatus"><span class="dot"></span><span id="aiStatusText">No model loaded</span></span>
+          </div>
+        </div>
+
+        <div class="ai-model-card" id="aiModelCard">
+          <b>RexCoder Mini 0.5B</b>
+          <p>Ek chhota AI model jo <b>tumhare device par</b> chalta hai — free, private, koi API key nahi.
+             Pehli baar Hugging Face se download (<code>onnx-community/Qwen2.5-Coder-0.5B-Instruct</code>), phir cache me rahega.
+             <span id="aiDeviceInfo"></span></p>
+          <button type="button" class="btn btn-cyan btn-block" id="aiLoadBtn">Download Rex AI (~570 MB, one time)</button>
+          <div id="aiProgressWrap" hidden>
+            <div class="ai-progress"><i id="aiProgressBar"></i></div>
+            <div class="ai-progress-label" id="aiProgressLabel">Preparing…</div>
+          </div>
+          <button type="button" class="ai-byok-link" id="aiByokToggle">Use your own API key instead</button>
+        </div>
+
+        <div class="ai-byok" id="aiByok" hidden>
+          <div class="field">
+            <label for="aiProvider">Provider</label>
+            <select id="aiProvider">
+              <option value="claude">Claude (Anthropic)</option>
+              <option value="openai">OpenAI</option>
+              <option value="gemini">Gemini (Google)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aiApiKey">API key <span class="val">this tab only</span></label>
+            <input type="password" id="aiApiKey" placeholder="Paste your key…" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="aiApiModel">Model</label>
+            <input type="text" id="aiApiModel" value="claude-sonnet-4-5" autocomplete="off" />
+          </div>
+          <button type="button" class="btn btn-dark btn-block" id="aiByokConnect">Connect API key</button>
+          <p class="hint" style="margin:8px 0 0">Key sirf is tab ki memory me rehti hai — kahin save ya bheji nahi jati, sirf provider ko request ke saath jati hai.</p>
+        </div>
+
+        <div class="ai-helpers">
+          <button type="button" class="ai-helper" id="aiAutoCapBtn">Auto captions<small>Whisper tiny · speech to text</small></button>
+          <button type="button" class="ai-helper" id="aiHookBtn">Hook ideas<small>5 opening lines</small></button>
+          <button type="button" class="ai-helper" id="aiCaptionBtn">Caption + hashtags<small>ready to post</small></button>
+        </div>
+
+        <div id="aiChat" aria-live="polite"></div>
+
+        <div class="ai-quick" id="aiQuickRow">
+          <button type="button" data-aiquick="9:16 karo">9:16 karo</button>
+          <button type="button" data-aiquick="Glitch effect lagao">Glitch effect</button>
+          <button type="button" data-aiquick="Text add karo HELLO 🔥">Text: HELLO 🔥</button>
+          <button type="button" data-aiquick="Phonk music lagao">Phonk music</button>
+          <button type="button" data-aiquick="Fire sticker lagao">Fire sticker</button>
+          <button type="button" data-aiquick="Export karo">Export karo</button>
+        </div>
+
+        <div class="ai-input-row">
+          <textarea id="aiInput" rows="2" placeholder="Bolo Rexy ko… jaise: reel bana do, neon effect + phonk music lagao" aria-label="Message Rex AI"></textarea>
+          <button type="button" class="btn" id="aiStopBtn" hidden>Stop</button>
+          <button type="button" class="btn btn-cyan" id="aiSendBtn">Send</button>
+        </div>
+        <p class="hint" style="margin:7px 0 0">Quick commands bina model ke chalte hain. Baaki sawalon ke liye model ya API key — Rexy nakli jawab nahi deta.</p>
+      </section>
 
       <!-- MEDIA -->
       <section class="tool-page active" data-page="media">
@@ -929,7 +1143,7 @@ function restore(snap) {
   const s = JSON.parse(snap);
   state.aspect = s.aspect; state.filter = s.filter;
   state.main = s.main; state.texts = s.texts; state.audios = s.audios;
-  state.main.forEach(c => { if (!c.effect) c.effect = "none"; if (c.fxIntensity == null) c.fxIntensity = 60; if (c.fxHue == null) c.fxHue = 0; if (c.fxSat == null) c.fxSat = 1; });
+  state.main.forEach(c => { if (!c.effect) c.effect = "none"; if (c.fxIntensity == null) c.fxIntensity = 60; if (c.fxHue == null) c.fxHue = 0; if (c.fxSat == null) c.fxSat = 1; if (c.speed == null) c.speed = 1; });
   state.selected = null;
   state.playhead = clamp(state.playhead, 0, totalDuration());
   applyAspect(false);
@@ -1189,7 +1403,7 @@ function addMainClip(item, silent) {
     duration: item.type === "image" ? 4 : item.duration,
     sourceDuration: item.type === "image" ? 60 : item.duration,
     fadeIn: 0, fadeOut: 0, kenBurns: false, trans: "none", transDur: 0.5,
-    effect: "none", fxIntensity: 60, fxHue: 0, fxSat: 1
+    effect: "none", fxIntensity: 60, fxHue: 0, fxSat: 1, speed: 1
   };
   state.main.push(clip);
   state.selected = { kind: "main", id: clip.id };
@@ -1254,7 +1468,7 @@ function drawMainClip(c, w, h, clip, local, extraAlpha, offsetX, opts) {
     ? (baseFilter === "none" ? opts.filterExtra : baseFilter + " " + opts.filterExtra)
     : baseFilter;
   if (item.type === "sample") {
-    drawSampleScene(sampleCtx, sampleCanvas.width, sampleCanvas.height, item.sample, clip.offset + local);
+    drawSampleScene(sampleCtx, sampleCanvas.width, sampleCanvas.height, item.sample, clip.offset + local * (clip.speed || 1));
     drawCover(c, sampleCanvas, sampleCanvas.width, sampleCanvas.height, w, h, scale, offsetX, opts.offsetY);
   } else if (item.type === "video") {
     if (item.el && item.el.readyState >= 2)
@@ -1706,7 +1920,8 @@ function syncMedia(force) {
     if (item.type === "video") {
       const isCur = cur && cur.clip.mediaId === item.id;
       if (isCur) {
-        const target = cur.clip.offset + cur.local;
+        const target = cur.clip.offset + cur.local * (cur.clip.speed || 1);
+        try { item.el.playbackRate = cur.clip.speed || 1; } catch (e) {}
         if (force || Math.abs(item.el.currentTime - target) > 0.45 ||
             (!state.playing && Math.abs(item.el.currentTime - target) > 0.06 && !item.el.seeking)) {
           try { item.el.currentTime = clamp(target, 0, Math.max(0, (item.duration || target) - 0.01)); } catch (e) {}
@@ -1818,6 +2033,7 @@ function clipEl(kind, clip, start) {
     if (clip.fadeOut > 0) fx.push("fade out");
     if (clip.kenBurns) fx.push("zoom");
     if (clip.effect && clip.effect !== "none") fx.push(FX_LABELS[clip.effect] || clip.effect);
+    if (clip.speed && clip.speed !== 1) fx.push(clip.speed + "x speed");
     if (fx.length) sub += " · " + fx.join(" · ");
   } else if (kind === "text") {
     label = (clip.kind === "caption" ? "💬 " : clip.kind === "sticker" ? "" : "T ") + clip.text;
@@ -2006,7 +2222,7 @@ function renderBin() {
 
 /* ---------------- tools / panels ---------------- */
 const TOOL_TITLES = {
-  media: "Media", templates: "Templates", elements: "Elements", audio: "Audio",
+  ai: "Rex AI", media: "Media", templates: "Templates", elements: "Elements", audio: "Audio",
   text: "Text", captions: "Captions", effects: "Effects",
   transitions: "Transitions", filters: "Filters"
 };
@@ -2017,6 +2233,7 @@ function setTool(tool) {
   $("#panelTitle").textContent = tool === "elements" && typeof STICKERS !== "undefined"
     ? "Elements · " + STICKERS.length.toLocaleString() + " stickers"
     : (TOOL_TITLES[tool] || tool);
+  $("#panel").classList.toggle("panel-ai", tool === "ai");
   if (window.innerWidth <= 900) $("#panel").classList.add("open");
   syncPanelControls();
 }
@@ -3223,12 +3440,14 @@ function onClipPointerMove(e) {
       dragState.newStart = newStart;
     }
   } else if (dragState.mode === "trim-right") {
-    const maxDur = clip.sourceDuration - (clip.offset || 0);
+    const spd = dragState.kind === "main" ? (clip.speed || 1) : 1;
+    const maxDur = (clip.sourceDuration - (clip.offset || 0)) / spd;
     const newDur = clamp(dragState.origDuration + dt, 0.3, Math.max(0.3, maxDur));
     el.style.width = Math.max(14, newDur * state.pps - 2) + "px";
     dragState.newDuration = newDur;
   } else if (dragState.mode === "trim-left") {
-    const maxBack = dragState.kind === "text" ? dragState.origStart : (clip.offset || 0);
+    const spdL = dragState.kind === "main" ? (clip.speed || 1) : 1;
+    const maxBack = dragState.kind === "text" ? dragState.origStart : (clip.offset || 0) / spdL;
     const shift = clamp(dt, -maxBack, dragState.origDuration - 0.3);
     el.style.left = ((dragState.origStart + shift) * state.pps) + "px";
     el.style.width = Math.max(14, (dragState.origDuration - shift) * state.pps - 2) + "px";
@@ -3264,7 +3483,8 @@ function onClipPointerUp(e) {
     clip.duration = d.newDuration;
   } else if (d.mode === "trim-left" && d.shift != null) {
     clip.duration = d.origDuration - d.shift;
-    if (d.kind === "main" || d.kind === "audio") clip.offset = Math.max(0, d.origOffset + d.shift);
+    if (d.kind === "main") clip.offset = Math.max(0, d.origOffset + d.shift * (clip.speed || 1));
+    else if (d.kind === "audio") clip.offset = Math.max(0, d.origOffset + d.shift);
     else clip.start = Math.max(0, d.origStart + d.shift);
   }
   state.playhead = clamp(state.playhead, 0, totalDuration());
@@ -3333,7 +3553,7 @@ function splitAtPlayhead() {
   const c = cur.clip;
   const right = Object.assign({}, c, {
     id: uid(),
-    offset: c.offset + cur.local,
+    offset: c.offset + cur.local * (c.speed || 1),
     duration: c.duration - cur.local,
     fadeIn: 0, trans: "none"
   });
@@ -3575,6 +3795,890 @@ $("#exportCancelBtn").addEventListener("click", () => {
   setPlaying(false);
   finishExport(true);
 });
+
+
+/* ============================================================
+   Rex AI — real AI editing assistant (RexCode's RexCoder Mini).
+   - Quick commands: deterministic parser, executes instantly,
+     honestly labelled, works with no model downloaded.
+   - Open-ended help: RexCoder Mini 0.5B running on-device via
+     Transformers.js from Hugging Face, or the user's own API
+     key (Claude / OpenAI / Gemini). No canned replies: with no
+     model and no key, Rexy shows the setup card instead.
+   - The model edits for real: ACTION lines in its reply are
+     parsed and executed on the timeline, shown as chips.
+   - Auto captions: Whisper tiny transcribes clip audio into
+     caption overlays with timestamps.
+   ============================================================ */
+const AI_TJS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.3.3/dist/transformers.min.js";
+const AI_MODEL_ID = "onnx-community/Qwen2.5-Coder-0.5B-Instruct";
+const AI_WHISPER_ID = "onnx-community/whisper-tiny.en";
+const ai = {
+  lib: null, gen: null, whisper: null,
+  modelState: "none", // none | loading | ready | error
+  provider: "local", apiKey: "", apiModel: "",
+  device: "wasm", busy: false, stopper: null, abort: null,
+  history: [], moodTimer: null
+};
+const AI_PROVIDER_DEFAULTS = { claude: "claude-sonnet-4-5", openai: "gpt-4o-mini", gemini: "gemini-2.5-flash" };
+const AI_PROVIDER_NAMES = { claude: "Claude", openai: "OpenAI", gemini: "Gemini" };
+
+function aiSetMood(mood, revertMs) {
+  const pet = $("#rexyPet");
+  if (!pet) return;
+  pet.className = "rexy-wrap mood-" + mood;
+  clearTimeout(ai.moodTimer);
+  if (revertMs) ai.moodTimer = setTimeout(() => { pet.className = "rexy-wrap mood-idle"; }, revertMs);
+}
+function aiSetStatus(kind, text) {
+  const pill = $("#aiStatus");
+  pill.className = "ai-status" + (kind ? " " + kind : "");
+  $("#aiStatusText").textContent = text;
+}
+function aiScrollChat() {
+  const chat = $("#aiChat");
+  chat.scrollTop = chat.scrollHeight;
+}
+function aiAddMsg(role, text, opts) {
+  opts = opts || {};
+  const chat = $("#aiChat");
+  const el = document.createElement("div");
+  el.className = "ai-msg " + role;
+  if (opts.tag) {
+    const tag = document.createElement("span");
+    tag.className = "ai-tag";
+    tag.textContent = opts.tag;
+    el.appendChild(tag);
+  }
+  const body = document.createElement("div");
+  body.className = "ai-msg-body";
+  body.textContent = text || "";
+  el.appendChild(body);
+  const chips = document.createElement("div");
+  chips.className = "ai-chips";
+  el.appendChild(chips);
+  if (opts.copy) {
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "ai-copy";
+    copy.textContent = "Copy";
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(body.textContent); copy.textContent = "Copied ✓"; }
+      catch (e) { toast("Copy failed — select the text manually"); }
+      setTimeout(() => { copy.textContent = "Copy"; }, 1600);
+    });
+    el.appendChild(copy);
+  }
+  if (opts.actionBtn) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-cyan btn-block";
+    b.style.marginTop = "9px";
+    b.textContent = opts.actionBtn.label;
+    b.addEventListener("click", opts.actionBtn.onClick);
+    el.appendChild(b);
+  }
+  chat.appendChild(el);
+  aiScrollChat();
+  return { el, body, chips };
+}
+function aiShowChips(msg, chips) {
+  for (const c of chips) {
+    const s = document.createElement("span");
+    s.className = "ai-chip" + (c.ok ? "" : " fail");
+    s.textContent = (c.ok ? "✓ " : "⚠ ") + c.label;
+    msg.chips.appendChild(s);
+  }
+  aiScrollChat();
+}
+function aiProjectContext() {
+  const clips = state.main.map((c, i) =>
+    (i + 1) + ". " + c.name + " (" + fmtDur(c.duration) +
+    (c.effect && c.effect !== "none" ? ", effect " + (FX_LABELS[c.effect] || c.effect) : "") +
+    (c.speed && c.speed !== 1 ? ", " + c.speed + "x" : "") + ")").join("; ") || "none yet";
+  return "Project \"" + ($("#projectName").value || "Untitled") + "\", aspect " + state.aspect +
+    ", filter " + state.filter + ", total " + fmtDur(totalDuration()) +
+    ", playhead " + fmtTime(state.playhead) + ". Video clips: " + clips +
+    ". Text/caption overlays: " + state.texts.length + ". Audio clips: " +
+    (state.audios.map(a => a.name).join(", ") || "none") + ".";
+}
+
+/* ---------- model loading (Transformers.js + Hugging Face) ---------- */
+async function aiLoadLib() {
+  if (ai.lib) return ai.lib;
+  ai.lib = await import(AI_TJS_URL);
+  if (ai.lib.env) ai.lib.env.allowLocalModels = false;
+  return ai.lib;
+}
+async function aiDetectDevice() {
+  try {
+    if (navigator.gpu && await navigator.gpu.requestAdapter()) {
+      ai.device = "webgpu";
+      $("#aiDeviceInfo").textContent = "WebGPU available hai — fast chalega.";
+      return;
+    }
+  } catch (e) { /* fall through to WASM */ }
+  ai.device = "wasm";
+  $("#aiDeviceInfo").textContent = "WebGPU nahi mila — WASM mode chalega (thoda slow, par chalega).";
+}
+function aiProgressHandler(labelEl, barEl, prefix) {
+  const files = {};
+  return p => {
+    if (!p || !p.file) return;
+    if (p.status === "progress") files[p.file] = { loaded: p.loaded || 0, total: p.total || 0 };
+    else if (p.status === "done" && files[p.file]) files[p.file].loaded = files[p.file].total;
+    else return;
+    let loaded = 0, total = 0;
+    for (const f of Object.values(files)) { loaded += f.loaded; total += f.total; }
+    const pct = total ? Math.min(100, Math.round(loaded / total * 100)) : 0;
+    if (barEl) barEl.style.width = pct + "%";
+    if (labelEl) labelEl.textContent = prefix + " " + pct + "% (" +
+      Math.round(loaded / 1048576) + " MB / " + Math.round(total / 1048576) + " MB) — " + p.file.split("/").pop();
+  };
+}
+function aiRefreshModelCard() {
+  const btn = $("#aiLoadBtn");
+  if (ai.modelState === "loading") { btn.disabled = true; btn.textContent = "Downloading Rex AI…"; }
+  else if (ai.modelState === "ready") {
+    btn.disabled = ai.provider === "local";
+    btn.textContent = ai.provider === "local"
+      ? "Rex AI ready ✓ — RexCoder Mini loaded"
+      : "Use RexCoder Mini instead (already downloaded)";
+  } else if (ai.modelState === "error") { btn.disabled = false; btn.textContent = "Retry download (~570 MB)"; }
+  else { btn.disabled = false; btn.textContent = "Download Rex AI (~570 MB, one time)"; }
+}
+async function aiLoadModel() {
+  if (ai.modelState === "loading") return;
+  if (ai.modelState === "ready") { // switch back from BYOK
+    ai.provider = "local";
+    aiSetStatus("ready", "RexCoder Mini ready · " + ai.device.toUpperCase());
+    aiRefreshModelCard();
+    return;
+  }
+  ai.modelState = "loading";
+  aiRefreshModelCard();
+  aiSetStatus("loading", "Downloading RexCoder Mini…");
+  aiSetMood("coding");
+  $("#aiProgressWrap").hidden = false;
+  const bar = $("#aiProgressBar"), label = $("#aiProgressLabel");
+  bar.style.width = "0%";
+  label.textContent = "Transformers.js load ho raha hai…";
+  try {
+    const lib = await aiLoadLib();
+    await aiDetectDevice();
+    label.textContent = "Model download shuru… (" + ai.device.toUpperCase() + ")";
+    ai.gen = await lib.pipeline("text-generation", AI_MODEL_ID, {
+      device: ai.device,
+      dtype: ai.device === "webgpu" ? "q4f16" : "q8",
+      progress_callback: aiProgressHandler(label, bar, "Downloading")
+    });
+    ai.modelState = "ready";
+    ai.provider = "local";
+    bar.style.width = "100%";
+    label.textContent = "Download complete — cache me save ho gaya, agli baar turant load hoga.";
+    aiSetStatus("ready", "RexCoder Mini ready · " + ai.device.toUpperCase());
+    aiSetMood("happy", 2200);
+    aiAddMsg("assistant", "Rex AI ready hai! 🦖 Ab kuch bhi bolo — \"reel ko viral bana do\", \"hook ideas do\", \"edit plan banao\" — main timeline sach me edit karunga.", { tag: "RexCoder Mini · on-device" });
+  } catch (e) {
+    ai.modelState = "error";
+    aiSetStatus("error", "Model load failed");
+    label.textContent = "Error: " + (e && e.message ? e.message : e);
+    aiSetMood("idle");
+    aiAddMsg("assistant", "Model download/load fail ho gaya: " + (e && e.message ? e.message : e) +
+      "\nInternet check karke Retry dabao, ya apni API key laga lo. Quick commands abhi bhi chalte hain.", { tag: "Error" });
+  }
+  aiRefreshModelCard();
+}
+
+/* ---------- action execution: the assistant really edits ---------- */
+function aiEnsureClip() {
+  if (state.main.length) return null;
+  const sample = mediaBin.get("sample-waves");
+  if (!sample) return null;
+  pushHistory();
+  addMainClip(sample, true);
+  refreshAll();
+  return "Added sample clip “Neon Waves”";
+}
+const AI_NEEDS_CLIP = new Set(["add_text", "add_caption", "apply_effect", "add_sticker", "add_music", "add_sfx", "clear_effects", "transition"]);
+function aiFindPreset(name) {
+  if (!name) return null;
+  const q = String(name).toLowerCase().trim();
+  let pr = FX_PRESETS.find(p => p.name.toLowerCase() === q);
+  if (pr) return pr;
+  pr = FX_PRESETS.find(p => p.name.toLowerCase().includes(q) || q.includes(p.name.toLowerCase()));
+  if (pr) return pr;
+  const kw = { glitch: "Glitch King", shake: "Shake Pro", neon: "Neon Nights", vhs: "VHS Memories",
+    retro: "Retro Film", mirror: "Mirror World", flash: "Flash Party", rgb: "RGB Wave",
+    grain: "Grain 35mm", blur: "Dream Blur", vignette: "Vignette Deep", zoom: "Zoom Punch Max",
+    party: "Flash Party", cinematic: "Vignette Soft", horror: "Horror Shake", earthquake: "Earthquake" };
+  for (const k of Object.keys(kw)) if (q.includes(k)) return FX_PRESETS.find(p => p.name === kw[k]);
+  return FX_PRESETS.find(p => p.effect === q) || null;
+}
+function aiTargetMain() {
+  return selectedMain() || (clipAt(state.playhead) || {}).clip || state.main[0] || null;
+}
+async function aiExecute(a) {
+  const type = a && a.type;
+  switch (type) {
+    case "set_aspect": {
+      if (!ASPECTS[a.aspect]) throw new Error("Aspect samajh nahi aaya: " + a.aspect);
+      if (state.aspect === a.aspect) return "Already " + a.aspect;
+      state.aspect = a.aspect;
+      applyAspect(true);
+      return "Set " + a.aspect;
+    }
+    case "add_sample": {
+      const kind = { waves: "sample-waves", shapes: "sample-shapes", stars: "sample-stars" }[a.sample] || "sample-waves";
+      const item = mediaBin.get(kind);
+      if (!item) throw new Error("Sample clip nahi mila");
+      addMainClip(item);
+      return "Added sample clip “" + item.name + "”";
+    }
+    case "add_text": {
+      const text = String(a.text || "").trim();
+      if (!text) throw new Error("Text khali hai");
+      const dur = clamp(Number(a.duration) || 3, 0.5, 15);
+      const total = totalDuration();
+      const start = a.start != null ? clamp(Number(a.start), 0, Math.max(0, total - 0.1))
+        : clamp(state.playhead, 0, Math.max(0, total - dur));
+      addTextClip({ kind: "text", text, start, duration: dur,
+        size: clamp(Number(a.size) || 68, 24, 140),
+        y: POS_Y[a.position] != null ? POS_Y[a.position] : 0.16, x: 0.5,
+        font: FONTS[a.font] ? a.font : "display", color: a.color || "#ffffff", bold: true });
+      seek(start + 0.01, true);
+      return "Added text “" + text + "”";
+    }
+    case "add_caption": {
+      const text = String(a.text || "").trim();
+      if (!text) throw new Error("Caption khali hai");
+      const dur = clamp(Number(a.duration) || 2.5, 0.5, 10);
+      const total = totalDuration();
+      const start = a.start != null ? clamp(Number(a.start), 0, Math.max(0, total - 0.1))
+        : clamp(state.playhead, 0, Math.max(0, total - dur));
+      addTextClip({ kind: "caption", text, start, duration: dur, size: 44, x: 0.5, y: 0.86,
+        bold: true, capStyle: CAP_STYLES[a.style] ? a.style : "classic" });
+      seek(start + 0.01, true);
+      return "Added caption “" + text + "”";
+    }
+    case "apply_filter": {
+      const name = Object.keys(FILTERS).find(f => f.toLowerCase() === String(a.filter || "").toLowerCase());
+      if (!name) throw new Error("Filter nahi mila: " + a.filter);
+      if (state.filter === name) return "Filter already " + name;
+      pushHistory();
+      state.filter = name;
+      syncPanelControls();
+      return "Applied " + name + " filter";
+    }
+    case "apply_effect": {
+      const pr = aiFindPreset(a.effect);
+      if (!pr) throw new Error("Effect nahi mila: " + a.effect);
+      applyFxPreset(pr);
+      return "Applied " + pr.name;
+    }
+    case "clear_effects": {
+      const sel = selectedMain();
+      const targets = sel ? [sel] : state.main;
+      pushHistory();
+      targets.forEach(c => { c.effect = "none"; c.fxHue = 0; c.fxSat = 1; c.fadeIn = 0; c.fadeOut = 0; c.kenBurns = false; });
+      refreshAll();
+      return "Effects cleared";
+    }
+    case "add_sticker": {
+      const emoji = String(a.emoji || "🔥");
+      addSticker(emoji, "Sticker", a.anim || "bounce");
+      return "Added sticker " + emoji;
+    }
+    case "add_music": {
+      const q = String(a.name || a.genre || "").toLowerCase();
+      const track = MUSIC_TRACKS.find(t => t.name.toLowerCase() === q) ||
+        MUSIC_TRACKS.find(t => t.genre.toLowerCase() === q) ||
+        MUSIC_TRACKS.find(t => t.name.toLowerCase().includes(q) || t.genre.toLowerCase().includes(q));
+      if (!track) throw new Error("Music nahi mila: " + (a.name || a.genre));
+      const item = await ensureGeneratedMedia("music", track);
+      const total = totalDuration();
+      addAudioClip(item, false, state.playhead < total - 0.5 ? state.playhead : 0);
+      return "Added music “" + track.name + "” (" + track.genre + ")";
+    }
+    case "add_sfx": {
+      const q = String(a.name || "").toLowerCase().replace(/[^a-z]/g, "");
+      const sfx = SFX_LIST.find(s => s.id === q || s.name.toLowerCase().replace(/[^a-z]/g, "") === q) ||
+        SFX_LIST.find(s => q.includes(s.id));
+      if (!sfx) throw new Error("Sound effect nahi mila: " + a.name);
+      const item = await ensureGeneratedMedia("sfx", sfx);
+      addAudioClip(item, false, clamp(state.playhead, 0, Math.max(0, totalDuration() - 0.5)));
+      return "Added " + sfx.name + " SFX";
+    }
+    case "split": {
+      if (!state.main.length) throw new Error("Split ke liye pehle clip add karo");
+      const before = state.main.length;
+      if (a.time != null) seek(clamp(Number(a.time), 0, totalDuration()), true);
+      splitAtPlayhead();
+      if (state.main.length === before) throw new Error("Split nahi hua — playhead clip ke beech me rakho");
+      return "Split clip at " + fmtTime(state.playhead);
+    }
+    case "trim_clip": {
+      const clip = aiTargetMain();
+      if (!clip) throw new Error("Trim ke liye clip nahi hai");
+      const spd = clip.speed || 1;
+      const maxDur = Math.max(0.3, (clip.sourceDuration - clip.offset) / spd);
+      pushHistory();
+      clip.duration = clamp(Number(a.duration) || clip.duration, 0.3, maxDur);
+      state.playhead = clamp(state.playhead, 0, totalDuration());
+      refreshAll(); syncMedia(true);
+      return "Trimmed “" + clip.name + "” to " + fmtDur(clip.duration);
+    }
+    case "delete_clip": {
+      const which = a.which || "selected";
+      if (which === "last" && state.main.length) state.selected = { kind: "main", id: state.main[state.main.length - 1].id };
+      else if (which === "first" && state.main.length) state.selected = { kind: "main", id: state.main[0].id };
+      const sel = selectedClip();
+      if (!sel) throw new Error("Delete karne ke liye pehle ek clip select karo");
+      const name = sel.name || sel.text || "clip";
+      deleteSelected();
+      return "Deleted “" + name + "”";
+    }
+    case "set_speed": {
+      const clip = aiTargetMain();
+      if (!clip) throw new Error("Speed ke liye clip nahi hai");
+      const speed = clamp(Number(a.speed) || 1, 0.25, 4);
+      pushHistory();
+      clip.duration = clamp(clip.duration * (clip.speed || 1) / speed, 0.3, 600);
+      clip.speed = speed;
+      state.playhead = clamp(state.playhead, 0, totalDuration());
+      refreshAll(); syncMedia(true);
+      return "Speed " + speed + "x on “" + clip.name + "”";
+    }
+    case "transition": {
+      const trans = ["fade", "slide", "zoom", "blur", "glitch", "none"].includes(a.transition) ? a.transition : null;
+      if (!trans) throw new Error("Transition nahi mila: " + a.transition);
+      if (state.main.length < 2) throw new Error("Transition ke liye kam se kam 2 clips chahiye");
+      const sel = selectedMain();
+      pushHistory();
+      if (sel && state.main.indexOf(sel) > 0) sel.trans = trans;
+      else state.main.forEach((c, i) => { if (i > 0) c.trans = trans; });
+      refreshAll();
+      return "Transition: " + trans;
+    }
+    case "apply_template": {
+      const q = String(a.template || "").toLowerCase();
+      const tpl = TEMPLATES.find(t => t.id === q || t.name.toLowerCase() === q) ||
+        TEMPLATES.find(t => t.name.toLowerCase().includes(q) || q.includes(t.id));
+      if (!tpl) throw new Error("Template nahi mila: " + a.template);
+      applyTemplate(tpl);
+      return "Applied template " + tpl.name;
+    }
+    case "play": setPlaying(true); return "Playing";
+    case "pause": setPlaying(false); return "Paused";
+    case "undo": undo(); return "Undone";
+    case "export": {
+      if (!state.main.length) throw new Error("Export ke liye pehle clip add karo");
+      openExport();
+      startExport();
+      return "Export started";
+    }
+    default:
+      throw new Error("Unknown action: " + type);
+  }
+}
+async function aiExecuteActions(actions) {
+  const chips = [];
+  for (const a of actions.slice(0, 8)) {
+    try {
+      if (AI_NEEDS_CLIP.has(a.type)) {
+        const added = aiEnsureClip();
+        if (added) chips.push({ label: added, ok: true });
+      }
+      chips.push({ label: await aiExecute(a), ok: true });
+    } catch (e) {
+      chips.push({ label: e && e.message ? e.message : String(e), ok: false });
+    }
+  }
+  return chips;
+}
+
+/* ---------- quick commands (deterministic, no model needed) ---------- */
+function aiQuickParse(raw) {
+  const text = String(raw || "").trim();
+  const t = " " + text.toLowerCase() + " ";
+  if (!text) return null;
+  if (/\?/.test(text) || /^\s*(kya|kaise|kyun|kyu|how|what|why|kab|kaun)\b/.test(t)) return null;
+  const actions = [];
+  const has = re => re.test(t);
+
+  // text / caption with content — handled alone (content may contain other keywords)
+  const capM = text.match(/(?:caption|subtitle)\s+(?:add|lagao|likho|likh|daalo|dalo)\s*(?:karo\s*)?[:\-]?\s*(.+)/i) ||
+    text.match(/(?:add|lagao|likho)\s+(?:caption|subtitle)\s*[:\-]?\s*(.+)/i);
+  if (capM && capM[1].trim()) {
+    return [{ type: "add_caption", text: capM[1].replace(/\s+(karo|please)$/i, "").replace(/^["']|["']$/g, "").trim() }];
+  }
+  const txtM = text.match(/(?:text|title|heading)\s+(?:add|lagao|likho|likh|daalo|dalo)\s*(?:karo\s*)?[:\-]?\s*(.+)/i) ||
+    text.match(/(?:add|lagao|likho|write)\s+(?:text|title|heading)\s*[:\-]?\s*(.+)/i);
+  if (txtM && txtM[1].trim() && !/^(karo|lagao|add)$/i.test(txtM[1].trim())) {
+    const pos = has(/\b(top|upar|uper)\b/) ? "top" : has(/\b(bottom|neeche|niche)\b/) ? "bottom" : "top";
+    const clean = txtM[1].replace(/\s+(karo|please|top|upar|bottom|neeche)$/i, "").replace(/^["']|["']$/g, "").trim();
+    if (clean) return [{ type: "add_text", text: clean, position: pos }];
+  }
+
+  // aspect
+  const ratio = t.match(/\b(9\s*[:x]\s*16|16\s*[:x]\s*9|1\s*[:x]\s*1)\b/);
+  if (ratio) actions.push({ type: "set_aspect", aspect: ratio[1].replace(/\s+/g, "").replace("x", ":") });
+  else if (has(/\b(reel|shorts|vertical|portrait)\b/) && has(/\b(bana|banao|karo|kar|size|format|chahiye)\b/) && !has(/template/))
+    actions.push({ type: "set_aspect", aspect: "9:16" });
+
+  // template
+  if (has(/template/) || has(/\b(reel hook|youtube intro|square post)\b/)) {
+    const tpl = TEMPLATES.find(x => t.includes(x.name.toLowerCase()) || t.includes(x.id));
+    if (tpl) actions.push({ type: "apply_template", template: tpl.id });
+  }
+  const hasTemplate = actions.some(a => a.type === "apply_template");
+
+  // transition (before effect so "glitch transition" is not an effect)
+  let scan = t;
+  const transM = scan.match(/\b(fade|slide|zoom|blur|glitch)\s+transition\b/) ||
+    (has(/transition/) && scan.match(/\btransition\s+(fade|slide|zoom|blur|glitch)\b/));
+  if (transM) { actions.push({ type: "transition", transition: transM[1] }); scan = scan.replace(transM[0], " "); }
+
+  // effect
+  if (has(/\b(effect|effects)\b/) && has(/\b(hatao|remove|clear|band|delete)\b/)) {
+    actions.push({ type: "clear_effects" });
+  } else {
+    const preset = FX_PRESETS.filter(p => p.effect !== "none" && scan.includes(p.name.toLowerCase()))
+      .sort((x, y) => y.name.length - x.name.length)[0];
+    if (preset) actions.push({ type: "apply_effect", effect: preset.name });
+    else if (has(/\b(effect|lagao|apply|add|karo|daalo|dalo)\b/) || text.split(/\s+/).length <= 3) {
+      const kw = ["glitch", "shake", "neon", "vhs", "retro", "mirror", "flash", "rgb", "grain", "blur", "vignette", "earthquake", "horror"];
+      const hit = kw.find(k => new RegExp("\\b" + k + "\\b").test(scan));
+      if (hit) actions.push({ type: "apply_effect", effect: hit });
+      else if (has(/\bzoom punch\b/)) actions.push({ type: "apply_effect", effect: "Zoom Punch Max" });
+    }
+  }
+
+  // filter
+  if (!hasTemplate) {
+    if (has(/filter/) && has(/\b(hatao|remove|clear|band)\b/)) actions.push({ type: "apply_filter", filter: "None" });
+    else {
+      const f = Object.keys(FILTERS).filter(x => x !== "None")
+        .find(x => new RegExp("\\b" + x.toLowerCase() + "\\b").test(scan));
+      if (f && (has(/filter/) || has(/\b(lagao|apply|karo|look)\b/)))
+        actions.push({ type: "apply_filter", filter: f });
+    }
+  }
+
+  // music
+  const trackByName = MUSIC_TRACKS.find(tr => scan.includes(tr.name.toLowerCase()));
+  const genreAlias = { lofi: "Lo-fi", "lo-fi": "Lo-fi", piano: "Sad Piano", sad: "Sad Piano" };
+  let genre = Object.keys(MUSIC_NAMES).find(g => scan.includes(g.toLowerCase()));
+  if (!genre) for (const k of Object.keys(genreAlias)) if (new RegExp("\\b" + k + "\\b").test(scan)) { genre = genreAlias[k]; break; }
+  if (trackByName && has(/\b(music|song|gaana|gana|lagao|add|play)\b/))
+    actions.push({ type: "add_music", name: trackByName.name });
+  else if (genre && has(/\b(music|song|gaana|gana|beat|lagao|add|chahiye|daalo|dalo)\b/) &&
+    !(hasTemplate && !has(/\b(music|song|gaana|gana|beat)\b/)))
+    actions.push({ type: "add_music", genre });
+
+  // sfx
+  const sfx = SFX_LIST.find(s => new RegExp("\\b" + s.id + "\\b").test(scan) ||
+    scan.includes(s.name.toLowerCase()));
+  if (sfx && has(/\b(sound|sfx|lagao|add|daalo|dalo)\b/) && !actions.some(a => a.type === "add_music"))
+    actions.push({ type: "add_sfx", name: sfx.id });
+
+  // sticker
+  const emojiM = text.match(/\p{Extended_Pictographic}/u);
+  const stickerKw = { fire: "🔥", star: "⭐", heart: "❤️", rocket: "🚀", crown: "👑", party: "🎉",
+    laugh: "😂", boom: "💥", bolt: "⚡", lightning: "⚡", thumbs: "👍", skull: "💀", money: "💸" };
+  if (has(/\b(sticker|emoji)\b/)) {
+    let emoji = emojiM && emojiM[0];
+    if (!emoji) for (const k of Object.keys(stickerKw)) if (new RegExp("\\b" + k + "\\b").test(scan)) { emoji = stickerKw[k]; break; }
+    if (emoji) actions.push({ type: "add_sticker", emoji, anim: "bounce" });
+  }
+
+  // split / delete / trim / speed / sample / undo / play / export
+  if (has(/\bsplit\b/)) {
+    const m = scan.match(/\b(?:at|pe|par)\s*(\d+(?:\.\d+)?)/) || scan.match(/(\d+(?:\.\d+)?)\s*(?:s|sec|second)\s*(?:pe|par|at)?\s*split/) ||
+      scan.match(/split\s*(?:at\s*)?(\d+(?:\.\d+)?)/);
+    actions.push(m ? { type: "split", time: Number(m[1]) } : { type: "split" });
+  }
+  if (has(/\b(delete|remove|hatao)\b/) && has(/\b(clip|video)\b/)) {
+    actions.push({ type: "delete_clip", which: has(/\b(last|aakhri|akhri)\b/) ? "last" : has(/\b(first|pehla)\b/) ? "first" : "selected" });
+  }
+  const trimM = scan.match(/\b(?:trim|duration|length|chhota|short)\b[^0-9]{0,24}?(\d+(?:\.\d+)?)\s*(?:s|sec|second)/) ||
+    scan.match(/\bclip ko\s*(\d+(?:\.\d+)?)\s*(?:s|sec|second)/);
+  if (trimM) actions.push({ type: "trim_clip", duration: Number(trimM[1]) });
+  const speedM = scan.match(/\bspeed\s*(\d+(?:\.\d+)?)\s*x?\b/) || scan.match(/\b(\d+(?:\.\d+)?)\s*x\s*speed\b/);
+  if (speedM) actions.push({ type: "set_speed", speed: Number(speedM[1]) });
+  else if (has(/\bslow motion\b|\bslow-mo\b/)) actions.push({ type: "set_speed", speed: 0.5 });
+  else if (has(/\bfast forward\b/)) actions.push({ type: "set_speed", speed: 2 });
+  if (has(/\bsample\b/) && has(/\b(add|lagao|clip|daalo|dalo)\b/)) {
+    actions.push({ type: "add_sample", sample: has(/shape/) ? "shapes" : has(/star/) ? "stars" : "waves" });
+  }
+  if (has(/\bundo\b/)) actions.push({ type: "undo" });
+  if (has(/\b(play|chalao)\b/) && !has(/\b(music|song)\b/)) actions.push({ type: "play" });
+  if (has(/\bexport\b/) || (has(/\bdownload\b/) && has(/\b(video|karo|kar)\b/)))
+    actions.push({ type: "export" });
+
+  if (!actions.length) return null;
+  const order = { add_sample: 0, apply_template: 1, set_aspect: 2, export: 99 };
+  actions.sort((x, y) => (order[x.type] != null ? order[x.type] : 10) - (order[y.type] != null ? order[y.type] : 10));
+  return actions;
+}
+
+/* ---------- model chat (local RexCoder Mini / BYOK) ---------- */
+function aiSystemPrompt() {
+  return "You are Rexy, the AI editing assistant inside RexCut, a browser video editor. " +
+    "Reply in the user's language (Hinglish or English), short, friendly, helpful.\n" +
+    "You can REALLY edit the user's timeline. When the user asks for an edit, include one ACTION line per edit, exactly in this format:\n" +
+    "ACTION: {\"type\":\"set_aspect\",\"aspect\":\"9:16\"}\n" +
+    "ACTION: {\"type\":\"add_text\",\"text\":\"HELLO\",\"position\":\"top\"}\n" +
+    "Available actions:\n" +
+    "- set_aspect {aspect: \"16:9\"|\"9:16\"|\"1:1\"}\n" +
+    "- add_text {text, position: \"top\"|\"centre\"|\"bottom\"}\n" +
+    "- add_caption {text}\n" +
+    "- apply_filter {filter: " + Object.keys(FILTERS).join("|") + "}\n" +
+    "- apply_effect {effect: one of " + FX_PRESETS.filter(p => p.effect !== "none").map(p => p.name).join(", ") + "}\n" +
+    "- clear_effects {}\n" +
+    "- add_sticker {emoji}\n" +
+    "- add_music {genre: " + Object.keys(MUSIC_NAMES).join("|") + "}\n" +
+    "- add_sfx {name: " + SFX_LIST.map(s => s.id).join("|") + "}\n" +
+    "- split {time: seconds} / trim_clip {duration: seconds} / delete_clip {which: \"selected\"|\"last\"|\"first\"} / set_speed {speed: 0.25-4}\n" +
+    "- transition {transition: fade|slide|zoom|blur|glitch}\n" +
+    "- apply_template {template: " + TEMPLATES.map(t => t.id).join("|") + "}\n" +
+    "- add_sample {sample: waves|shapes|stars} / export {}\n" +
+    "Rules: maximum 6 ACTION lines. Only use the listed values. Never claim an edit is done without its ACTION line. " +
+    "For ideas, scripts, captions or questions, just answer with text and no ACTION lines.\n" +
+    "Current project: " + aiProjectContext();
+}
+function aiParseModelActions(reply) {
+  const actions = [];
+  const known = new Set(["set_aspect", "add_text", "add_caption", "apply_filter", "apply_effect",
+    "clear_effects", "add_sticker", "add_music", "add_sfx", "split", "trim_clip", "delete_clip",
+    "set_speed", "transition", "apply_template", "add_sample", "export", "play", "pause", "undo"]);
+  const lines = String(reply).split("\n");
+  const kept = [];
+  for (const line of lines) {
+    const m = line.match(/ACTION:\s*(\{.*\})\s*$/);
+    if (m) {
+      try {
+        const a = JSON.parse(m[1]);
+        if (a && known.has(a.type)) { actions.push(a); continue; }
+      } catch (e) { /* not valid JSON — keep as text */ }
+    }
+    kept.push(line);
+  }
+  return { text: kept.join("\n").trim(), actions };
+}
+async function aiGenerateLocal(messages, onText) {
+  const lib = ai.lib;
+  ai.stopper = new lib.InterruptableStoppingCriteria();
+  let full = "";
+  const streamer = new lib.TextStreamer(ai.gen.tokenizer, {
+    skip_prompt: true, skip_special_tokens: true,
+    callback_function: tok => { full += tok; onText(full); }
+  });
+  const out = await ai.gen(messages, {
+    max_new_tokens: 340, temperature: 0.7, top_p: 0.9, do_sample: true,
+    repetition_penalty: 1.08, streamer, stopping_criteria: ai.stopper
+  });
+  if (!full && out && out[0]) {
+    const g = out[0].generated_text;
+    full = Array.isArray(g) ? (g[g.length - 1].content || "") : String(g || "");
+    onText(full);
+  }
+  return full;
+}
+async function aiGenerateByok(messages, onText) {
+  ai.abort = new AbortController();
+  const provider = ai.provider, key = ai.apiKey, model = ai.apiModel || AI_PROVIDER_DEFAULTS[provider];
+  const system = messages[0].content;
+  const turns = messages.slice(1);
+  let url, init, extract;
+  if (provider === "claude") {
+    url = "https://api.anthropic.com/v1/messages";
+    init = { method: "POST", signal: ai.abort.signal,
+      headers: { "content-type": "application/json", "x-api-key": key,
+        "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
+      body: JSON.stringify({ model, max_tokens: 800, system, stream: true, messages: turns }) };
+    extract = j => j.type === "content_block_delta" && j.delta ? j.delta.text || "" : "";
+  } else if (provider === "openai") {
+    url = "https://api.openai.com/v1/chat/completions";
+    init = { method: "POST", signal: ai.abort.signal,
+      headers: { "content-type": "application/json", "authorization": "Bearer " + key },
+      body: JSON.stringify({ model, stream: true, messages }) };
+    extract = j => (j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content) || "";
+  } else {
+    url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
+      ":streamGenerateContent?alt=sse";
+    init = { method: "POST", signal: ai.abort.signal,
+      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: turns.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+        generationConfig: { maxOutputTokens: 800, temperature: 0.7 } }) };
+    extract = j => {
+      const parts = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
+      return parts ? parts.map(p => p.text || "").join("") : "";
+    };
+  }
+  const res = await fetch(url, init);
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => "")).slice(0, 300);
+    throw new Error(AI_PROVIDER_NAMES[provider] + " API error " + res.status + (detail ? ": " + detail : ""));
+  }
+  let full = "";
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += decoder.decode(value, { stream: true });
+    const lines = buf.split("\n");
+    buf = lines.pop();
+    for (const line of lines) {
+      const s = line.trim();
+      if (!s.startsWith("data:")) continue;
+      const data = s.slice(5).trim();
+      if (!data || data === "[DONE]") continue;
+      try { const piece = extract(JSON.parse(data)); if (piece) { full += piece; onText(full); } }
+      catch (e) { /* partial SSE line */ }
+    }
+  }
+  return full;
+}
+function aiSetupNeededMsg() {
+  aiAddMsg("setup",
+    "Is sawal ke liye asli AI model chahiye — Rexy nakli jawab nahi deta. 🦖\n" +
+    "Option 1: RexCoder Mini download karo (~570 MB, ek baar) — phir device par free chalega.\n" +
+    "Option 2: Apni Claude / OpenAI / Gemini API key lagao.\n" +
+    "Tab tak quick commands chalte hain: \"9:16 karo\", \"glitch effect lagao\", \"text add karo HELLO\", \"phonk music lagao\", \"export karo\".",
+    { tag: "Setup needed",
+      actionBtn: { label: "Download RexCoder Mini (~570 MB)", onClick: () => aiLoadModel() } });
+  aiSetMood("idle");
+}
+async function aiSend(text, opts) {
+  opts = opts || {};
+  text = String(text || "").trim();
+  if (!text || ai.busy) return;
+  aiAddMsg("user", text);
+
+  // 1) deterministic quick commands — instant, honestly labelled
+  if (!opts.prompt) {
+    const quick = aiQuickParse(text);
+    if (quick) {
+      aiSetMood("coding");
+      const msg = aiAddMsg("assistant", "Ho gaya! ⚡", { tag: "Quick command · no model needed" });
+      const chips = await aiExecuteActions(quick);
+      aiShowChips(msg, chips);
+      aiSetMood(chips.some(c => c.ok) ? "happy" : "idle", 2000);
+      return;
+    }
+  }
+
+  // 2) open-ended: needs the real model or an API key
+  const localReady = ai.provider === "local" && ai.modelState === "ready";
+  const byokReady = ai.provider !== "local" && !!ai.apiKey;
+  if (!localReady && !byokReady) { aiSetupNeededMsg(); return; }
+
+  ai.busy = true;
+  $("#aiSendBtn").disabled = true;
+  $("#aiStopBtn").hidden = false;
+  aiSetMood("thinking");
+  const tag = localReady ? "RexCoder Mini · on-device" : AI_PROVIDER_NAMES[ai.provider] + " · your API key";
+  const msg = aiAddMsg("assistant", "", { tag, copy: !!opts.copy });
+  const prompt = opts.prompt || text;
+  const messages = [{ role: "system", content: aiSystemPrompt() }]
+    .concat(ai.history.slice(-6))
+    .concat([{ role: "user", content: prompt }]);
+  try {
+    const onText = full => {
+      msg.body.textContent = full.replace(/^ACTION:.*$/gm, "").trim() || "Soch raha hu…";
+      aiScrollChat();
+    };
+    const reply = localReady
+      ? await aiGenerateLocal(messages, onText)
+      : await aiGenerateByok(messages, onText);
+    const parsed = aiParseModelActions(reply);
+    msg.body.textContent = parsed.text || (parsed.actions.length ? "Ho gaya! 🦖" : "(model ne khali jawab diya — phir try karo)");
+    if (parsed.actions.length) {
+      aiSetMood("coding");
+      const chips = await aiExecuteActions(parsed.actions);
+      aiShowChips(msg, chips);
+      aiSetMood(chips.some(c => c.ok) ? "happy" : "idle", 2200);
+    } else aiSetMood("idle");
+    ai.history.push({ role: "user", content: prompt }, { role: "assistant", content: parsed.text });
+    if (ai.history.length > 12) ai.history = ai.history.slice(-12);
+  } catch (e) {
+    const stopped = e && (e.name === "AbortError" || /abort/i.test(e.message || ""));
+    msg.body.textContent = stopped ? "Rok diya. ✋" :
+      "Error aa gaya: " + (e && e.message ? e.message : e) +
+      (localReady ? "\nModel device par hai — phir se try karo, ya chhota sawal pucho." : "\nAPI key/model check karke phir try karo.");
+    aiSetMood("idle");
+  } finally {
+    ai.busy = false;
+    ai.stopper = null;
+    ai.abort = null;
+    $("#aiSendBtn").disabled = false;
+    $("#aiStopBtn").hidden = true;
+    aiScrollChat();
+  }
+}
+
+/* ---------- auto captions (Whisper tiny, real transcription) ---------- */
+async function aiExtractAudio(item, offset, durSec) {
+  const buf = await (await fetch(item.url)).arrayBuffer();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const actx = new AC();
+  try {
+    const decoded = await actx.decodeAudioData(buf.slice(0));
+    const startS = clamp(offset || 0, 0, Math.max(0, decoded.duration - 0.1));
+    const lenS = Math.min(durSec || decoded.duration, decoded.duration - startS, 180);
+    const sr = 16000;
+    const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(lenS * sr)), sr);
+    const src = offline.createBufferSource();
+    src.buffer = decoded;
+    src.connect(offline.destination);
+    src.start(0, startS, lenS);
+    const rendered = await offline.startRendering();
+    return rendered.getChannelData(0);
+  } finally {
+    actx.close().catch(() => {});
+  }
+}
+async function aiAutoCaptions() {
+  if (ai.busy) return;
+  // pick a clip with real audio: selected video > first video > audio clip
+  let item = null, offset = 0, dur = 0, timelineStart = 0, speed = 1;
+  const starts = mainStarts();
+  const mainIdx = state.main.findIndex((c, i) => {
+    const it = mediaBin.get(c.mediaId);
+    return it && it.type === "video" && state.selected && state.selected.kind === "main" && state.selected.id === c.id;
+  });
+  const anyIdx = mainIdx >= 0 ? mainIdx : state.main.findIndex(c => {
+    const it = mediaBin.get(c.mediaId);
+    return it && it.type === "video";
+  });
+  if (anyIdx >= 0) {
+    const c = state.main[anyIdx];
+    item = mediaBin.get(c.mediaId);
+    offset = c.offset; speed = c.speed || 1; dur = c.duration * speed; timelineStart = starts[anyIdx];
+  } else if (state.audios.length) {
+    const ac = state.audios[0];
+    item = mediaBin.get(ac.mediaId);
+    offset = ac.offset; dur = ac.duration; timelineStart = ac.start;
+  }
+  if (!item || !item.url) {
+    aiAddMsg("assistant",
+      "Auto captions ke liye awaaz wala video ya audio clip chahiye. Pehle apna video upload karo (sample clips me awaaz nahi hoti), phir Auto captions dabao.",
+      { tag: "Auto captions" });
+    return;
+  }
+  ai.busy = true;
+  $("#aiAutoCapBtn").disabled = true;
+  aiSetMood("coding");
+  const msg = aiAddMsg("assistant", "Whisper tiny load ho raha hai… (pehli baar ~45 MB download)", { tag: "Auto captions · Whisper tiny" });
+  try {
+    const lib = await aiLoadLib();
+    if (!ai.whisper) {
+      ai.whisper = await lib.pipeline("automatic-speech-recognition", AI_WHISPER_ID, {
+        device: "wasm", dtype: "q8",
+        progress_callback: aiProgressHandler(msg.body, null, "Whisper download")
+      });
+    }
+    msg.body.textContent = "“" + item.name + "” ki awaaz nikal raha hu…";
+    const samples = await aiExtractAudio(item, offset, dur);
+    msg.body.textContent = "Sun raha hu aur captions likh raha hu… (device par, thoda time lagega)";
+    aiScrollChat();
+    const out = await ai.whisper(samples, { chunk_length_s: 30, stride_length_s: 5, return_timestamps: true });
+    const chunks = (out.chunks || []).filter(c => c.text && c.text.trim());
+    if (!chunks.length && !(out.text || "").trim()) {
+      msg.body.textContent = "Koi speech detect nahi hui is clip me. Awaaz saaf hai to phir try karo — Whisper tiny English ke liye best hai.";
+      aiSetMood("idle");
+      return;
+    }
+    pushHistory();
+    let firstStart = null;
+    const list = chunks.length ? chunks : [{ timestamp: [0, Math.min(4, dur)], text: out.text }];
+    for (const c of list) {
+      const s = timelineStart + (c.timestamp[0] || 0) / speed;
+      const e = timelineStart + (c.timestamp[1] != null ? c.timestamp[1] : (c.timestamp[0] || 0) + 2) / speed;
+      if (firstStart == null) firstStart = s;
+      addTextClip({ kind: "caption", text: c.text.trim(), start: s,
+        duration: clamp(e - s, 0.8, 10), size: 44, x: 0.5, y: 0.86, bold: true, capStyle: "classic" }, true);
+    }
+    refreshAll();
+    if (firstStart != null) seek(firstStart + 0.01, true);
+    msg.body.textContent = "Ho gaya! Speech ko captions me badal diya — timeline par purple track me dikhenge, drag karke adjust kar sakte ho.";
+    aiShowChips(msg, [{ label: list.length + " captions added from “" + item.name + "”", ok: true }]);
+    aiSetMood("happy", 2200);
+  } catch (e) {
+    msg.body.textContent = "Auto captions fail ho gaya: " + (e && e.message ? e.message : e) +
+      "\nInternet check karke phir try karo. (Whisper model Hugging Face se aata hai: " + AI_WHISPER_ID + ")";
+    aiSetMood("idle");
+  } finally {
+    ai.busy = false;
+    $("#aiAutoCapBtn").disabled = false;
+    aiScrollChat();
+  }
+}
+
+/* ---------- AI panel wiring ---------- */
+(function initAI() {
+  aiDetectDevice();
+  aiAddMsg("assistant",
+    "Hi! Main Rexy 🦖 — RexCut ka AI editor.\n" +
+    "Quick commands abhi, bina download ke chalte hain: \"9:16 karo\", \"glitch effect lagao\", \"text add karo HELLO\", \"phonk music lagao\", \"export karo\".\n" +
+    "Hook ideas, caption writing aur edit planning ke liye RexCoder Mini download karo (ek chhota model, tumhare device par chalega) — ya apni API key lagao.",
+    { tag: "Rexy" });
+  $("#aiLoadBtn").addEventListener("click", aiLoadModel);
+  $("#aiByokToggle").addEventListener("click", () => {
+    const box = $("#aiByok");
+    box.hidden = !box.hidden;
+    if (!box.hidden) $("#aiApiKey").focus();
+  });
+  $("#aiProvider").addEventListener("change", e => {
+    $("#aiApiModel").value = AI_PROVIDER_DEFAULTS[e.target.value];
+  });
+  $("#aiByokConnect").addEventListener("click", () => {
+    const key = $("#aiApiKey").value.trim();
+    if (!key) { toast("Pehle API key paste karo"); $("#aiApiKey").focus(); return; }
+    ai.provider = $("#aiProvider").value;
+    ai.apiKey = key;
+    ai.apiModel = $("#aiApiModel").value.trim() || AI_PROVIDER_DEFAULTS[ai.provider];
+    aiSetStatus("ready", AI_PROVIDER_NAMES[ai.provider] + " API key connected");
+    aiRefreshModelCard();
+    aiSetMood("happy", 2000);
+    aiAddMsg("assistant", AI_PROVIDER_NAMES[ai.provider] + " connect ho gaya (" + ai.apiModel + "). Ab bolo — edit bhi karunga, ideas bhi dunga. 🦖",
+      { tag: AI_PROVIDER_NAMES[ai.provider] + " · your API key" });
+  });
+  const sendFromInput = () => {
+    const input = $("#aiInput");
+    const text = input.value;
+    if (!text.trim()) return;
+    input.value = "";
+    aiSend(text);
+  };
+  $("#aiSendBtn").addEventListener("click", sendFromInput);
+  $("#aiInput").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendFromInput(); }
+  });
+  $("#aiStopBtn").addEventListener("click", () => {
+    if (ai.stopper) ai.stopper.interrupt();
+    if (ai.abort) ai.abort.abort();
+  });
+  $$("#aiQuickRow [data-aiquick]").forEach(b =>
+    b.addEventListener("click", () => aiSend(b.dataset.aiquick)));
+  $("#aiAutoCapBtn").addEventListener("click", aiAutoCaptions);
+  $("#aiHookBtn").addEventListener("click", () => aiSend("Hook ideas do", {
+    copy: true,
+    prompt: "Meri video ke liye 5 viral hook text ideas do — har ek max 6 words, Hinglish/English mix, curiosity wala. " +
+      "Sirf numbered list do, koi ACTION line nahi. Project: " + aiProjectContext()
+  }));
+  $("#aiCaptionBtn").addEventListener("click", () => aiSend("Caption + hashtags likho", {
+    copy: true,
+    prompt: "Is video ke liye ek catchy Instagram caption (2 line) aur 12 hashtags likho jo views layein. " +
+      "Sirf caption aur hashtags do, koi ACTION line nahi. Project: " + aiProjectContext()
+  }));
+  window.__rexAI = { send: aiSend, parse: aiQuickParse, state: ai };
+})();
 
 /* ---------------- init ---------------- */
 initSamples();

@@ -38,6 +38,11 @@
   preview and add to timeline; mixed into the export
 - **Sound effects** — 9 generated SFX (Pop, Whoosh, Ding, Boom, Record
   Scratch, Applause, Camera Click, Coin, Level Up)
+- **Rex AI assistant** — real on-device AI (RexCoder Mini 0.5B via Hugging
+  Face, one-time ~570 MB download) that actually edits your timeline:
+  "9:16 karo", "glitch effect lagao", "text add karo HELLO", "phonk music
+  lagao", "export karo" — plus Auto captions (Whisper tiny), hook ideas and
+  caption+hashtag writing. BYOK Claude/OpenAI/Gemini also supported.
 - **Meme pack** — top+bottom caption templates (POV, WAIT FOR IT, ME WHEN...),
   phrase stickers and an Impact meme text style
 - **Transitions** — Fade, Slide, Zoom, Blur and Glitch between clips
