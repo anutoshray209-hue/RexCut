@@ -142,9 +142,18 @@
   .tpl-card b{display:block;font-size:13.5px}
   .tpl-card small{color:var(--muted);font-size:12px;line-height:1.4;display:block;margin-top:2px}
 
-  .sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .sticker-btn{font-size:27px;height:56px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
-  .sticker-btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+  .sticker-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .sticker-btn{font-size:23px;height:44px;min-height:44px;padding:0;border-radius:10px;background:var(--bg);border:1px solid var(--line);line-height:1}
+  .sticker-btn:hover{border-color:var(--cyan);background:#e2f8fc}
+  .anim-preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .anim-preset{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px 6px;font-size:11px;font-weight:700;color:var(--muted)}
+  .anim-preset b{display:block;font-size:26px;line-height:1.15}
+  .anim-preset:hover{border-color:var(--cyan);color:var(--cyan-dark)}
+  .meme-tpl{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--ink);color:#fff;
+    border-radius:11px;padding:10px 12px;margin-bottom:8px;font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;
+    letter-spacing:.04em;font-size:15px}
+  .meme-tpl small{display:block;font-family:inherit;font-size:11px;color:#9fb0ba;letter-spacing:.02em;margin-top:2px}
+  .meme-tpl:hover{border-color:var(--cyan)}
 
   .filter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
   .filter-btn{padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#fff;text-align:center}
@@ -153,10 +162,52 @@
   .filter-btn.active{border-color:var(--cyan)}
   .filter-btn.active span{color:var(--cyan-dark)}
 
+  .effect-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+  .effect-btn{padding:0;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:#fff;text-align:center}
+  .effect-btn:hover{border-color:#9fd8e4}
+  .effect-btn.active{border-color:var(--cyan);box-shadow:0 4px 14px rgba(0,180,210,.22)}
+  .effect-btn span{display:block;font-size:11.5px;font-weight:700;padding:5px 2px 6px;color:var(--muted);line-height:1.15}
+  .effect-btn.active span{color:var(--cyan-dark)}
+  .fx-prev{height:48px;position:relative;overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.92);font-size:21px;font-weight:900;text-shadow:0 1px 8px rgba(0,0,0,.55);
+    background:
+      radial-gradient(circle at 72% 30%,#ffd678 0 11%,rgba(255,214,120,0) 26%),
+      linear-gradient(160deg,#2b1a5e 0%,#7c3aed 42%,#ff5e8a 72%,#00cae0 130%)}
+  .fx-prev::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-38%;height:72%;
+    background:linear-gradient(180deg,rgba(0,202,224,.85),rgba(10,30,90,.95));
+    border-radius:50% 50% 0 0}
+  .fx-prev::after{content:"";position:absolute;inset:0;pointer-events:none}
+  .fxp-shake{animation:fxShake .32s linear infinite}
+  @keyframes fxShake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,2px) rotate(-1.2deg)}50%{transform:translate(3px,-2px) rotate(1.2deg)}75%{transform:translate(-2px,-3px) rotate(.6deg)}100%{transform:translate(2px,3px) rotate(-.6deg)}}
+  .fxp-glitch{animation:fxGlitch .55s steps(2,end) infinite}
+  .fxp-glitch::after{background:repeating-linear-gradient(0deg,transparent 0 7px,rgba(0,255,255,.35) 7px 9px,transparent 9px 15px,rgba(255,0,90,.35) 15px 17px);mix-blend-mode:screen}
+  @keyframes fxGlitch{0%{transform:translateX(0) skewX(0);filter:hue-rotate(0)}30%{transform:translateX(-4px) skewX(-4deg);filter:hue-rotate(70deg)}55%{transform:translateX(4px) skewX(3deg);filter:hue-rotate(-60deg)}80%{transform:translateX(-2px);filter:saturate(2)}100%{transform:translateX(0)}}
+  .fxp-rgb::after{box-shadow:inset 5px 0 0 rgba(255,0,60,.55),inset -5px 0 0 rgba(0,255,255,.55);animation:fxRgb .8s ease-in-out infinite alternate}
+  @keyframes fxRgb{from{box-shadow:inset 2px 0 0 rgba(255,0,60,.55),inset -2px 0 0 rgba(0,255,255,.55)}to{box-shadow:inset 7px 0 0 rgba(255,0,60,.6),inset -7px 0 0 rgba(0,255,255,.6)}}
+  .fxp-flash::after{background:#fff;animation:fxFlash 1s ease-out infinite}
+  @keyframes fxFlash{0%{opacity:.95}35%{opacity:0}100%{opacity:0}}
+  .fxp-zoom{animation:fxZoom 1.1s cubic-bezier(.2,1.6,.4,1) infinite}
+  @keyframes fxZoom{0%{transform:scale(1)}18%{transform:scale(1.32)}55%,100%{transform:scale(1.06)}}
+  .fxp-blur{filter:blur(2.6px) saturate(1.3);transform:scale(1.08)}
+  .fxp-vignette::after{background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.82) 100%)}
+  .fxp-grain::after{opacity:.55;background-image:repeating-conic-gradient(rgba(255,255,255,.7) 0 .0001turn,rgba(0,0,0,.7) .0002turn .0003turn);background-size:5px 5px;animation:fxGrain .28s steps(3) infinite}
+  @keyframes fxGrain{0%{transform:translate(0,0)}33%{transform:translate(-4px,3px)}66%{transform:translate(3px,-4px)}100%{transform:translate(0,0)}}
+  .fxp-vhs{filter:saturate(.8) contrast(.95) sepia(.25)}
+  .fxp-vhs::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.4) 0 1px,transparent 1px 4px),linear-gradient(180deg,transparent 58%,rgba(255,255,255,.5) 66%,transparent 76%);animation:fxVhs 1.6s linear infinite}
+  @keyframes fxVhs{from{background-position:0 0,0 -60px}to{background-position:0 0,0 60px}}
+  .fxp-neon{filter:saturate(2.2) contrast(1.25) brightness(1.12);box-shadow:inset 0 0 18px rgba(0,255,255,.8),inset 0 0 34px rgba(255,0,200,.55);animation:fxNeon 1.4s ease-in-out infinite alternate}
+  @keyframes fxNeon{from{filter:saturate(1.9) contrast(1.2) brightness(1.05)}to{filter:saturate(2.6) contrast(1.35) brightness(1.22)}}
+  .fxp-retro{filter:sepia(.55) saturate(.75) contrast(.9) brightness(1.08)}
+  .fxp-retro::after{background:radial-gradient(ellipse at center,transparent 45%,rgba(40,20,0,.75) 100%)}
+  .fxp-mirror{background:linear-gradient(90deg,#160b38,#7c3aed 28%,#ff5e8a 50%,#7c3aed 72%,#160b38)}
+  .fxp-mirror::before{left:50%;right:auto;width:2px;bottom:0;height:100%;background:rgba(255,255,255,.75);border-radius:0}
+  .fxp-mirror::after{background:radial-gradient(circle at 25% 30%,#ffd678 0 9%,transparent 22%),radial-gradient(circle at 75% 30%,#ffd678 0 9%,transparent 22%)}
+  .fxp-none::after{background:linear-gradient(45deg,transparent 46%,rgba(255,71,87,.85) 46% 54%,transparent 54%)}
+  @media (prefers-reduced-motion:reduce){.fx-prev,.fx-prev::after{animation:none !important}}
+
   .field{margin-bottom:12px}
   .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
   .field .val{float:right;color:var(--ink)}
-  .field input[type=text],.field textarea,.field select{
+  .field input[type=text],.field input[type=search],.field textarea,.field select{
     width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;
     background:#fff;color:var(--ink);resize:vertical;
   }
@@ -174,6 +225,19 @@
   .chip-row{display:flex;gap:7px;flex-wrap:wrap}
   .chip{padding:0 14px;height:38px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:12.5px}
   .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .music-row{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:8px 9px;margin-bottom:8px;background:#fff}
+  .music-row .m-info{flex:1;min-width:0}
+  .music-row .m-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .music-row .m-info small{color:var(--muted);font-size:11.5px;font-weight:600}
+  .music-play{flex:none;height:36px;padding:0 11px;border-radius:9px;background:#e2f8fc;color:var(--cyan-dark);font-weight:800;font-size:12px}
+  .music-play.playing{background:var(--ink);color:#fff}
+  .music-add{flex:none;height:36px;padding:0 12px;border-radius:9px;background:var(--ink);color:#fff;font-weight:800;font-size:12px}
+  .music-add:disabled,.music-play:disabled{opacity:.5}
+  .sfx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sfx-card{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:11px;padding:6px 7px;background:#fff}
+  .sfx-card b{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sfx-card button{flex:none;width:34px;height:34px;min-height:34px;border-radius:8px;background:var(--bg);font-weight:800;font-size:13px}
+  .sfx-card button:hover{background:#e2f8fc;color:var(--cyan-dark)}
   .sel-info{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:12.5px;margin-bottom:12px;line-height:1.45}
   .sel-info b{word-break:break-word}
 
@@ -455,8 +519,34 @@
 
       <!-- ELEMENTS -->
       <section class="tool-page" data-page="elements">
-        <p class="hint">Tap a sticker to drop it on the timeline at the playhead. Drag it around on the preview to place it.</p>
+        <p class="hint" id="stickerCount">Sticker library</p>
+        <div class="field">
+          <input type="search" id="stickerSearch" placeholder="Search stickers… (cat, fire, flag india)" aria-label="Search stickers" />
+        </div>
+        <div class="chip-row" id="stickerCatRow" style="margin-bottom:10px"></div>
         <div class="sticker-grid" id="stickerGrid"></div>
+        <button type="button" class="btn btn-block" id="stickerMoreBtn" hidden style="margin-top:10px">Show more stickers</button>
+        <div class="sec-label">Sticker size &amp; animation</div>
+        <div class="field">
+          <label for="stickerSize">Size <span class="val" id="stickerSizeVal">110</span></label>
+          <input type="range" id="stickerSize" min="36" max="240" step="2" value="110" />
+        </div>
+        <div class="chip-row" id="stickerAnimRow">
+          <button type="button" class="chip active" data-anim="none">Still</button>
+          <button type="button" class="chip" data-anim="bounce">Bounce</button>
+          <button type="button" class="chip" data-anim="spin">Spin</button>
+          <button type="button" class="chip" data-anim="pulse">Pulse</button>
+          <button type="button" class="chip" data-anim="shake">Shake</button>
+          <button type="button" class="chip" data-anim="float">Float</button>
+          <button type="button" class="chip" data-anim="pop">Pop-in</button>
+        </div>
+        <p class="hint">Animation applies to the selected sticker, or to the next sticker you add. Drag stickers on the preview to place them.</p>
+        <div class="sec-label">Animated sticker presets</div>
+        <div class="anim-preset-grid" id="animPresetGrid"></div>
+        <div class="sec-label">Meme templates</div>
+        <div id="memeTplList"></div>
+        <div class="sec-label">Meme phrases</div>
+        <div class="chip-row" id="memePhraseRow"></div>
       </section>
 
       <!-- AUDIO -->
@@ -469,6 +559,15 @@
         <div class="sec-label">Audio files</div>
         <div id="audioBin"></div>
         <div class="empty-bin" id="audioBinEmpty">No audio files yet.</div>
+        <div class="sec-label">Music library</div>
+        <p class="hint" id="musicCount">Built-in loops, generated live in your browser.</p>
+        <div class="field">
+          <input type="search" id="musicSearch" placeholder="Search music… (phonk, piano, workout)" aria-label="Search music" />
+        </div>
+        <div class="chip-row" id="musicGenreRow" style="margin-bottom:10px"></div>
+        <div id="musicList"></div>
+        <div class="sec-label">Sound effects</div>
+        <div class="sfx-grid" id="sfxGrid"></div>
         <div class="sec-label">Playback</div>
         <div class="field">
           <label for="volSlider">Volume <span class="val" id="volVal">100%</span></label>
@@ -512,7 +611,11 @@
             <option value="display">Display (heavy)</option>
             <option value="serif">Serif (cinematic)</option>
             <option value="mono">Mono (typewriter)</option>
+            <option value="impact">Impact (meme)</option>
           </select>
+        </div>
+        <div class="field">
+          <button type="button" class="toggle-btn" id="memeStyleBtn">Meme style (Impact + outline)</button>
         </div>
         <div class="field">
           <label>Position</label>
@@ -556,6 +659,19 @@
       <!-- EFFECTS -->
       <section class="tool-page" data-page="effects">
         <div class="sel-info" id="fxSelInfo">Select a clip on the main track to add effects.</div>
+        <p class="hint">Tap an effect to preview it playing on the selected clip — with nothing selected it applies to every clip. One effect per clip; fades and slow zoom can still stack on top.</p>
+        <div class="field">
+          <input type="search" id="fxSearch" placeholder="Search effects… (glitch, retro, party)" aria-label="Search effects" />
+        </div>
+        <div class="chip-row" id="fxCatRow" style="margin-bottom:10px"></div>
+        <p class="hint" id="fxCount" style="margin-top:0"></p>
+        <div class="effect-grid" id="effectGrid"></div>
+        <button type="button" class="btn btn-block" id="fxMoreBtn" hidden style="margin-bottom:14px">Show more effects</button>
+        <div class="field">
+          <label for="fxIntensity"><span id="fxIntensityLabel">Effect intensity</span> <span class="val" id="fxIntensityVal">60%</span></label>
+          <input type="range" id="fxIntensity" min="5" max="100" step="1" value="60" />
+        </div>
+        <div class="sec-label">Fade &amp; motion</div>
         <div class="field">
           <label for="fadeIn">Fade in <span class="val" id="fadeInVal">0.0s</span></label>
           <input type="range" id="fadeIn" min="0" max="2" step="0.1" value="0" />
@@ -582,6 +698,9 @@
           <button type="button" class="chip active" data-trans="none">None</button>
           <button type="button" class="chip" data-trans="fade">Fade</button>
           <button type="button" class="chip" data-trans="slide">Slide</button>
+          <button type="button" class="chip" data-trans="zoom">Zoom</button>
+          <button type="button" class="chip" data-trans="blur">Blur</button>
+          <button type="button" class="chip" data-trans="glitch">Glitch</button>
         </div>
         <div class="field" style="margin-top:14px">
           <label for="transDur">Duration <span class="val" id="transDurVal">0.5s</span></label>
@@ -744,11 +863,17 @@ const FILTERS = {
   "Vintage": "sepia(0.62) contrast(0.92) brightness(1.06)",
   "Bright": "brightness(1.28) saturate(1.12)"
 };
+const FX_LABELS = {
+  none: "None", shake: "Shake", glitch: "Glitch", rgb: "RGB Split", flash: "Flash",
+  zoomPunch: "Zoom Punch", blur: "Blur", vignette: "Vignette", grain: "Film Grain",
+  vhs: "VHS", neon: "Neon Glow", retro: "Retro", mirror: "Mirror"
+};
 const FONTS = {
   sans: '"Segoe UI", Roboto, Helvetica, Arial, sans-serif',
   display: '"Arial Black", "Segoe UI", Arial, sans-serif',
   serif: 'Georgia, "Times New Roman", serif',
-  mono: '"Courier New", Courier, monospace'
+  mono: '"Courier New", Courier, monospace',
+  impact: 'Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif'
 };
 
 const state = {
@@ -767,6 +892,7 @@ const state = {
 };
 const mediaBin = new Map(); // id -> {id,name,type,url,el,duration,thumb,sample}
 let historyStack = [], redoStack = [];
+const stickerSettings = { size: 110, anim: "none" };
 let exporting = false;
 
 const canvas = $("#preview");
@@ -803,6 +929,7 @@ function restore(snap) {
   const s = JSON.parse(snap);
   state.aspect = s.aspect; state.filter = s.filter;
   state.main = s.main; state.texts = s.texts; state.audios = s.audios;
+  state.main.forEach(c => { if (!c.effect) c.effect = "none"; if (c.fxIntensity == null) c.fxIntensity = 60; if (c.fxHue == null) c.fxHue = 0; if (c.fxSat == null) c.fxSat = 1; });
   state.selected = null;
   state.playhead = clamp(state.playhead, 0, totalDuration());
   applyAspect(false);
@@ -1061,19 +1188,20 @@ function addMainClip(item, silent) {
     id: uid(), mediaId: item.id, name: item.name, offset: 0,
     duration: item.type === "image" ? 4 : item.duration,
     sourceDuration: item.type === "image" ? 60 : item.duration,
-    fadeIn: 0, fadeOut: 0, kenBurns: false, trans: "none", transDur: 0.5
+    fadeIn: 0, fadeOut: 0, kenBurns: false, trans: "none", transDur: 0.5,
+    effect: "none", fxIntensity: 60, fxHue: 0, fxSat: 1
   };
   state.main.push(clip);
   state.selected = { kind: "main", id: clip.id };
   if (!silent) { refreshAll(); toast("Added “" + item.name + "”"); }
   return clip;
 }
-function addAudioClip(item, silent) {
+function addAudioClip(item, silent, startAt) {
   if (!silent) pushHistory();
   const end = state.audios.reduce((a, c) => Math.max(a, c.start + c.duration), 0);
   const clip = {
     id: uid(), mediaId: item.id, name: item.name,
-    start: state.audios.length ? end : 0,
+    start: startAt != null ? Math.max(0, startAt) : (state.audios.length ? end : 0),
     duration: item.duration, offset: 0, sourceDuration: item.duration, volume: 1
   };
   state.audios.push(clip);
@@ -1087,7 +1215,7 @@ function addTextClip(opts, silent) {
   const clip = Object.assign({
     id: uid(), kind: "text", text: "Text", start: state.playhead, duration: 3,
     size: 64, color: "#ffffff", bold: true, font: "sans",
-    x: 0.5, y: 0.5, capStyle: "classic"
+    x: 0.5, y: 0.5, capStyle: "classic", anim: "none"
   }, opts || {});
   clip.start = clamp(clip.start, 0, Math.max(0, totalDuration() - 0.1));
   state.texts.push(clip);
@@ -1097,11 +1225,11 @@ function addTextClip(opts, silent) {
 }
 
 /* ---------------- preview rendering ---------------- */
-function drawCover(c, src, sw, sh, w, h, scale, offsetX) {
+function drawCover(c, src, sw, sh, w, h, scale, offsetX, offsetY) {
   if (!sw || !sh) return;
   const s = Math.max(w / sw, h / sh) * (scale || 1);
   const dw = sw * s, dh = sh * s;
-  c.drawImage(src, (w - dw) / 2 + (offsetX || 0), (h - dh) / 2, dw, dh);
+  c.drawImage(src, (w - dw) / 2 + (offsetX || 0), (h - dh) / 2 + (offsetY || 0), dw, dh);
 }
 function clipAlpha(clip, local) {
   let a = 1;
@@ -1109,24 +1237,32 @@ function clipAlpha(clip, local) {
   if (clip.fadeOut > 0) a *= clamp((clip.duration - local) / clip.fadeOut, 0, 1);
   return a;
 }
-function drawMainClip(c, w, h, clip, local, extraAlpha, offsetX) {
+function drawMainClip(c, w, h, clip, local, extraAlpha, offsetX, opts) {
   const item = mediaBin.get(clip.mediaId);
   if (!item) return;
+  opts = opts || {};
   const progress = clip.duration > 0 ? clamp(local / clip.duration, 0, 1) : 0;
-  const scale = clip.kenBurns ? 1 + progress * 0.14 : 1;
+  const scale = (clip.kenBurns ? 1 + progress * 0.14 : 1) * (opts.scaleMul || 1);
   c.save();
   c.globalAlpha = clamp(extraAlpha == null ? 1 : extraAlpha, 0, 1) * clipAlpha(clip, local);
-  c.filter = FILTERS[state.filter] || "none";
+  let baseFilter = FILTERS[state.filter] || "none";
+  const hueSat = [];
+  if (clip.fxHue) hueSat.push("hue-rotate(" + clip.fxHue + "deg)");
+  if (clip.fxSat && clip.fxSat !== 1) hueSat.push("saturate(" + clip.fxSat + ")");
+  if (hueSat.length) baseFilter = baseFilter === "none" ? hueSat.join(" ") : baseFilter + " " + hueSat.join(" ");
+  c.filter = opts.filterExtra
+    ? (baseFilter === "none" ? opts.filterExtra : baseFilter + " " + opts.filterExtra)
+    : baseFilter;
   if (item.type === "sample") {
     drawSampleScene(sampleCtx, sampleCanvas.width, sampleCanvas.height, item.sample, clip.offset + local);
-    drawCover(c, sampleCanvas, sampleCanvas.width, sampleCanvas.height, w, h, scale, offsetX);
+    drawCover(c, sampleCanvas, sampleCanvas.width, sampleCanvas.height, w, h, scale, offsetX, opts.offsetY);
   } else if (item.type === "video") {
     if (item.el && item.el.readyState >= 2)
-      drawCover(c, item.el, item.el.videoWidth, item.el.videoHeight, w, h, scale, offsetX);
+      drawCover(c, item.el, item.el.videoWidth, item.el.videoHeight, w, h, scale, offsetX, opts.offsetY);
     else { c.fillStyle = "#141a24"; c.fillRect(0, 0, w, h); }
   } else if (item.type === "image") {
     if (item.el && item.el.naturalWidth)
-      drawCover(c, item.el, item.el.naturalWidth, item.el.naturalHeight, w, h, scale, offsetX);
+      drawCover(c, item.el, item.el.naturalWidth, item.el.naturalHeight, w, h, scale, offsetX, opts.offsetY);
   }
   c.restore();
 }
@@ -1150,9 +1286,10 @@ const CAP_STYLES = {
   clean:   { color: "#ffffff", bg: "rgba(0,0,0,0.55)" },
   pop:     { color: "#04222b", bg: "rgba(0,202,224,0.92)" }
 };
-function drawTextClip(c, w, h, clip) {
+function drawTextClip(c, w, h, clip, t) {
   const isCaption = clip.kind === "caption";
   const fontPx = Math.max(12, clip.size * (h / 720));
+  const local = t == null ? 0 : Math.max(0, t - clip.start);
   c.save();
   c.font = (clip.bold ? "800 " : "500 ") + fontPx + "px " + (FONTS[clip.font] || FONTS.sans);
   c.textAlign = "center";
@@ -1161,59 +1298,351 @@ function drawTextClip(c, w, h, clip) {
   const lines = wrapText(c, clip.text, maxW);
   const lineH = fontPx * 1.22;
   const blockH = lines.length * lineH;
-  const cx = clip.x * w, cy = clip.y * h;
   let widest = 0;
   for (const ln of lines) widest = Math.max(widest, c.measureText(ln).width);
+  // sticker / text animation
+  let dx = 0, dy = 0, scale = 1, rot = 0;
+  const anim = clip.anim || "none";
+  if (anim === "bounce") {
+    dy = -Math.abs(Math.sin(local * 5.5)) * fontPx * 0.38;
+    scale = 1 + 0.05 * Math.sin(local * 11);
+  } else if (anim === "spin") {
+    rot = local * 2.8;
+  } else if (anim === "pulse") {
+    scale = 1 + 0.18 * Math.sin(local * 7);
+  } else if (anim === "shake") {
+    const bucket = Math.floor(local * 24);
+    dx = (fxRand(bucket * 3 + 11) - 0.5) * fontPx * 0.24;
+    dy = (fxRand(bucket * 3 + 12) - 0.5) * fontPx * 0.2;
+    rot = (fxRand(bucket * 3 + 13) - 0.5) * 0.16;
+  } else if (anim === "float") {
+    dy = Math.sin(local * 2.4) * fontPx * 0.2;
+    rot = Math.sin(local * 1.8) * 0.07;
+  } else if (anim === "pop") {
+    const q = clamp(local / 0.38, 0, 1);
+    const c1 = 1.70158, c3 = c1 + 1;
+    const ease = 1 + c3 * Math.pow(q - 1, 3) + c1 * Math.pow(q - 1, 2);
+    scale = Math.max(0.05, 0.3 + 0.7 * ease);
+  }
+  const cx = clip.x * w + dx, cy = clip.y * h + dy;
+  c.translate(cx, cy);
+  if (rot) c.rotate(rot);
+  if (scale !== 1) c.scale(scale, scale);
   if (isCaption) {
     const padX = fontPx * 0.45, padY = fontPx * 0.28;
     c.fillStyle = (CAP_STYLES[clip.capStyle] || CAP_STYLES.classic).bg;
-    roundRect(c, cx - widest / 2 - padX, cy - blockH / 2 - padY, widest + padX * 2, blockH + padY * 2, fontPx * 0.28);
+    roundRect(c, -widest / 2 - padX, -blockH / 2 - padY, widest + padX * 2, blockH + padY * 2, fontPx * 0.28);
     c.fill();
     c.fillStyle = (CAP_STYLES[clip.capStyle] || CAP_STYLES.classic).color;
   } else {
     c.fillStyle = clip.color;
-    c.shadowColor = "rgba(0,0,0,0.55)";
-    c.shadowBlur = fontPx * 0.16;
-    c.shadowOffsetY = fontPx * 0.045;
+    if (clip.font !== "impact") {
+      c.shadowColor = "rgba(0,0,0,0.55)";
+      c.shadowBlur = fontPx * 0.16;
+      c.shadowOffsetY = fontPx * 0.045;
+    }
   }
   lines.forEach((ln, i) => {
-    c.fillText(ln, cx, cy - blockH / 2 + lineH * (i + 0.5));
+    const ly = -blockH / 2 + lineH * (i + 0.5);
+    if (clip.font === "impact" && !isCaption) {
+      c.save();
+      c.shadowBlur = 0; c.shadowOffsetY = 0;
+      c.strokeStyle = "#000";
+      c.lineWidth = fontPx * 0.17;
+      c.lineJoin = "round";
+      c.miterLimit = 2;
+      c.strokeText(ln, 0, ly);
+      c.restore();
+    }
+    c.fillText(ln, 0, ly);
   });
   c.restore();
-  return { id: clip.id, x: cx - widest / 2 - 14, y: cy - blockH / 2 - 10, w: widest + 28, h: blockH + 20 };
+  const bw = (widest + 28) * scale, bh = (blockH + 20) * scale;
+  return { id: clip.id, x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh };
+}
+/* ---------------- clip effects (rendered on canvas = baked into export) ---------------- */
+const sceneCanvas = document.createElement("canvas");
+const sceneCtx = sceneCanvas.getContext("2d");
+const tintCanvas = document.createElement("canvas");
+const tintCtx = tintCanvas.getContext("2d");
+function fxRand(seed) {
+  const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+let noiseTiles = null, scanPattern = null;
+function getNoiseTiles() {
+  if (noiseTiles) return noiseTiles;
+  noiseTiles = [];
+  for (let n = 0; n < 4; n++) {
+    const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+    const x = c.getContext("2d");
+    const img = x.createImageData(256, 256);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = Math.floor(Math.random() * 255);
+      img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v;
+      img.data[i + 3] = 255;
+    }
+    x.putImageData(img, 0, 0);
+    noiseTiles.push(c);
+  }
+  return noiseTiles;
+}
+function drawSceneBase(c, scene, w, h, scale, dx, dy, rot, filter, alpha, comp) {
+  c.save();
+  if (comp) c.globalCompositeOperation = comp;
+  if (alpha != null) c.globalAlpha = alpha;
+  if (filter) c.filter = filter;
+  c.translate(w / 2 + (dx || 0), h / 2 + (dy || 0));
+  if (rot) c.rotate(rot);
+  c.scale(scale || 1, scale || 1);
+  c.drawImage(scene, -w / 2, -h / 2, w, h);
+  c.restore();
+}
+function overlayVignette(c, w, h, k) {
+  const g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.32, w / 2, h / 2, Math.max(w, h) * 0.72);
+  g.addColorStop(0, "rgba(0,0,0,0)");
+  g.addColorStop(1, "rgba(0,0,0," + (0.3 + 0.62 * k).toFixed(3) + ")");
+  c.save(); c.fillStyle = g; c.fillRect(0, 0, w, h); c.restore();
+}
+function overlayGrain(c, w, h, k, local) {
+  const tiles = getNoiseTiles();
+  const tile = tiles[Math.floor(local * 24) % tiles.length];
+  const ox = -Math.floor(fxRand(Math.floor(local * 24) * 3 + 1) * 200);
+  const oy = -Math.floor(fxRand(Math.floor(local * 24) * 3 + 2) * 200);
+  c.save();
+  c.globalAlpha = 0.05 + 0.3 * k;
+  c.globalCompositeOperation = "overlay";
+  const pat = c.createPattern(tile, "repeat");
+  c.translate(ox, oy);
+  c.fillStyle = pat;
+  c.fillRect(-ox, -oy, w, h);
+  c.restore();
+}
+function drawRgbSplit(c, scene, w, h, k, local) {
+  const u = h / 720;
+  const d = (3 + 17 * k) * u * (1 + 0.25 * Math.sin(local * 9));
+  if (tintCanvas.width !== w || tintCanvas.height !== h) { tintCanvas.width = w; tintCanvas.height = h; }
+  c.save();
+  c.fillStyle = "#000"; c.fillRect(0, 0, w, h);
+  const passes = [["#ff0000", -d], ["#00ffff", d]];
+  for (const [col, off] of passes) {
+    tintCtx.save();
+    tintCtx.globalCompositeOperation = "source-over";
+    tintCtx.clearRect(0, 0, w, h);
+    tintCtx.drawImage(scene, 0, 0);
+    tintCtx.globalCompositeOperation = "multiply";
+    tintCtx.fillStyle = col;
+    tintCtx.fillRect(0, 0, w, h);
+    tintCtx.restore();
+    c.globalCompositeOperation = "lighter";
+    c.drawImage(tintCanvas, off, 0);
+  }
+  c.restore();
+}
+function drawGlitch(c, scene, w, h, k, local) {
+  const u = h / 720;
+  const bucket = Math.floor(local * 18);
+  let jumpX = 0;
+  if (fxRand(bucket * 1.7) > 0.82) jumpX = (fxRand(bucket * 2.3) - 0.5) * 46 * k * u;
+  drawSceneBase(c, scene, w, h, 1.03, jumpX, 0, 0, null, 1);
+  // RGB fringe underneath the slices
+  c.save();
+  c.globalAlpha = 0.35 * k;
+  c.globalCompositeOperation = "screen";
+  c.filter = "hue-rotate(90deg) saturate(2)";
+  c.drawImage(scene, -8 * k * u, 0, w, h);
+  c.filter = "hue-rotate(-90deg) saturate(2)";
+  c.drawImage(scene, 8 * k * u, 0, w, h);
+  c.restore();
+  const n = 6 + Math.round(11 * k);
+  for (let i = 0; i < n; i++) {
+    const r1 = fxRand(bucket * 37 + i * 7 + 1);
+    const r2 = fxRand(bucket * 41 + i * 11 + 2);
+    const r3 = fxRand(bucket * 43 + i * 13 + 3);
+    const y = r1 * h;
+    const sliceH = (0.015 + r2 * 0.085) * h;
+    const dx = (r3 - 0.5) * 2 * 72 * k * u;
+    c.save();
+    if (i % 4 === 0) c.filter = "hue-rotate(" + Math.round((r2 - 0.5) * 160) + "deg) saturate(1.8)";
+    else if (i % 4 === 2) c.filter = "saturate(0.2) brightness(1.25)";
+    c.drawImage(scene, 0, y, w, sliceH, dx, y, w, sliceH);
+    c.restore();
+  }
+  // occasional scan tear line
+  if (fxRand(bucket * 5.1) > 0.6) {
+    c.save();
+    c.fillStyle = "rgba(255,255,255," + (0.25 * k).toFixed(3) + ")";
+    c.fillRect(0, fxRand(bucket * 6.7) * h, w, Math.max(1, 2 * u));
+    c.restore();
+  }
+}
+function applyClipEffect(c, scene, w, h, clip, local, transGlitch) {
+  const effect = clip ? (clip.effect || "none") : "none";
+  const k = clamp(((clip && clip.fxIntensity != null) ? clip.fxIntensity : 60) / 100, 0.05, 1);
+  const u = h / 720;
+  if (transGlitch > 0.03) { drawGlitch(c, scene, w, h, Math.max(effect === "glitch" ? k : 0, transGlitch), local); return; }
+  switch (effect) {
+    case "shake": {
+      const bucket = Math.floor(local * 24);
+      const dx = (fxRand(bucket * 3 + 1) - 0.5) * 2 * 30 * k * u;
+      const dy = (fxRand(bucket * 3 + 2) - 0.5) * 2 * 24 * k * u;
+      const rot = (fxRand(bucket * 3 + 3) - 0.5) * 0.035 * k;
+      drawSceneBase(c, scene, w, h, 1.07 + 0.05 * k, dx, dy, rot, null, 1);
+      break;
+    }
+    case "glitch": drawGlitch(c, scene, w, h, k, local); break;
+    case "rgb": drawRgbSplit(c, scene, w, h, k, local); break;
+    case "flash": {
+      drawSceneBase(c, scene, w, h, 1, 0, 0, 0, null, 1);
+      const phase = local % 0.9;
+      const a = k * 0.9 * Math.exp(-phase * 9);
+      if (a > 0.01) { c.save(); c.fillStyle = "rgba(255,255,255," + a.toFixed(3) + ")"; c.fillRect(0, 0, w, h); c.restore(); }
+      break;
+    }
+    case "zoomPunch": {
+      const phase = local % 1.0;
+      const scale = 1 + 0.3 * k * Math.exp(-phase * 5.5);
+      drawSceneBase(c, scene, w, h, scale, 0, 0, 0, null, 1);
+      break;
+    }
+    case "blur":
+      drawSceneBase(c, scene, w, h, 1.05, 0, 0, 0, "blur(" + ((2 + 13 * k) * u).toFixed(1) + "px) saturate(1.15)", 1);
+      break;
+    case "vignette":
+      drawSceneBase(c, scene, w, h, 1, 0, 0, 0, null, 1);
+      overlayVignette(c, w, h, k);
+      break;
+    case "grain":
+      drawSceneBase(c, scene, w, h, 1, 0, 0, 0, null, 1);
+      overlayGrain(c, w, h, k, local);
+      break;
+    case "vhs": {
+      const wob = Math.sin(local * 26) * 2.2 * k * u;
+      c.save();
+      c.globalAlpha = 0.3 * k; c.globalCompositeOperation = "screen";
+      c.filter = "hue-rotate(70deg)";
+      c.drawImage(scene, 4 * k * u, 0, w, h);
+      c.restore();
+      drawSceneBase(c, scene, w, h, 1.02, wob, 0, 0,
+        "sepia(0.22) saturate(" + (0.95 - 0.3 * k).toFixed(2) + ") contrast(0.95) brightness(1.05)", 0.96);
+      if (!scanPattern) {
+        const pc = document.createElement("canvas"); pc.width = 4; pc.height = 4;
+        const px = pc.getContext("2d");
+        px.fillStyle = "rgba(0,0,0,0.55)"; px.fillRect(0, 3, 4, 1);
+        scanPattern = pc;
+      }
+      c.save();
+      c.globalAlpha = 0.25 + 0.5 * k;
+      c.fillStyle = c.createPattern(scanPattern, "repeat");
+      c.fillRect(0, 0, w, h);
+      // rolling tracking band
+      const bandY = ((local * 90 * u) % (h + 240 * u)) - 120 * u;
+      const bg = c.createLinearGradient(0, bandY, 0, bandY + 90 * u);
+      bg.addColorStop(0, "rgba(255,255,255,0)");
+      bg.addColorStop(0.5, "rgba(255,255,255," + (0.16 * k).toFixed(3) + ")");
+      bg.addColorStop(1, "rgba(255,255,255,0)");
+      c.globalAlpha = 1; c.fillStyle = bg;
+      c.fillRect(0, bandY, w, 90 * u);
+      c.restore();
+      overlayGrain(c, w, h, 0.4 * k, local);
+      break;
+    }
+    case "neon": {
+      drawSceneBase(c, scene, w, h, 1, 0, 0, 0,
+        "saturate(" + (1.5 + 1.3 * k).toFixed(2) + ") contrast(1.18) brightness(1.06)", 1);
+      drawSceneBase(c, scene, w, h, 1.015, 0, 0, 0,
+        "blur(" + (10 * u).toFixed(1) + "px) saturate(2.4) brightness(1.25)", 0.55 * k, "screen");
+      drawSceneBase(c, scene, w, h, 1, 0, 0, 0, "saturate(1.7) contrast(1.12)", 0.85);
+      break;
+    }
+    case "retro": {
+      drawSceneBase(c, scene, w, h, 1.01, 0, 0, 0,
+        "sepia(" + (0.25 + 0.45 * k).toFixed(2) + ") saturate(" + (1 - 0.35 * k).toFixed(2) +
+        ") contrast(0.92) brightness(1.07) hue-rotate(-8deg)", 1);
+      c.save();
+      c.globalCompositeOperation = "overlay";
+      c.fillStyle = "rgba(255,160,60," + (0.18 * k).toFixed(3) + ")";
+      c.fillRect(0, 0, w, h);
+      c.restore();
+      overlayGrain(c, w, h, 0.55 * k, local);
+      overlayVignette(c, w, h, 0.75 * k);
+      break;
+    }
+    case "mirror": {
+      drawSceneBase(c, scene, w, h, 1, 0, 0, 0, null, 1);
+      c.save();
+      c.globalAlpha = 0.35 + 0.65 * k;
+      c.translate(w, 0);
+      c.scale(-1, 1);
+      c.drawImage(scene, 0, 0, w / 2, h, 0, 0, w / 2, h);
+      c.restore();
+      c.save();
+      c.fillStyle = "rgba(255,255,255,0.35)";
+      c.fillRect(w / 2 - 1, 0, 2, h);
+      c.restore();
+      break;
+    }
+    default:
+      drawSceneBase(c, scene, w, h, 1, 0, 0, 0, null, 1);
+  }
 }
 function drawFrame() {
   const w = canvas.width, h = canvas.height, t = state.playhead;
-  ctx.save();
-  ctx.fillStyle = "#000";
-  ctx.fillRect(0, 0, w, h);
+  if (sceneCanvas.width !== w || sceneCanvas.height !== h) { sceneCanvas.width = w; sceneCanvas.height = h; }
+  const sc = sceneCtx;
+  sc.save();
+  sc.fillStyle = "#000";
+  sc.fillRect(0, 0, w, h);
   const cur = clipAt(t);
+  let transGlitch = 0;
   if (cur) {
     const clip = cur.clip;
     const prev = cur.index > 0 ? state.main[cur.index - 1] : null;
     const inTrans = prev && clip.trans !== "none" && cur.local < clip.transDur && t < totalDuration() - 0.001;
     if (inTrans) {
       const p = clamp(cur.local / clip.transDur, 0, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
       if (clip.trans === "fade") {
-        drawMainClip(ctx, w, h, prev, prev.duration - 0.001, 1, 0);
-        drawMainClip(ctx, w, h, clip, cur.local, p, 0);
+        drawMainClip(sc, w, h, prev, prev.duration - 0.001, 1, 0);
+        drawMainClip(sc, w, h, clip, cur.local, p, 0);
       } else if (clip.trans === "slide") {
-        const ease = 1 - Math.pow(1 - p, 3);
-        drawMainClip(ctx, w, h, prev, prev.duration - 0.001, 1, -ease * w);
-        drawMainClip(ctx, w, h, clip, cur.local, 1, (1 - ease) * w);
+        drawMainClip(sc, w, h, prev, prev.duration - 0.001, 1, -ease * w);
+        drawMainClip(sc, w, h, clip, cur.local, 1, (1 - ease) * w);
+      } else if (clip.trans === "zoom") {
+        drawMainClip(sc, w, h, prev, prev.duration - 0.001, 1, 0, { scaleMul: 1 + 0.4 * ease });
+        drawMainClip(sc, w, h, clip, cur.local, p, 0, { scaleMul: 1.4 - 0.4 * ease });
+      } else if (clip.trans === "blur") {
+        const amt = Math.sin(p * Math.PI);
+        const blurPx = (amt * 16 * (h / 720)).toFixed(1);
+        drawMainClip(sc, w, h, prev, prev.duration - 0.001, 1, 0,
+          { scaleMul: 1.04, filterExtra: "blur(" + blurPx + "px)" });
+        drawMainClip(sc, w, h, clip, cur.local, p, 0,
+          { scaleMul: 1.04, filterExtra: "blur(" + blurPx + "px)" });
+      } else if (clip.trans === "glitch") {
+        drawMainClip(sc, w, h, prev, prev.duration - 0.001, 1, 0);
+        drawMainClip(sc, w, h, clip, cur.local, p < 0.5 ? p * 1.6 : 1, 0);
+        transGlitch = Math.sin(p * Math.PI) * 0.95;
+      } else {
+        drawMainClip(sc, w, h, clip, cur.local, 1, 0);
       }
     } else {
-      drawMainClip(ctx, w, h, clip, cur.local, 1, 0);
+      drawMainClip(sc, w, h, clip, cur.local, 1, 0);
     }
   } else if (!state.main.length) {
-    const g = ctx.createLinearGradient(0, 0, w, h);
+    const g = sc.createLinearGradient(0, 0, w, h);
     g.addColorStop(0, "#16202e"); g.addColorStop(1, "#0b2b3a");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    sc.fillStyle = g; sc.fillRect(0, 0, w, h);
   }
+  sc.restore();
+  ctx.save();
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, w, h);
+  if (cur) applyClipEffect(ctx, sceneCanvas, w, h, cur.clip, cur.local, transGlitch);
+  else ctx.drawImage(sceneCanvas, 0, 0);
   textHitBoxes = [];
   for (const tc of state.texts) {
     if (t >= tc.start && t < tc.start + tc.duration)
-      textHitBoxes.push(drawTextClip(ctx, w, h, tc));
+      textHitBoxes.push(drawTextClip(ctx, w, h, tc, t));
   }
   // selection outline around selected text (not in export)
   if (!exporting && state.selected && state.selected.kind === "text") {
@@ -1305,6 +1734,7 @@ function setPlaying(play) {
   if (play) {
     if (!state.main.length && !state.audios.length) { toast("Add a clip first — try a sample from the Media panel"); return; }
     ensureAudioGraph();
+    if (typeof stopMusicPreview === "function") stopMusicPreview();
     if (state.playhead >= totalDuration() - 0.02) state.playhead = 0;
   }
   state.playing = play;
@@ -1387,6 +1817,7 @@ function clipEl(kind, clip, start) {
     if (clip.fadeIn > 0) fx.push("fade in");
     if (clip.fadeOut > 0) fx.push("fade out");
     if (clip.kenBurns) fx.push("zoom");
+    if (clip.effect && clip.effect !== "none") fx.push(FX_LABELS[clip.effect] || clip.effect);
     if (fx.length) sub += " · " + fx.join(" · ");
   } else if (kind === "text") {
     label = (clip.kind === "caption" ? "💬 " : clip.kind === "sticker" ? "" : "T ") + clip.text;
@@ -1482,11 +1913,26 @@ function syncPanelControls() {
     $("#transDur").value = sel.transDur; $("#transDurVal").textContent = fmtDur(sel.transDur);
   } else {
     fxInfo.textContent = state.main.length
-      ? "Select a clip on the main track to add effects."
+      ? "No clip selected — effects apply to all " + state.main.length + " clip" + (state.main.length === 1 ? "" : "s") + "."
       : "Add a clip first, then select it to add effects.";
     transInfo.textContent = state.main.length
       ? "Select a clip — the transition plays as that clip begins."
       : "Add at least two clips to use transitions.";
+  }
+  // effect preset cards + intensity (selected clip, else first clip)
+  const fxClip = sel || (state.main.length ? state.main[0] : null);
+  if (fxClip) {
+    const inten = fxClip.fxIntensity == null ? 60 : fxClip.fxIntensity;
+    $("#fxIntensity").value = inten;
+    $("#fxIntensityVal").textContent = inten + "%";
+    $("#fxIntensityLabel").textContent =
+      (fxClip.effect && fxClip.effect !== "none" ? (FX_LABELS[fxClip.effect] || fxClip.effect) : "Effect") + " intensity";
+    $$("#effectGrid .effect-btn").forEach(b => {
+      const pr = FX_PRESETS[Number(b.dataset.preset)];
+      b.classList.toggle("active", !!pr && pr.effect === (fxClip.effect || "none") &&
+        pr.intensity === inten &&
+        (pr.hue || 0) === (fxClip.fxHue || 0) && (pr.sat || 1) === (fxClip.fxSat || 1));
+    });
   }
   // text selection info
   const tsel = state.selected && state.selected.kind === "text" ? selectedClip() : null;
@@ -1495,6 +1941,14 @@ function syncPanelControls() {
     tInfo.hidden = false;
     tInfo.innerHTML = "Editing selected " + tsel.kind + ": <b>" + esc(tsel.text) + "</b><br/>Controls below update it live. Drag it on the preview to move it.";
   } else tInfo.hidden = true;
+  // sticker size / animation controls
+  const stk = tsel && tsel.kind === "sticker" ? tsel : null;
+  if (stk) {
+    $("#stickerSize").value = stk.size;
+    $("#stickerSizeVal").textContent = stk.size;
+  }
+  const curAnim = tsel ? (tsel.anim || "none") : stickerSettings.anim;
+  $$("#stickerAnimRow .chip").forEach(b => b.classList.toggle("active", b.dataset.anim === curAnim));
   // audio clip volume
   const asel = state.selected && state.selected.kind === "audio" ? selectedClip() : null;
   $("#audioClipVolWrap").hidden = !asel;
@@ -1560,7 +2014,9 @@ function setTool(tool) {
   state.tool = tool;
   $$(".rail-btn").forEach(b => b.classList.toggle("active", b.dataset.tool === tool));
   $$(".tool-page").forEach(p => p.classList.toggle("active", p.dataset.page === tool));
-  $("#panelTitle").textContent = TOOL_TITLES[tool] || tool;
+  $("#panelTitle").textContent = tool === "elements" && typeof STICKERS !== "undefined"
+    ? "Elements · " + STICKERS.length.toLocaleString() + " stickers"
+    : (TOOL_TITLES[tool] || tool);
   if (window.innerWidth <= 900) $("#panel").classList.add("open");
   syncPanelControls();
 }
@@ -1691,22 +2147,174 @@ function applyTemplate(tpl) {
   }
 })();
 
-/* ---------------- elements (stickers) ---------------- */
-(function buildStickers() {
+/* ---------------- elements: sticker library + memes ---------------- */
+const STICKER_CATS=["Smileys", "People", "Animals", "Food", "Travel", "Activities", "Objects", "Symbols", "Flags"];
+const STICKERS=[["😀","Grinning Face",0],["😁","Grinning Face With Smiling Eyes",0],["😂","Face With Tears Of Joy",0],["😃","Smiling Face With Open Mouth",0],["😄","Smiling Face With Open Mouth And Smiling Eyes",0],["😅","Smiling Face With Open Mouth And Cold Sweat",0],["😆","Smiling Face With Open Mouth And Tightly-Closed Eyes",0],["😇","Smiling Face With Halo",0],["😈","Smiling Face With Horns",0],["😉","Winking Face",0],["😊","Smiling Face With Smiling Eyes",0],["😋","Face Savouring Delicious Food",0],["😌","Relieved Face",0],["😍","Smiling Face With Heart-Shaped Eyes",0],["😎","Smiling Face With Sunglasses",0],["😏","Smirking Face",0],["😐","Neutral Face",0],["😑","Expressionless Face",0],["😒","Unamused Face",0],["😓","Face With Cold Sweat",0],["😔","Pensive Face",0],["😕","Confused Face",0],["😖","Confounded Face",0],["😗","Kissing Face",0],["😘","Face Throwing A Kiss",0],["😙","Kissing Face With Smiling Eyes",0],["😚","Kissing Face With Closed Eyes",0],["😛","Face With Stuck-Out Tongue",0],["😜","Face With Stuck-Out Tongue And Winking Eye",0],["😝","Face With Stuck-Out Tongue And Tightly-Closed Eyes",0],["😞","Disappointed Face",0],["😟","Worried Face",0],["😠","Angry Face",0],["😡","Pouting Face",0],["😢","Crying Face",0],["😣","Persevering Face",0],["😤","Face With Look Of Triumph",0],["😥","Disappointed But Relieved Face",0],["😦","Frowning Face With Open Mouth",0],["😧","Anguished Face",0],["😨","Fearful Face",0],["😩","Weary Face",0],["😪","Sleepy Face",0],["😫","Tired Face",0],["😬","Grimacing Face",0],["😭","Loudly Crying Face",0],["😮","Face With Open Mouth",0],["😯","Hushed Face",0],["😰","Face With Open Mouth And Cold Sweat",0],["😱","Face Screaming In Fear",0],["😲","Astonished Face",0],["😳","Flushed Face",0],["😴","Sleeping Face",0],["😵","Dizzy Face",0],["😶","Face Without Mouth",0],["😷","Face With Medical Mask",0],["😸","Grinning Cat Face With Smiling Eyes",0],["😹","Cat Face With Tears Of Joy",0],["😺","Smiling Cat Face With Open Mouth",0],["😻","Smiling Cat Face With Heart-Shaped Eyes",0],["😼","Cat Face With Wry Smile",0],["😽","Kissing Cat Face With Closed Eyes",0],["😾","Pouting Cat Face",0],["😿","Crying Cat Face",0],["🙀","Weary Cat Face",0],["🙁","Slightly Frowning Face",0],["🙂","Slightly Smiling Face",0],["🙃","Upside-Down Face",0],["🙄","Face With Rolling Eyes",0],["🙅","Face With No Good Gesture",0],["🙆","Face With Ok Gesture",0],["🙇","Person Bowing Deeply",0],["🙈","See-No-Evil Monkey",0],["🙉","Hear-No-Evil Monkey",0],["🙊","Speak-No-Evil Monkey",0],["🙋","Happy Person Raising One Hand",0],["🙌","Person Raising Both Hands In Celebration",0],["🙍","Person Frowning",0],["🙎","Person With Pouting Face",0],["🙏","Person With Folded Hands",0],["🤐","Zipper-Mouth Face",0],["🤑","Money-Mouth Face",0],["🤒","Face With Thermometer",0],["🤓","Nerd Face",0],["🤔","Thinking Face",0],["🤕","Face With Head-Bandage",0],["🤖","Robot Face",0],["🤗","Hugging Face",0],["🤘","Sign Of The Horns",0],["🤙","Call Me Hand",0],["🤚","Raised Back Of Hand",0],["🤛","Left-Facing Fist",0],["🤜","Right-Facing Fist",0],["🤝","Handshake",0],["🤞","Hand With Index And Middle Fingers Crossed",0],["🤟","I Love You Hand Sign",0],["🤠","Face With Cowboy Hat",0],["🤡","Clown Face",0],["🤢","Nauseated Face",0],["🤣","Rolling On The Floor Laughing",0],["🤤","Drooling Face",0],["🤥","Lying Face",0],["🤦","Face Palm",0],["🤧","Sneezing Face",0],["🤨","Face With One Eyebrow Raised",0],["🤩","Grinning Face With Star Eyes",0],["🤪","Grinning Face With One Large And One Small Eye",0],["🤫","Face With Finger Covering Closed Lips",0],["🤬","Serious Face With Symbols Covering Mouth",0],["🤭","Smiling Face With Smiling Eyes And Hand Covering Mouth",0],["🤮","Face With Open Mouth Vomiting",0],["🤯","Shocked Face With Exploding Head",0],["🥰","Smiling Face With Smiling Eyes And Three Hearts",0],["🥱","Yawning Face",0],["🥲","Smiling Face With Tear",0],["🥳","Face With Party Horn And Party Hat",0],["🥴","Face With Uneven Eyes And Wavy Mouth",0],["🥵","Overheated Face",0],["🥶","Freezing Face",0],["🥸","Disguised Face",0],["🥹","Face Holding Back Tears",0],["🥺","Face With Pleading Eyes",0],["☺️","White Smiling Face",0],["☹️","White Frowning Face",0],["💀","Skull",0],["💁","Information Desk Person",0],["💂","Guardsman",0],["💃","Dancer",0],["👦","Boy",1],["👧","Girl",1],["👨","Man",1],["👩","Woman",1],["👪","Family",1],["👫","Man And Woman Holding Hands",1],["👬","Two Men Holding Hands",1],["👭","Two Women Holding Hands",1],["👮","Police Officer",1],["👯","Woman With Bunny Ears",1],["👰","Bride With Veil",1],["👱","Person With Blond Hair",1],["👲","Man With Gua Pi Mao",1],["👳","Man With Turban",1],["👴","Older Man",1],["👵","Older Woman",1],["👶","Baby",1],["👷","Construction Worker",1],["👸","Princess",1],["👹","Japanese Ogre",1],["👺","Japanese Goblin",1],["👻","Ghost",1],["👼","Baby Angel",1],["👽","Extraterrestrial Alien",1],["👾","Alien Monster",1],["👿","Imp",1],["💄","Lipstick",1],["💅","Nail Polish",1],["💆","Face Massage",1],["💇","Haircut",1],["🧐","Face With Monocle",1],["🧑","Adult",1],["🧒","Child",1],["🧓","Older Adult",1],["🧔","Bearded Person",1],["🧕","Person With Headscarf",1],["🧖","Person In Steamy Room",1],["🧗","Person Climbing",1],["🧘","Person In Lotus Position",1],["🧙","Mage",1],["🧚","Fairy",1],["🧛","Vampire",1],["🧜","Merperson",1],["🧝","Elf",1],["👋","Waving Hand Sign",1],["👌","Ok Hand Sign",1],["👍","Thumbs Up Sign",1],["👎","Thumbs Down Sign",1],["👏","Clapping Hands Sign",1],["👐","Open Hands Sign",1],["✊️","Raised Fist",1],["✋️","Raised Hand",1],["✌️","Victory Hand",1],["✍️","Writing Hand",1],["🤲","Palms Up Together",1],["🤳","Selfie",1],["🧠","Brain",1],["🧡","Orange Heart",1],["🧢","Billed Cap",1],["🧣","Scarf",1],["🧤","Gloves",1],["🧥","Coat",1],["🧦","Socks",1],["🧧","Red Gift Envelope",1],["🧨","Firecracker",1],["🧩","Jigsaw Puzzle Piece",1],["🧪","Test Tube",1],["🧫","Petri Dish",1],["🧬","Dna Double Helix",1],["🧭","Compass",1],["🧮","Abacus",1],["🧯","Fire Extinguisher",1],["🧰","Toolbox",1],["🧱","Brick",1],["🧲","Magnet",1],["🧳","Luggage",1],["🧴","Lotion Bottle",1],["🧵","Spool Of Thread",1],["🧶","Ball Of Yarn",1],["🧷","Safety Pin",1],["🧸","Teddy Bear",1],["🧹","Broom",1],["🧺","Basket",1],["🧻","Roll Of Paper",1],["🧼","Bar Of Soap",1],["🧽","Sponge",1],["🧾","Receipt",1],["🧿","Nazar Amulet",1],["🐀","Rat",2],["🐁","Mouse",2],["🐂","Ox",2],["🐃","Water Buffalo",2],["🐄","Cow",2],["🐅","Tiger",2],["🐆","Leopard",2],["🐇","Rabbit",2],["🐈","Cat",2],["🐉","Dragon",2],["🐊","Crocodile",2],["🐋","Whale",2],["🐌","Snail",2],["🐍","Snake",2],["🐎","Horse",2],["🐏","Ram",2],["🐐","Goat",2],["🐑","Sheep",2],["🐒","Monkey",2],["🐓","Rooster",2],["🐔","Chicken",2],["🐕","Dog",2],["🐖","Pig",2],["🐗","Boar",2],["🐘","Elephant",2],["🐙","Octopus",2],["🐚","Spiral Shell",2],["🐛","Bug",2],["🐜","Ant",2],["🐝","Honeybee",2],["🐞","Lady Beetle",2],["🐟","Fish",2],["🐠","Tropical Fish",2],["🐡","Blowfish",2],["🐢","Turtle",2],["🐣","Hatching Chick",2],["🐤","Baby Chick",2],["🐥","Front-Facing Baby Chick",2],["🐦","Bird",2],["🐧","Penguin",2],["🐨","Koala",2],["🐩","Poodle",2],["🐪","Dromedary Camel",2],["🐫","Bactrian Camel",2],["🐬","Dolphin",2],["🐭","Mouse Face",2],["🐮","Cow Face",2],["🐯","Tiger Face",2],["🐰","Rabbit Face",2],["🐱","Cat Face",2],["🐲","Dragon Face",2],["🐳","Spouting Whale",2],["🐴","Horse Face",2],["🐵","Monkey Face",2],["🐶","Dog Face",2],["🐷","Pig Face",2],["🐸","Frog Face",2],["🐹","Hamster Face",2],["🐺","Wolf Face",2],["🐻","Bear Face",2],["🐼","Panda Face",2],["🐽","Pig Nose",2],["🐾","Paw Prints",2],["🐿","Chipmunk",2],["🦀","Crab",2],["🦁","Lion Face",2],["🦂","Scorpion",2],["🦃","Turkey",2],["🦄","Unicorn Face",2],["🦅","Eagle",2],["🦆","Duck",2],["🦇","Bat",2],["🦈","Shark",2],["🦉","Owl",2],["🦊","Fox Face",2],["🦋","Butterfly",2],["🦌","Deer",2],["🦍","Gorilla",2],["🦎","Lizard",2],["🦏","Rhinoceros",2],["🦐","Shrimp",2],["🦑","Squid",2],["🦒","Giraffe Face",2],["🦓","Zebra Face",2],["🦔","Hedgehog",2],["🦕","Sauropod",2],["🦖","T-Rex",2],["🦗","Cricket",2],["🦘","Kangaroo",2],["🦙","Llama",2],["🦚","Peacock",2],["🦛","Hippopotamus",2],["🦜","Parrot",2],["🦝","Raccoon",2],["🦞","Lobster",2],["🦟","Mosquito",2],["🦠","Microbe",2],["🦡","Badger",2],["🦢","Swan",2],["🌱","Seedling",2],["🌲","Evergreen Tree",2],["🌳","Deciduous Tree",2],["🌴","Palm Tree",2],["🌵","Cactus",2],["🌶","Hot Pepper",2],["🌷","Tulip",2],["🌸","Cherry Blossom",2],["🌹","Rose",2],["🌺","Hibiscus",2],["🌻","Sunflower",2],["🌼","Blossom",2],["🌽","Ear Of Maize",2],["🌾","Ear Of Rice",2],["🌿","Herb",2],["🍀","Four Leaf Clover",2],["🍁","Maple Leaf",2],["🍂","Fallen Leaf",2],["🍃","Leaf Fluttering In Wind",2],["🍅","Tomato",3],["🍆","Aubergine",3],["🍇","Grapes",3],["🍈","Melon",3],["🍉","Watermelon",3],["🍊","Tangerine",3],["🍋","Lemon",3],["🍌","Banana",3],["🍍","Pineapple",3],["🍎","Red Apple",3],["🍏","Green Apple",3],["🍐","Pear",3],["🍑","Peach",3],["🍒","Cherries",3],["🍓","Strawberry",3],["🍔","Hamburger",3],["🍕","Slice Of Pizza",3],["🍖","Meat On Bone",3],["🍗","Poultry Leg",3],["🍘","Rice Cracker",3],["🍙","Rice Ball",3],["🍚","Cooked Rice",3],["🍛","Curry And Rice",3],["🍜","Steaming Bowl",3],["🍝","Spaghetti",3],["🍞","Bread",3],["🍟","French Fries",3],["🍠","Roasted Sweet Potato",3],["🍡","Dango",3],["🍢","Oden",3],["🍣","Sushi",3],["🍤","Fried Shrimp",3],["🍥","Fish Cake With Swirl Design",3],["🍦","Soft Ice Cream",3],["🍧","Shaved Ice",3],["🍨","Ice Cream",3],["🍩","Doughnut",3],["🍪","Cookie",3],["🍫","Chocolate Bar",3],["🍬","Candy",3],["🍭","Lollipop",3],["🍮","Custard",3],["🍯","Honey Pot",3],["🍰","Shortcake",3],["🍱","Bento Box",3],["🍲","Pot Of Food",3],["🍳","Cooking",3],["🍴","Fork And Knife",3],["🍵","Teacup Without Handle",3],["🍶","Sake Bottle And Cup",3],["🍷","Wine Glass",3],["🍸","Cocktail Glass",3],["🍹","Tropical Drink",3],["🍺","Beer Mug",3],["🍻","Clinking Beer Mugs",3],["🍼","Baby Bottle",3],["🍽","Fork And Knife With Plate",3],["🍾","Bottle With Popping Cork",3],["🍿","Popcorn",3],["🥐","Croissant",3],["🥑","Avocado",3],["🥒","Cucumber",3],["🥓","Bacon",3],["🥔","Potato",3],["🥕","Carrot",3],["🥖","Baguette Bread",3],["🥗","Green Salad",3],["🥘","Shallow Pan Of Food",3],["🥙","Stuffed Flatbread",3],["🥚","Egg",3],["🥛","Glass Of Milk",3],["🥜","Peanuts",3],["🥝","Kiwifruit",3],["🥞","Pancakes",3],["🥟","Dumpling",3],["🥠","Fortune Cookie",3],["🥡","Takeout Box",3],["🥢","Chopsticks",3],["🥣","Bowl With Spoon",3],["🥤","Cup With Straw",3],["🥥","Coconut",3],["🥦","Broccoli",3],["🥧","Pie",3],["🥨","Pretzel",3],["🥩","Cut Of Meat",3],["🥪","Sandwich",3],["🥫","Canned Food",3],["🥬","Leafy Green",3],["🥭","Mango",3],["🥮","Moon Cake",3],["🥯","Bagel",3],["🧀","Cheese Wedge",3],["🧁","Cupcake",3],["🧂","Salt Shaker",3],["🧃","Beverage Box",3],["🧄","Garlic",3],["🧅","Onion",3],["🧆","Falafel",3],["🧇","Waffle",3],["🧈","Butter",3],["🧉","Mate Drink",3],["🧊","Ice Cube",3],["🧋","Bubble Tea",3],["☕️","Hot Beverage",3],["🥂","Clinking Glasses",3],["🥃","Tumbler Glass",3],["🥄","Spoon",3],["🥅","Goal Net",3],["🥆","Rifle",3],["🥇","First Place Medal",3],["🥈","Second Place Medal",3],["🥉","Third Place Medal",3],["🚀","Rocket",4],["🚁","Helicopter",4],["🚂","Steam Locomotive",4],["🚃","Railway Car",4],["🚄","High-Speed Train",4],["🚅","High-Speed Train With Bullet Nose",4],["🚆","Train",4],["🚇","Metro",4],["🚈","Light Rail",4],["🚉","Station",4],["🚊","Tram",4],["🚋","Tram Car",4],["🚌","Bus",4],["🚍","Oncoming Bus",4],["🚎","Trolleybus",4],["🚏","Bus Stop",4],["🚐","Minibus",4],["🚑","Ambulance",4],["🚒","Fire Engine",4],["🚓","Police Car",4],["🚔","Oncoming Police Car",4],["🚕","Taxi",4],["🚖","Oncoming Taxi",4],["🚗","Automobile",4],["🚘","Oncoming Automobile",4],["🚙","Recreational Vehicle",4],["🚚","Delivery Truck",4],["🚛","Articulated Lorry",4],["🚜","Tractor",4],["🚝","Monorail",4],["🚞","Mountain Railway",4],["🚟","Suspension Railway",4],["🚠","Mountain Cableway",4],["🚡","Aerial Tramway",4],["🚢","Ship",4],["🚣","Rowboat",4],["🚤","Speedboat",4],["🚥","Horizontal Traffic Light",4],["🚦","Vertical Traffic Light",4],["🚧","Construction Sign",4],["🚨","Police Cars Revolving Light",4],["🚩","Triangular Flag On Post",4],["🚪","Door",4],["🚫","No Entry Sign",4],["🚬","Smoking Symbol",4],["🚭","No Smoking Symbol",4],["🚮","Put Litter In Its Place Symbol",4],["🚯","Do Not Litter Symbol",4],["🚰","Potable Water Symbol",4],["🚱","Non-Potable Water Symbol",4],["🚲","Bicycle",4],["🚳","No Bicycles",4],["🚴","Bicyclist",4],["🚵","Mountain Bicyclist",4],["🚶","Pedestrian",4],["🚷","No Pedestrians",4],["🚸","Children Crossing",4],["🚹","Mens Symbol",4],["🚺","Womens Symbol",4],["🚻","Restroom",4],["🚼","Baby Symbol",4],["🚽","Toilet",4],["🚾","Water Closet",4],["🚿","Shower",4],["🛀","Bath",4],["🛁","Bathtub",4],["🛂","Passport Control",4],["🛃","Customs",4],["🛄","Baggage Claim",4],["🛅","Left Luggage",4],["🛆","Triangle With Rounded Corners",4],["🛇","Prohibited Sign",4],["🛈","Circled Information Source",4],["🛉","Boys Symbol",4],["🛊","Girls Symbol",4],["🛋","Couch And Lamp",4],["🛌","Sleeping Accommodation",4],["🛍","Shopping Bags",4],["🛎","Bellhop Bell",4],["🛏","Bed",4],["🛐","Place Of Worship",4],["🛑","Octagonal Sign",4],["🛒","Shopping Trolley",4],["🛓","Stupa",4],["🛔","Pagoda",4],["🛕","Hindu Temple",4],["🛖","Hut",4],["🛗","Elevator",4],["🛜","Wireless",4],["🛝","Playground Slide",4],["🛞","Wheel",4],["🛟","Ring Buoy",4],["🛠","Hammer And Wrench",4],["🛡","Shield",4],["🛢","Oil Drum",4],["🛣","Motorway",4],["🛤","Railway Track",4],["🛥","Motor Boat",4],["🛦","Up-Pointing Military Airplane",4],["🛧","Up-Pointing Airplane",4],["🛨","Up-Pointing Small Airplane",4],["🛩","Small Airplane",4],["🛪","Northeast-Pointing Airplane",4],["🛫","Airplane Departure",4],["🛬","Airplane Arriving",4],["🛰","Satellite",4],["🛱","Oncoming Fire Engine",4],["🛲","Diesel Locomotive",4],["🛳","Passenger Ship",4],["🛴","Scooter",4],["🛵","Motor Scooter",4],["🛶","Canoe",4],["🛷","Sled",4],["🛸","Flying Saucer",4],["🛹","Skateboard",4],["🛺","Auto Rickshaw",4],["🛻","Pickup Truck",4],["🛼","Roller Skate",4],["🏔","Snow Capped Mountain",4],["🏕","Camping",4],["🏖","Beach With Umbrella",4],["🏗","Building Construction",4],["🏘","House Buildings",4],["🏙","Cityscape",4],["🏚","Derelict House Building",4],["🏛","Classical Building",4],["🏜","Desert",4],["🏝","Desert Island",4],["🏞","National Park",4],["🏟","Stadium",4],["🏠","House Building",4],["🏡","House With Garden",4],["🏢","Office Building",4],["🏣","Japanese Post Office",4],["🏤","European Post Office",4],["🏥","Hospital",4],["🏦","Bank",4],["🏧","Automated Teller Machine",4],["🏨","Hotel",4],["🏩","Love Hotel",4],["🏪","Convenience Store",4],["🏫","School",4],["🏬","Department Store",4],["🏭","Factory",4],["🏮","Izakaya Lantern",4],["🏯","Japanese Castle",4],["🏰","European Castle",4],["🗺","World Map",4],["🗻","Mount Fuji",4],["🗼","Tokyo Tower",4],["🗽","Statue Of Liberty",4],["🗾","Silhouette Of Japan",4],["🗿","Moyai",4],["⛰️","Mountain",4],["⛱️","Umbrella On Ground",4],["⛲️","Fountain",4],["⛳️","Flag In Hole",4],["⛴️","Ferry",4],["⛵️","Sailboat",4],["⛷️","Skier",4],["⛸️","Ice Skate",4],["⛹️","Person With Ball",4],["⛺️","Tent",4],["⛽️","Fuel Pump",4],["✈️","Airplane",4],["🎠","Carousel Horse",5],["🎡","Ferris Wheel",5],["🎢","Roller Coaster",5],["🎣","Fishing Pole And Fish",5],["🎤","Microphone",5],["🎥","Movie Camera",5],["🎦","Cinema",5],["🎧","Headphone",5],["🎨","Artist Palette",5],["🎩","Top Hat",5],["🎪","Circus Tent",5],["🎫","Ticket",5],["🎬","Clapper Board",5],["🎭","Performing Arts",5],["🎮","Video Game",5],["🎯","Direct Hit",5],["🎰","Slot Machine",5],["🎱","Billiards",5],["🎲","Game Die",5],["🎳","Bowling",5],["🎴","Flower Playing Cards",5],["🎵","Musical Note",5],["🎶","Multiple Musical Notes",5],["🎷","Saxophone",5],["🎸","Guitar",5],["🎹","Musical Keyboard",5],["🎺","Trumpet",5],["🎻","Violin",5],["🎼","Musical Score",5],["🎽","Running Shirt With Sash",5],["🎾","Tennis Racquet And Ball",5],["🎿","Ski And Ski Boot",5],["🏀","Basketball And Hoop",5],["🏁","Chequered Flag",5],["🏂","Snowboarder",5],["🏃","Runner",5],["🏄","Surfer",5],["🏅","Sports Medal",5],["🏆","Trophy",5],["🏇","Horse Racing",5],["🏈","American Football",5],["🏉","Rugby Football",5],["🏊","Swimmer",5],["🏋","Weight Lifter",5],["🏌","Golfer",5],["🏍","Racing Motorcycle",5],["🏎","Racing Car",5],["🏏","Cricket Bat And Ball",5],["⚽️","Soccer Ball",5],["⚾️","Baseball",5],["🧞","Genie",5],["🧟","Zombie",5],["🥊","Boxing Glove",5],["🥋","Martial Arts Uniform",5],["🥌","Curling Stone",5],["🥍","Lacrosse Stick And Ball",5],["🥎","Softball",5],["🥏","Flying Disc",5],["💠","Diamond Shape With A Dot Inside",6],["💡","Electric Light Bulb",6],["💢","Anger Symbol",6],["💣","Bomb",6],["💤","Sleeping Symbol",6],["💥","Collision Symbol",6],["💦","Splashing Sweat Symbol",6],["💧","Droplet",6],["💨","Dash Symbol",6],["💩","Pile Of Poo",6],["💪","Flexed Biceps",6],["💫","Dizzy Symbol",6],["💬","Speech Balloon",6],["💭","Thought Balloon",6],["💮","White Flower",6],["💯","Hundred Points Symbol",6],["💰","Money Bag",6],["💱","Currency Exchange",6],["💲","Heavy Dollar Sign",6],["💳","Credit Card",6],["💴","Banknote With Yen Sign",6],["💵","Banknote With Dollar Sign",6],["💶","Banknote With Euro Sign",6],["💷","Banknote With Pound Sign",6],["💸","Money With Wings",6],["💹","Chart With Upwards Trend And Yen Sign",6],["💺","Seat",6],["💻","Personal Computer",6],["💼","Briefcase",6],["💽","Minidisc",6],["💾","Floppy Disk",6],["💿","Optical Disc",6],["📀","Dvd",6],["📁","File Folder",6],["📂","Open File Folder",6],["📃","Page With Curl",6],["📄","Page Facing Up",6],["📅","Calendar",6],["📆","Tear-Off Calendar",6],["📇","Card Index",6],["📈","Chart With Upwards Trend",6],["📉","Chart With Downwards Trend",6],["📊","Bar Chart",6],["📋","Clipboard",6],["📌","Pushpin",6],["📍","Round Pushpin",6],["📎","Paperclip",6],["📏","Straight Ruler",6],["📐","Triangular Ruler",6],["📑","Bookmark Tabs",6],["📒","Ledger",6],["📓","Notebook",6],["📔","Notebook With Decorative Cover",6],["📕","Closed Book",6],["📖","Open Book",6],["📗","Green Book",6],["📘","Blue Book",6],["📙","Orange Book",6],["📚","Books",6],["📛","Name Badge",6],["📜","Scroll",6],["📝","Memo",6],["📞","Telephone Receiver",6],["📟","Pager",6],["📠","Fax Machine",6],["📡","Satellite Antenna",6],["📢","Public Address Loudspeaker",6],["📣","Cheering Megaphone",6],["📤","Outbox Tray",6],["📥","Inbox Tray",6],["📦","Package",6],["📧","E-Mail Symbol",6],["📨","Incoming Envelope",6],["📩","Envelope With Downwards Arrow Above",6],["📪","Closed Mailbox With Lowered Flag",6],["📫","Closed Mailbox With Raised Flag",6],["📬","Open Mailbox With Raised Flag",6],["📭","Open Mailbox With Lowered Flag",6],["📮","Postbox",6],["📯","Postal Horn",6],["📰","Newspaper",6],["📱","Mobile Phone",6],["📲","Mobile Phone With Rightwards Arrow At Left",6],["📳","Vibration Mode",6],["📴","Mobile Phone Off",6],["📵","No Mobile Phones",6],["📶","Antenna With Bars",6],["📷","Camera",6],["📸","Camera With Flash",6],["📹","Video Camera",6],["📺","Television",6],["📻","Radio",6],["📼","Videocassette",6],["📽","Film Projector",6],["📾","Portable Stereo",6],["📿","Prayer Beads",6],["🌀","Cyclone",6],["🌁","Foggy",6],["🌂","Closed Umbrella",6],["🌃","Night With Stars",6],["🌄","Sunrise Over Mountains",6],["🌅","Sunrise",6],["🌆","Cityscape At Dusk",6],["🌇","Sunset Over Buildings",6],["🌈","Rainbow",6],["🌉","Bridge At Night",6],["🌊","Water Wave",6],["🌋","Volcano",6],["🌌","Milky Way",6],["🌍","Earth Globe Europe-Africa",6],["🌎","Earth Globe Americas",6],["🌏","Earth Globe Asia-Australia",6],["🌐","Globe With Meridians",6],["🌑","New Moon Symbol",6],["🌒","Waxing Crescent Moon Symbol",6],["🌓","First Quarter Moon Symbol",6],["🌔","Waxing Gibbous Moon Symbol",6],["🌕","Full Moon Symbol",6],["🌖","Waning Gibbous Moon Symbol",6],["🌗","Last Quarter Moon Symbol",6],["🌘","Waning Crescent Moon Symbol",6],["🌙","Crescent Moon",6],["🌚","New Moon With Face",6],["🌛","First Quarter Moon With Face",6],["🌜","Last Quarter Moon With Face",6],["🌝","Full Moon With Face",6],["🌞","Sun With Face",6],["🌟","Glowing Star",6],["🌠","Shooting Star",6],["🕐","Clock Face One Oclock",6],["🕑","Clock Face Two Oclock",6],["🕒","Clock Face Three Oclock",6],["🕓","Clock Face Four Oclock",6],["🕔","Clock Face Five Oclock",6],["🕕","Clock Face Six Oclock",6],["🕖","Clock Face Seven Oclock",6],["🕗","Clock Face Eight Oclock",6],["🕘","Clock Face Nine Oclock",6],["🕙","Clock Face Ten Oclock",6],["🕚","Clock Face Eleven Oclock",6],["🕛","Clock Face Twelve Oclock",6],["🕜","Clock Face One-Thirty",6],["🕝","Clock Face Two-Thirty",6],["🕞","Clock Face Three-Thirty",6],["🕟","Clock Face Four-Thirty",6],["🕠","Clock Face Five-Thirty",6],["🕡","Clock Face Six-Thirty",6],["🕢","Clock Face Seven-Thirty",6],["🕣","Clock Face Eight-Thirty",6],["🕤","Clock Face Nine-Thirty",6],["🕥","Clock Face Ten-Thirty",6],["🕦","Clock Face Eleven-Thirty",6],["🕧","Clock Face Twelve-Thirty",6],["⌚️","Watch",6],["⌛️","Hourglass",6],["⌨️","Keyboard",6],["⏏️","Eject Symbol",6],["⏩️","Black Right-Pointing Double Triangle",6],["⏪️","Black Left-Pointing Double Triangle",6],["⏫️","Black Up-Pointing Double Triangle",6],["⏬️","Black Down-Pointing Double Triangle",6],["⏭️","Black Right-Pointing Double Triangle With Vertical Bar",6],["⏮️","Black Left-Pointing Double Triangle With Vertical Bar",6],["⏰️","Alarm Clock",6],["⏱️","Stopwatch",6],["⏲️","Timer Clock",6],["⏳️","Hourglass With Flowing Sand",6],["⏸️","Double Vertical Bar",6],["⏹️","Black Square For Stop",6],["⏺️","Black Circle For Record",6],["☎️","Black Telephone",6],["☐️","Ballot Box",6],["☑️","Ballot Box With Check",6],["☔️","Umbrella With Rain Drops",6],["☘️","Shamrock",6],["☝️","White Up Pointing Index",6],["☠️","Skull And Crossbones",6],["☢️","Radioactive Sign",6],["☣️","Biohazard Sign",6],["☦️","Orthodox Cross",6],["☪️","Star And Crescent",6],["☮️","Peace Symbol",6],["☯️","Yin Yang",6],["☸️","Wheel Of Dharma",6],["♀️","Female Sign",6],["♂️","Male Sign",6],["♨️","Hot Springs",6],["♻️","Black Universal Recycling Symbol",6],["♾️","Permanent Paper Sign",6],["♿️","Wheelchair Symbol",6],["⚒️","Hammer And Pick",6],["⚔️","Crossed Swords",6],["⚕️","Staff Of Aesculapius",6],["⚖️","Scales",6],["⚗️","Alembic",6],["⚙️","Gear",6],["⚛️","Atom Symbol",6],["⚜️","Fleur-De-Lis",6],["⚠️","Warning Sign",6],["⚡️","High Voltage Sign",6],["⚪️","Medium White Circle",6],["⚫️","Medium Black Circle",6],["⚰️","Coffin",6],["⚱️","Funeral Urn",6],["⛄️","Snowman Without Snow",6],["⛅️","Sun Behind Cloud",6],["⛈️","Thunder Cloud And Rain",6],["⛎️","Ophiuchus",6],["⛏️","Pick",6],["⛐️","Car Sliding",6],["⛑️","Helmet With White Cross",6],["⛓️","Chains",6],["⛔️","No Entry",6],["⛩️","Shinto Shrine",6],["⛪️","Church",6],["✂️","Black Scissors",6],["✅️","White Heavy Check Mark",6],["✉️","Envelope",6],["✒️","Black Nib",6],["✔️","Heavy Check Mark",6],["✖️","Heavy Multiplication X",6],["✝️","Latin Cross",6],["✡️","Star Of David",6],["✨️","Sparkles",6],["✳️","Eight Spoked Asterisk",6],["✴️","Eight Pointed Black Star",6],["❄️","Snowflake",6],["❇️","Sparkle",6],["❌️","Cross Mark",6],["❎️","Negative Squared Cross Mark",6],["❓️","Black Question Mark Ornament",6],["❔️","White Question Mark Ornament",6],["❕️","White Exclamation Mark Ornament",6],["❗️","Heavy Exclamation Mark Symbol",6],["❣️","Heavy Heart Exclamation Mark Ornament",6],["❤️","Heavy Black Heart",6],["➕️","Heavy Plus Sign",6],["➖️","Heavy Minus Sign",6],["➗️","Heavy Division Sign",6],["➡️","Black Rightwards Arrow",6],["➰️","Curly Loop",6],["➿️","Double Curly Loop",6],["⤴️","Arrow Pointing Rightwards Then Curving Upwards",6],["⤵️","Arrow Pointing Rightwards Then Curving Downwards",6],["⬅️","Leftwards Black Arrow",6],["⬆️","Upwards Black Arrow",6],["⬇️","Downwards Black Arrow",6],["⬛️","Black Large Square",6],["⬜️","White Large Square",6],["⭐️","White Medium Star",6],["⭕️","Heavy Large Circle",6],["〰","Wavy Dash",6],["〽","Part Alternation Mark",6],["㊗","Circled Ideograph Congratulation",6],["㊙","Circled Ideograph Secret",6],["🅰️","Negative Squared Latin Capital Letter A",7],["🅱️","Negative Squared Latin Capital Letter B",7],["🅲️","Negative Squared Latin Capital Letter C",7],["🅳️","Negative Squared Latin Capital Letter D",7],["🅴️","Negative Squared Latin Capital Letter E",7],["🅵️","Negative Squared Latin Capital Letter F",7],["🅶️","Negative Squared Latin Capital Letter G",7],["🅷️","Negative Squared Latin Capital Letter H",7],["🅸️","Negative Squared Latin Capital Letter I",7],["🅹️","Negative Squared Latin Capital Letter J",7],["🅺️","Negative Squared Latin Capital Letter K",7],["🅻️","Negative Squared Latin Capital Letter L",7],["🅼️","Negative Squared Latin Capital Letter M",7],["🅽️","Negative Squared Latin Capital Letter N",7],["🅾️","Negative Squared Latin Capital Letter O",7],["🅿️","Negative Squared Latin Capital Letter P",7],["🆀️","Negative Squared Latin Capital Letter Q",7],["🆁️","Negative Squared Latin Capital Letter R",7],["🆂️","Negative Squared Latin Capital Letter S",7],["🆃️","Negative Squared Latin Capital Letter T",7],["🆄️","Negative Squared Latin Capital Letter U",7],["🆅️","Negative Squared Latin Capital Letter V",7],["🆆️","Negative Squared Latin Capital Letter W",7],["🆇️","Negative Squared Latin Capital Letter X",7],["🆈️","Negative Squared Latin Capital Letter Y",7],["🆉️","Negative Squared Latin Capital Letter Z",7],["🆊️","Crossed Negative Squared Latin Capital Letter P",7],["🆋️","Negative Squared Ic",7],["🆌️","Negative Squared Pa",7],["🆍️","Negative Squared Sa",7],["🆎️","Negative Squared Ab",7],["🆏️","Negative Squared Wc",7],["🆐️","Square Dj",7],["🆑️","Squared Cl",7],["🆒️","Squared Cool",7],["🆓️","Squared Free",7],["🆔️","Squared Id",7],["🆕️","Squared New",7],["🆖️","Squared Ng",7],["🆗️","Squared Ok",7],["🆘️","Squared Sos",7],["🆙️","Squared Up With Exclamation Mark",7],["🆚️","Squared Vs",7],["🈁️","Squared Katakana Koko",7],["🈂️","Squared Katakana Sa",7],["🈐️","Squared Cjk Unified Ideograph-624B",7],["🈑️","Squared Cjk Unified Ideograph-5B57",7],["🈒️","Squared Cjk Unified Ideograph-53Cc",7],["🈓️","Squared Katakana De",7],["🈔️","Squared Cjk Unified Ideograph-4E8C",7],["🈕️","Squared Cjk Unified Ideograph-591A",7],["🈖️","Squared Cjk Unified Ideograph-89E3",7],["🈗️","Squared Cjk Unified Ideograph-5929",7],["🈘️","Squared Cjk Unified Ideograph-4Ea4",7],["🈙️","Squared Cjk Unified Ideograph-6620",7],["🈚️","Squared Cjk Unified Ideograph-7121",7],["🈛️","Squared Cjk Unified Ideograph-6599",7],["🈜️","Squared Cjk Unified Ideograph-524D",7],["🈝️","Squared Cjk Unified Ideograph-5F8C",7],["🈞️","Squared Cjk Unified Ideograph-518D",7],["🈟️","Squared Cjk Unified Ideograph-65B0",7],["🈠️","Squared Cjk Unified Ideograph-521D",7],["🈡️","Squared Cjk Unified Ideograph-7D42",7],["🈢️","Squared Cjk Unified Ideograph-751F",7],["🈣️","Squared Cjk Unified Ideograph-8Ca9",7],["🈤️","Squared Cjk Unified Ideograph-58F0",7],["🈥️","Squared Cjk Unified Ideograph-5439",7],["🈦️","Squared Cjk Unified Ideograph-6F14",7],["🈧️","Squared Cjk Unified Ideograph-6295",7],["🈨️","Squared Cjk Unified Ideograph-6355",7],["🈩️","Squared Cjk Unified Ideograph-4E00",7],["🈪️","Squared Cjk Unified Ideograph-4E09",7],["🈫️","Squared Cjk Unified Ideograph-904A",7],["🈬️","Squared Cjk Unified Ideograph-5De6",7],["🈭️","Squared Cjk Unified Ideograph-4E2D",7],["🈮️","Squared Cjk Unified Ideograph-53F3",7],["🈯️","Squared Cjk Unified Ideograph-6307",7],["♈️","Aries",7],["♉️","Taurus",7],["♊️","Gemini",7],["♋️","Cancer",7],["♌️","Leo",7],["♍️","Virgo",7],["♎️","Libra",7],["♏️","Scorpius",7],["♐️","Sagittarius",7],["♑️","Capricorn",7],["♒️","Aquarius",7],["♓️","Pisces",7],["♔️","White Chess King",7],["♕️","White Chess Queen",7],["♖️","White Chess Rook",7],["♗️","White Chess Bishop",7],["♘️","White Chess Knight",7],["♙️","White Chess Pawn",7],["♚️","Black Chess King",7],["♛️","Black Chess Queen",7],["♜️","Black Chess Rook",7],["♝️","Black Chess Bishop",7],["♞️","Black Chess Knight",7],["♟️","Black Chess Pawn",7],["♠️","Black Spade Suit",7],["♡️","White Heart Suit",7],["♢️","White Diamond Suit",7],["♣️","Black Club Suit",7],["♤️","White Spade Suit",7],["♥️","Black Heart Suit",7],["♦️","Black Diamond Suit",7],["♧️","White Club Suit",7],["♩️","Quarter Note",7],["♪️","Eighth Note",7],["♫️","Beamed Eighth Notes",7],["♬️","Beamed Sixteenth Notes",7],["♭️","Music Flat Sign",7],["♮️","Music Natural Sign",7],["♯️","Music Sharp Sign",7],["🔀","Twisted Rightwards Arrows",7],["🔁","Clockwise Rightwards And Leftwards Open Circle Arrows",7],["🔂","Clockwise Rightwards And Leftwards Open Circle Arrows With Circled One Overlay",7],["🔃","Clockwise Downwards And Upwards Open Circle Arrows",7],["🔄","Anticlockwise Downwards And Upwards Open Circle Arrows",7],["🔅","Low Brightness Symbol",7],["🔆","High Brightness Symbol",7],["🔇","Speaker With Cancellation Stroke",7],["🔈","Speaker",7],["🔉","Speaker With One Sound Wave",7],["🔊","Speaker With Three Sound Waves",7],["🔋","Battery",7],["🔌","Electric Plug",7],["🔍","Left-Pointing Magnifying Glass",7],["🔎","Right-Pointing Magnifying Glass",7],["🔏","Lock With Ink Pen",7],["🔐","Closed Lock With Key",7],["🔑","Key",7],["🔒","Lock",7],["🔓","Open Lock",7],["🔔","Bell",7],["🔕","Bell With Cancellation Stroke",7],["🔖","Bookmark",7],["🔗","Link Symbol",7],["🔘","Radio Button",7],["🔙","Back With Leftwards Arrow Above",7],["🔚","End With Leftwards Arrow Above",7],["🔛","On With Exclamation Mark With Left Right Arrow Above",7],["🔜","Soon With Rightwards Arrow Above",7],["🔝","Top With Upwards Arrow Above",7],["🔞","No One Under Eighteen Symbol",7],["🔟","Keycap Ten",7],["🔠","Input Symbol For Latin Capital Letters",7],["🔡","Input Symbol For Latin Small Letters",7],["🔢","Input Symbol For Numbers",7],["🔣","Input Symbol For Symbols",7],["🔤","Input Symbol For Latin Letters",7],["🔥","Fire",7],["🔦","Electric Torch",7],["🔧","Wrench",7],["🔨","Hammer",7],["🔩","Nut And Bolt",7],["🔪","Hocho",7],["🔫","Pistol",7],["🔬","Microscope",7],["🔭","Telescope",7],["🔮","Crystal Ball",7],["🔯","Six Pointed Star With Middle Dot",7],["🔰","Japanese Symbol For Beginner",7],["🔱","Trident Emblem",7],["🔲","Black Square Button",7],["🔳","White Square Button",7],["🔴","Large Red Circle",7],["🔵","Large Blue Circle",7],["🔶","Large Orange Diamond",7],["🔷","Large Blue Diamond",7],["🔸","Small Orange Diamond",7],["🔹","Small Blue Diamond",7],["🔺","Up-Pointing Red Triangle",7],["🔻","Down-Pointing Red Triangle",7],["🔼","Up-Pointing Small Red Triangle",7],["🔽","Down-Pointing Small Red Triangle",7],["🟠","Large Orange Circle",7],["🟡","Large Yellow Circle",7],["🟢","Large Green Circle",7],["🟣","Large Purple Circle",7],["🟤","Large Brown Circle",7],["🟥","Large Red Square",7],["🟦","Large Blue Square",7],["🟧","Large Orange Square",7],["🟨","Large Yellow Square",7],["🟩","Large Green Square",7],["🟪","Large Purple Square",7],["🟫","Large Brown Square",7],["‼️","Double Exclamation Mark",7],["⁉️","Exclamation Question Mark",7],["™️","Trade Mark Sign",7],["ℹ️","Information Source",7],["↔️","Left Right Arrow",7],["↕️","Up Down Arrow",7],["↖️","North West Arrow",7],["↗️","North East Arrow",7],["↘️","South East Arrow",7],["↙️","South West Arrow",7],["↩️","Leftwards Arrow With Hook",7],["↪️","Rightwards Arrow With Hook",7],["▪️","Black Small Square",7],["▫️","White Small Square",7],["▶️","Black Right-Pointing Triangle",7],["◀️","Black Left-Pointing Triangle",7],["◻️","White Medium Square",7],["◼️","Black Medium Square",7],["◽️","White Medium Small Square",7],["◾️","Black Medium Small Square",7],["🀄","Mahjong Tile Red Dragon",7],["🃏","Playing Card Black Joker",7],["🈲","Squared Cjk Unified Ideograph-7981",7],["🈳","Squared Cjk Unified Ideograph-7A7A",7],["🈴","Squared Cjk Unified Ideograph-5408",7],["🈵","Squared Cjk Unified Ideograph-6E80",7],["🈶","Squared Cjk Unified Ideograph-6709",7],["🈷","Squared Cjk Unified Ideograph-6708",7],["🈸","Squared Cjk Unified Ideograph-7533",7],["🈹","Squared Cjk Unified Ideograph-5272",7],["🈺","Squared Cjk Unified Ideograph-55B6",7],["🉐","Circled Ideograph Advantage",7],["🉑","Circled Ideograph Accept",7],["🟰","Heavy Equals Sign",7],["🇮🇳","Flag India (IN)",8],["🇺🇸","Flag United States (US)",8],["🇬🇧","Flag United Kingdom (GB)",8],["🇨🇦","Flag Canada (CA)",8],["🇦🇺","Flag Australia (AU)",8],["🇩🇪","Flag Germany (DE)",8],["🇫🇷","Flag France (FR)",8],["🇮🇹","Flag Italy (IT)",8],["🇪🇸","Flag Spain (ES)",8],["🇵🇹","Flag Portugal (PT)",8],["🇳🇱","Flag Netherlands (NL)",8],["🇧🇪","Flag BE (BE)",8],["🇨🇭","Flag CH (CH)",8],["🇦🇹","Flag AT (AT)",8],["🇸🇪","Flag Sweden (SE)",8],["🇳🇴","Flag Norway (NO)",8],["🇩🇰","Flag Denmark (DK)",8],["🇫🇮","Flag Finland (FI)",8],["🇮🇪","Flag Ireland (IE)",8],["🇵🇱","Flag Poland (PL)",8],["🇨🇿","Flag CZ (CZ)",8],["🇸🇰","Flag SK (SK)",8],["🇭🇺","Flag HU (HU)",8],["🇷🇴","Flag RO (RO)",8],["🇧🇬","Flag BG (BG)",8],["🇭🇷","Flag HR (HR)",8],["🇷🇸","Flag RS (RS)",8],["🇧🇦","Flag BA (BA)",8],["🇲🇪","Flag ME (ME)",8],["🇲🇰","Flag MK (MK)",8],["🇦🇱","Flag AL (AL)",8],["🇬🇷","Flag Greece (GR)",8],["🇹🇷","Flag Turkey (TR)",8],["🇷🇺","Flag Russia (RU)",8],["🇺🇦","Flag Ukraine (UA)",8],["🇧🇾","Flag BY (BY)",8],["🇱🇹","Flag LT (LT)",8],["🇱🇻","Flag LV (LV)",8],["🇪🇪","Flag EE (EE)",8],["🇮🇸","Flag IS (IS)",8],["🇲🇹","Flag MT (MT)",8],["🇨🇾","Flag CY (CY)",8],["🇱🇺","Flag LU (LU)",8],["🇲🇨","Flag MC (MC)",8],["🇦🇩","Flag AD (AD)",8],["🇱🇮","Flag LI (LI)",8],["🇸🇲","Flag SM (SM)",8],["🇻🇦","Flag VA (VA)",8],["🇯🇵","Flag Japan (JP)",8],["🇰🇷","Flag South Korea (KR)",8],["🇨🇳","Flag China (CN)",8],["🇹🇼","Flag TW (TW)",8],["🇭🇰","Flag HK (HK)",8],["🇸🇬","Flag Singapore (SG)",8],["🇲🇾","Flag Malaysia (MY)",8],["🇹🇭","Flag Thailand (TH)",8],["🇻🇳","Flag Vietnam (VN)",8],["🇵🇭","Flag Philippines (PH)",8],["🇮🇩","Flag Indonesia (ID)",8],["🇵🇰","Flag Pakistan (PK)",8],["🇧🇩","Flag Bangladesh (BD)",8],["🇱🇰","Flag Sri Lanka (LK)",8],["🇳🇵","Flag Nepal (NP)",8],["🇲🇲","Flag MM (MM)",8],["🇰🇭","Flag KH (KH)",8],["🇱🇦","Flag LA (LA)",8],["🇦🇫","Flag Afghanistan (AF)",8],["🇮🇶","Flag Iraq (IQ)",8],["🇮🇷","Flag Iran (IR)",8],["🇸🇦","Flag Saudi Arabia (SA)",8],["🇦🇪","Flag UAE (AE)",8],["🇶🇦","Flag QA (QA)",8],["🇰🇼","Flag KW (KW)",8],["🇴🇲","Flag OM (OM)",8],["🇾🇪","Flag YE (YE)",8],["🇯🇴","Flag JO (JO)",8],["🇱🇧","Flag LB (LB)",8],["🇮🇱","Flag Israel (IL)",8],["🇪🇬","Flag Egypt (EG)",8],["🇳🇬","Flag Nigeria (NG)",8],["🇰🇪","Flag Kenya (KE)",8],["🇿🇦","Flag South Africa (ZA)",8],["🇬🇭","Flag Ghana (GH)",8],["🇨🇮","Flag CI (CI)",8],["🇨🇲","Flag CM (CM)",8],["🇸🇳","Flag SN (SN)",8],["🇹🇿","Flag TZ (TZ)",8],["🇺🇬","Flag UG (UG)",8],["🇦🇴","Flag AO (AO)",8],["🇲🇿","Flag MZ (MZ)",8],["🇿🇲","Flag ZM (ZM)",8],["🇿🇼","Flag ZW (ZW)",8],["🇪🇹","Flag ET (ET)",8],["🇲🇦","Flag Morocco (MA)",8],["🇩🇿","Flag Algeria (DZ)",8],["🇹🇳","Flag TN (TN)",8],["🇱🇾","Flag LY (LY)",8],["🇸🇩","Flag SD (SD)",8],["🇲🇽","Flag Mexico (MX)",8],["🇧🇷","Flag Brazil (BR)",8],["🇦🇷","Flag Argentina (AR)",8],["🇨🇱","Flag Chile (CL)",8],["🇨🇴","Flag Colombia (CO)",8],["🇵🇪","Flag Peru (PE)",8],["🇻🇪","Flag VE (VE)",8],["🇪🇨","Flag EC (EC)",8],["🇧🇴","Flag BO (BO)",8],["🇵🇾","Flag PY (PY)",8],["🇺🇾","Flag UY (UY)",8],["🇬🇹","Flag GT (GT)",8],["🇨🇺","Flag CU (CU)",8],["🇩🇴","Flag DO (DO)",8],["🇵🇷","Flag PR (PR)",8],["🇯🇲","Flag JM (JM)",8],["🇹🇹","Flag TT (TT)",8],["🇧🇸","Flag BS (BS)",8],["🇧🇿","Flag BZ (BZ)",8],["🇨🇷","Flag CR (CR)",8],["🇵🇦","Flag PA (PA)",8],["🇳🇮","Flag NI (NI)",8],["🇭🇳","Flag HN (HN)",8],["🇸🇻","Flag SV (SV)",8],["🇬🇾","Flag GY (GY)",8],["🇸🇷","Flag SR (SR)",8],["🇭🇹","Flag HT (HT)",8],["🇳🇿","Flag New Zealand (NZ)",8],["🇫🇯","Flag FJ (FJ)",8],["🇵🇬","Flag PG (PG)",8],["🇸🇧","Flag SB (SB)",8],["🇻🇺","Flag VU (VU)",8],["🇳🇨","Flag NC (NC)",8],["🇵🇫","Flag PF (PF)",8],["🇼🇸","Flag WS (WS)",8],["🇹🇴","Flag TO (TO)",8],["🇰🇮","Flag KI (KI)",8],["🇫🇲","Flag FM (FM)",8],["🇲🇭","Flag MH (MH)",8],["🇵🇼","Flag PW (PW)",8],["🇳🇷","Flag NR (NR)",8],["🇹🇻","Flag TV (TV)",8],["🇨🇰","Flag CK (CK)",8],["🇳🇺","Flag NU (NU)",8],["🇹🇰","Flag TK (TK)",8],["🏳️‍🌈","Rainbow Flag",8],["🏴‍☠️","Pirate Flag",8],["🚩","Red Flag",8],["🏁","Chequered Flag",8]];
+
+let stickerCat = "All", stickerQuery = "", stickerShown = 60;
+function filteredStickers() {
+  const q = stickerQuery.trim().toLowerCase();
+  return STICKERS.filter(([emoji, name, cat]) =>
+    (stickerCat === "All" || STICKER_CATS[cat] === stickerCat) &&
+    (!q || name.toLowerCase().includes(q) || STICKER_CATS[cat].toLowerCase().includes(q) || emoji === q));
+}
+function renderStickerGrid() {
   const grid = $("#stickerGrid");
-  const stickers = ["🔥", "⭐", "❤️", "👍", "🎉", "💯", "🚀", "✨", "😂", "😮", "👑", "💥", "🎮", "⚡", "🌈", "🏆"];
-  for (const s of stickers) {
+  grid.innerHTML = "";
+  const list = filteredStickers();
+  $("#stickerCount").textContent = STICKERS.length.toLocaleString() + " stickers" +
+    (list.length !== STICKERS.length ? " · " + list.length.toLocaleString() + " matching" : "") +
+    " — tap to add at the playhead, then drag it on the preview.";
+  for (const [emoji, name] of list.slice(0, stickerShown)) {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "sticker-btn"; b.textContent = s;
-    b.setAttribute("aria-label", "Add sticker " + s);
+    b.type = "button"; b.className = "sticker-btn"; b.textContent = emoji;
+    b.title = name;
+    b.setAttribute("aria-label", "Add sticker " + name);
+    b.addEventListener("click", () => addSticker(emoji, name));
+    grid.appendChild(b);
+  }
+  if (!list.length) grid.innerHTML = '<p class="hint">No stickers match “' + esc(stickerQuery) + '”.</p>';
+  const more = $("#stickerMoreBtn");
+  more.hidden = list.length <= stickerShown;
+  more.textContent = "Show more stickers (" + (list.length - stickerShown).toLocaleString() + " more)";
+}
+function addSticker(emoji, name, anim) {
+  if (!state.main.length) { toast("Add a video clip first, then stickers"); return; }
+  addTextClip({
+    kind: "sticker", text: emoji, size: stickerSettings.size, x: 0.5, y: 0.5,
+    duration: 2.5, bold: false, anim: anim || stickerSettings.anim
+  });
+  toast((name || "Sticker") + " added at playhead — drag it on the preview");
+}
+(function buildStickerLibrary() {
+  const row = $("#stickerCatRow");
+  for (const cat of ["All"].concat(STICKER_CATS)) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (cat === "All" ? " active" : "");
+    b.textContent = cat;
     b.addEventListener("click", () => {
-      if (!state.main.length) { toast("Add a video clip first, then stickers"); return; }
-      addTextClip({ kind: "sticker", text: s, size: 110, x: 0.5, y: 0.5, duration: 2.5, bold: false });
-      toast("Sticker added at playhead — drag it on the preview");
+      stickerCat = cat; stickerShown = 60;
+      $$("#stickerCatRow .chip").forEach(x => x.classList.toggle("active", x === b));
+      renderStickerGrid();
+    });
+    row.appendChild(b);
+  }
+  $("#stickerSearch").addEventListener("input", e => {
+    stickerQuery = e.target.value; stickerShown = 60; renderStickerGrid();
+  });
+  $("#stickerMoreBtn").addEventListener("click", () => { stickerShown += 60; renderStickerGrid(); });
+  renderStickerGrid();
+})();
+$("#stickerSize").addEventListener("input", e => {
+  stickerSettings.size = Number(e.target.value);
+  $("#stickerSizeVal").textContent = stickerSettings.size;
+  const sel = selectedText();
+  if (sel && sel.kind === "sticker") { sel.size = stickerSettings.size; renderTimeline(); }
+});
+armHistory($("#stickerSize"));
+$$("#stickerAnimRow .chip").forEach(b => {
+  b.addEventListener("click", () => {
+    stickerSettings.anim = b.dataset.anim;
+    const sel = selectedText();
+    if (sel) {
+      pushHistory();
+      sel.anim = stickerSettings.anim;
+      refreshAll();
+      seek(sel.start + 0.01, true);
+      if (sel.anim !== "none") setPlaying(true);
+      toast("Animation: " + b.textContent);
+    } else {
+      $$("#stickerAnimRow .chip").forEach(x => x.classList.toggle("active", x === b));
+      toast("Next sticker will " + (stickerSettings.anim === "none" ? "stay still" : b.textContent.toLowerCase()));
+    }
+  });
+});
+(function buildAnimPresets() {
+  const presets = [
+    ["🔥", "bounce", "Fire Bounce"], ["⭐", "spin", "Star Spin"],
+    ["❤️", "pulse", "Heart Pulse"], ["💥", "pop", "Boom Pop"],
+    ["🚀", "float", "Rocket Float"], ["😂", "shake", "Laugh Shake"],
+    ["👑", "bounce", "Crown Bounce"], ["⚡", "shake", "Bolt Shake"],
+    ["🎉", "pop", "Party Pop"]
+  ];
+  const grid = $("#animPresetGrid");
+  for (const [emoji, anim, label] of presets) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "anim-preset";
+    b.innerHTML = "<b>" + emoji + "</b>" + esc(label);
+    b.addEventListener("click", () => {
+      addSticker(emoji, label, anim);
+      if (state.main.length) setPlaying(true);
     });
     grid.appendChild(b);
   }
 })();
+/* meme templates + phrases (original text presets, Impact style) */
+const MEME_TEMPLATES = [
+  { name: "POV:", top: "POV:", bottom: "YOU FOUND THE PERFECT EDIT" },
+  { name: "WAIT FOR IT...", top: "", bottom: "WAIT FOR IT..." },
+  { name: "NOBODY:", top: "NOBODY:", bottom: "ME AT 3 AM:" },
+  { name: "ME WHEN...", top: "ME WHEN", bottom: "THE EXPORT FINISHES" },
+  { name: "DAY 1 OF...", top: "DAY 1 OF", bottom: "POSTING EVERY DAY" },
+  { name: "EXPECTATION vs REALITY", top: "EXPECTATION", bottom: "REALITY" },
+  { name: "BRO 💀", top: "", bottom: "BRO 💀" },
+  { name: "PLOT TWIST", top: "PLOT TWIST:", bottom: "IT WAS ME ALL ALONG" }
+];
+(function buildMemes() {
+  const list = $("#memeTplList");
+  for (const tpl of MEME_TEMPLATES) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "meme-tpl";
+    b.innerHTML = esc(tpl.name) + "<small>Top + bottom meme text at playhead — tap, then edit in Text</small>";
+    b.addEventListener("click", () => applyMemeTemplate(tpl));
+    list.appendChild(b);
+  }
+  const phrases = ["NO WAY 😱", "LET'S GO 🔥", "BRUH 💀", "WOW 🤯", "GG 🏆", "OOPS 😬", "YES! 🎉", "WAIT WHAT 👀"];
+  const row = $("#memePhraseRow");
+  for (const phrase of phrases) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = phrase;
+    b.addEventListener("click", () => {
+      if (!state.main.length) { toast("Add a video clip first, then meme phrases"); return; }
+      addTextClip({
+        kind: "text", text: phrase, size: 56, x: 0.5, y: 0.82, duration: 2.5,
+        font: "impact", color: "#ffffff", bold: true, anim: "pop"
+      });
+      setPlaying(true);
+      toast("Meme phrase added");
+    });
+    row.appendChild(b);
+  }
+})();
+function applyMemeTemplate(tpl) {
+  if (!state.main.length) { toast("Add a video clip first, then meme templates"); return; }
+  pushHistory();
+  const start = clamp(state.playhead, 0, Math.max(0, totalDuration() - 3));
+  const dur = Math.min(3, Math.max(1, totalDuration() - start));
+  if (tpl.top) addTextClip({
+    kind: "text", text: tpl.top, start, duration: dur, size: 64, x: 0.5, y: 0.13,
+    font: "impact", color: "#ffffff", bold: true, anim: "pop"
+  }, true);
+  if (tpl.bottom) addTextClip({
+    kind: "text", text: tpl.bottom, start, duration: dur, size: 64, x: 0.5, y: 0.88,
+    font: "impact", color: "#ffffff", bold: true, anim: "pop"
+  }, true);
+  refreshAll();
+  seek(start + 0.01, true);
+  setPlaying(true);
+  toast("Meme template added — edit the words in the Text panel");
+}
+$("#memeStyleBtn").addEventListener("click", () => {
+  textSettings.font = "impact";
+  textSettings.color = "#ffffff";
+  textSettings.bold = true;
+  $("#textFont").value = "impact";
+  $("#textColor").value = "#ffffff";
+  $("#textBoldBtn").classList.add("active");
+  $("#textBoldBtn").setAttribute("aria-pressed", "true");
+  applyTextSettingsToSelected();
+  toast(selectedText() ? "Meme style applied to selected text" : "Meme style ready for your next text");
+});
 
 /* ---------------- filters ---------------- */
 (function buildFilters() {
@@ -1844,14 +2452,182 @@ $("#addCaptionBtn").addEventListener("click", () => {
 function selectedMain() {
   return state.selected && state.selected.kind === "main" ? selectedClip() : null;
 }
+/* 66 original effect presets: base canvas effects x intensity / colour variants */
+const FX_PRESETS = [];
+function fxPreset(cat, name, effect, intensity, opts) {
+  FX_PRESETS.push(Object.assign({ cat, name, effect, intensity, hue: 0, sat: 1 }, opts || {}));
+}
+// Trending
+fxPreset("Trending", "Shake Pro", "shake", 85);
+fxPreset("Trending", "Glitch King", "glitch", 85);
+fxPreset("Trending", "Zoom Punch Max", "zoomPunch", 95);
+fxPreset("Trending", "Flash Party", "flash", 80);
+fxPreset("Trending", "RGB Wave", "rgb", 70);
+fxPreset("Trending", "Mirror World", "mirror", 100);
+fxPreset("Trending", "Neon Nights", "neon", 80);
+fxPreset("Trending", "VHS Memories", "vhs", 70);
+// Glitch
+fxPreset("Glitch", "Glitch Light", "glitch", 35);
+fxPreset("Glitch", "Glitch Heavy", "glitch", 100);
+fxPreset("Glitch", "Digital Break", "glitch", 75, { hue: 45, sat: 1.4 });
+fxPreset("Glitch", "Cyber Glitch", "glitch", 65, { hue: -50, sat: 1.5 });
+fxPreset("Glitch", "RGB Mini", "rgb", 35);
+fxPreset("Glitch", "RGB Max", "rgb", 100);
+fxPreset("Glitch", "Rainbow RGB", "rgb", 80, { hue: 90, sat: 1.4 });
+fxPreset("Glitch", "Signal Lost", "glitch", 90, { sat: 0.4 });
+fxPreset("Glitch", "Matrix Glitch", "glitch", 70, { hue: 80, sat: 1.2 });
+fxPreset("Glitch", "Error 404", "rgb", 90, { hue: -30 });
+// Retro
+fxPreset("Retro", "Retro Film", "retro", 70);
+fxPreset("Retro", "Retro Soft", "retro", 40);
+fxPreset("Retro", "VHS Tape", "vhs", 90);
+fxPreset("Retro", "VHS Night", "vhs", 75, { hue: 25, sat: 0.8 });
+fxPreset("Retro", "Old TV", "vhs", 100, { sat: 0.55 });
+fxPreset("Retro", "Grain 35mm", "grain", 80);
+fxPreset("Retro", "Sepia Dream", "retro", 85, { hue: -18 });
+fxPreset("Retro", "Dusty Reel", "grain", 55, { hue: -12, sat: 0.8 });
+fxPreset("Retro", "Golden Hour", "retro", 60, { hue: -22, sat: 1.15 });
+fxPreset("Retro", "Faded Polaroid", "retro", 50, { sat: 0.65 });
+// Party
+fxPreset("Party", "Flash Strobe", "flash", 100);
+fxPreset("Party", "Flash Soft", "flash", 45);
+fxPreset("Party", "Neon Party", "neon", 100);
+fxPreset("Party", "Neon Pink", "neon", 85, { hue: -55, sat: 1.3 });
+fxPreset("Party", "Neon Blue", "neon", 85, { hue: 55, sat: 1.3 });
+fxPreset("Party", "Bass Shake", "shake", 70, { sat: 1.45 });
+fxPreset("Party", "Beat Zoom", "zoomPunch", 75, { sat: 1.3 });
+fxPreset("Party", "Mirror Party", "mirror", 100, { hue: 40, sat: 1.4 });
+fxPreset("Party", "Disco RGB", "rgb", 75, { hue: 140, sat: 1.5 });
+fxPreset("Party", "Laser Glow", "neon", 70, { hue: 110 });
+// Cinematic
+fxPreset("Cinematic", "Vignette Soft", "vignette", 45);
+fxPreset("Cinematic", "Vignette Deep", "vignette", 95);
+fxPreset("Cinematic", "Slow Cinema Zoom", "vignette", 40, { kenBurns: true });
+fxPreset("Cinematic", "Fade Cinema", "vignette", 55, { fadeIn: 0.8, fadeOut: 0.8 });
+fxPreset("Cinematic", "Dream Blur", "blur", 55, { sat: 1.1 });
+fxPreset("Cinematic", "Film Grain Cine", "grain", 45, { sat: 0.9 });
+fxPreset("Cinematic", "Teal Mood", "vignette", 70, { hue: 22, sat: 1.1 });
+fxPreset("Cinematic", "Noir Grain", "grain", 70, { sat: 0.15 });
+fxPreset("Cinematic", "Epic Zoom In", "zoomPunch", 45, { kenBurns: true });
+fxPreset("Cinematic", "Dark Trailer", "vignette", 85, { sat: 0.75 });
+// Chill
+fxPreset("Chill", "Soft Blur", "blur", 35);
+fxPreset("Chill", "Pastel Dream", "blur", 30, { hue: 18, sat: 0.85 });
+fxPreset("Chill", "Lo-fi Grain", "grain", 40, { hue: -10, sat: 0.85 });
+fxPreset("Chill", "Gentle Zoom", "zoomPunch", 30, { kenBurns: true });
+fxPreset("Chill", "Warm Vignette", "vignette", 50, { hue: -16, sat: 1.1 });
+fxPreset("Chill", "Mint Fresh", "neon", 35, { hue: 70, sat: 0.9 });
+fxPreset("Chill", "Cloudy Soft", "blur", 50, { sat: 0.8 });
+fxPreset("Chill", "Sunset Retro", "retro", 45, { hue: -28, sat: 1.2 });
+// Fun
+fxPreset("Fun", "Kaleido Mirror", "mirror", 100, { hue: 70, sat: 1.5 });
+fxPreset("Fun", "Mirror Pop", "mirror", 85, { sat: 1.5 });
+fxPreset("Fun", "Bounce Zoom", "zoomPunch", 85);
+fxPreset("Fun", "Earthquake", "shake", 100);
+fxPreset("Fun", "Tiny Shake", "shake", 35);
+fxPreset("Fun", "Ghost Blur", "blur", 75, { hue: 160, sat: 0.6 });
+fxPreset("Fun", "Horror Shake", "shake", 80, { sat: 0.45, hue: -20 });
+fxPreset("Fun", "Alien Neon", "neon", 90, { hue: 130, sat: 1.4 });
+fxPreset("Fun", "Candy Pop", "flash", 55, { sat: 1.6, hue: -20 });
+fxPreset("Fun", "No Effect", "none", 60);
+
+const FX_CATS = ["All", "Trending", "Glitch", "Retro", "Party", "Cinematic", "Chill", "Fun"];
+let fxCat = "All", fxQuery = "", fxShown = 36;
+const FX_GLYPHS = {
+  none: "∅", shake: "≋", glitch: "▚", rgb: "◐", flash: "✦", zoomPunch: "◎",
+  blur: "◌", vignette: "◉", grain: "∴", vhs: "▤", neon: "✧", retro: "◍", mirror: "◫"
+};
+const FX_PREVIEW_CLASS = {
+  none: "fxp-none", shake: "fxp-shake", glitch: "fxp-glitch", rgb: "fxp-rgb",
+  flash: "fxp-flash", zoomPunch: "fxp-zoom", blur: "fxp-blur", vignette: "fxp-vignette",
+  grain: "fxp-grain", vhs: "fxp-vhs", neon: "fxp-neon", retro: "fxp-retro", mirror: "fxp-mirror"
+};
+function renderEffectGrid() {
+  const grid = $("#effectGrid");
+  grid.innerHTML = "";
+  const q = fxQuery.trim().toLowerCase();
+  const list = FX_PRESETS.map((pr, i) => ({ pr, i })).filter(({ pr }) =>
+    (fxCat === "All" || pr.cat === fxCat) &&
+    (!q || pr.name.toLowerCase().includes(q) || pr.cat.toLowerCase().includes(q) ||
+      (FX_LABELS[pr.effect] || "").toLowerCase().includes(q)));
+  $("#fxCount").textContent = FX_PRESETS.length + " effect presets" +
+    (list.length !== FX_PRESETS.length ? " · " + list.length + " matching" : "") +
+    " — tap one to preview it playing.";
+  for (const { pr, i } of list.slice(0, fxShown)) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "effect-btn"; b.dataset.preset = i;
+    b.title = pr.name + " · " + pr.cat + " · " + (FX_LABELS[pr.effect] || pr.effect) + " " + pr.intensity + "%";
+    const prev = document.createElement("div");
+    prev.className = "fx-prev " + (FX_PREVIEW_CLASS[pr.effect] || "");
+    prev.textContent = FX_GLYPHS[pr.effect] || "✦";
+    if (pr.hue || (pr.sat && pr.sat !== 1))
+      prev.style.filter = "hue-rotate(" + (pr.hue || 0) + "deg) saturate(" + (pr.sat || 1) + ")";
+    const label = document.createElement("span");
+    label.textContent = pr.name;
+    b.appendChild(prev); b.appendChild(label);
+    b.addEventListener("click", () => applyFxPreset(pr));
+    grid.appendChild(b);
+  }
+  if (!list.length) grid.innerHTML = '<p class="hint">No effects match “' + esc(fxQuery) + '”.</p>';
+  const more = $("#fxMoreBtn");
+  more.hidden = list.length <= fxShown;
+  more.textContent = "Show more effects (" + (list.length - fxShown) + " more)";
+  syncPanelControls();
+}
+function applyFxPreset(pr) {
+  if (!state.main.length) { toast("Add a video clip first, then effects"); return; }
+  const sel = selectedMain();
+  const targets = sel ? [sel] : state.main;
+  pushHistory();
+  targets.forEach(c => {
+    c.effect = pr.effect;
+    c.fxIntensity = pr.intensity;
+    c.fxHue = pr.hue || 0;
+    c.fxSat = pr.sat || 1;
+    if (pr.kenBurns != null) c.kenBurns = pr.kenBurns;
+    if (pr.fadeIn != null) c.fadeIn = pr.fadeIn;
+    if (pr.fadeOut != null) c.fadeOut = pr.fadeOut;
+  });
+  refreshAll();
+  const start = sel ? mainStarts()[state.main.indexOf(sel)] : 0;
+  seek(start + 0.01, true);
+  if (pr.effect !== "none" || pr.kenBurns) setPlaying(true);
+  toast(pr.name + " applied to " + (sel ? "“" + sel.name + "”" : "all clips"));
+}
+(function buildFxCats() {
+  const row = $("#fxCatRow");
+  for (const cat of FX_CATS) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (cat === "All" ? " active" : "");
+    b.textContent = cat; b.dataset.fxcat = cat;
+    b.addEventListener("click", () => {
+      fxCat = cat; fxShown = 36;
+      $$("#fxCatRow .chip").forEach(x => x.classList.toggle("active", x === b));
+      renderEffectGrid();
+    });
+    row.appendChild(b);
+  }
+})();
+$("#fxSearch").addEventListener("input", e => { fxQuery = e.target.value; fxShown = 36; renderEffectGrid(); });
+$("#fxMoreBtn").addEventListener("click", () => { fxShown += 36; renderEffectGrid(); });
+$("#fxIntensity").addEventListener("input", e => {
+  const v = Number(e.target.value);
+  $("#fxIntensityVal").textContent = v + "%";
+  const sel = selectedMain();
+  const targets = sel ? [sel] : state.main;
+  targets.forEach(c => { c.fxIntensity = v; });
+});
+armHistory($("#fxIntensity"));
+renderEffectGrid();
+
 function bindFxRange(id, valId, prop) {
   const el = $(id);
   el.addEventListener("input", () => {
-    const sel = selectedMain();
     $(valId).textContent = fmtDur(Number(el.value));
-    if (!sel) return;
-    sel[prop] = Number(el.value);
-    renderTimeline();
+    const sel = selectedMain();
+    const targets = sel ? [sel] : state.main;
+    targets.forEach(c => { c[prop] = Number(el.value); });
+    if (targets.length) renderTimeline();
   });
   armHistory(el);
 }
@@ -1859,26 +2635,38 @@ bindFxRange("#fadeIn", "#fadeInVal", "fadeIn");
 bindFxRange("#fadeOut", "#fadeOutVal", "fadeOut");
 bindFxRange("#transDur", "#transDurVal", "transDur");
 $("#kenBurnsBtn").addEventListener("click", () => {
+  if (!state.main.length) { toast("Add a clip first"); return; }
   const sel = selectedMain();
-  if (!sel) { toast("Select a clip on the timeline first"); return; }
+  const targets = sel ? [sel] : state.main;
   pushHistory();
-  sel.kenBurns = !sel.kenBurns;
+  const next = !targets[0].kenBurns;
+  targets.forEach(c => { c.kenBurns = next; });
   refreshAll();
+  toast(next ? "Slow zoom-in on" : "Slow zoom-in off");
 });
 $("#fxAllBtn").addEventListener("click", () => {
-  const sel = selectedMain();
-  if (!sel) { toast("Select a clip first, then apply its effects to all"); return; }
+  if (!state.main.length) { toast("Add a clip first"); return; }
+  const src = selectedMain() || state.main[0];
   pushHistory();
-  state.main.forEach(c => { c.fadeIn = sel.fadeIn; c.fadeOut = sel.fadeOut; c.kenBurns = sel.kenBurns; });
+  state.main.forEach(c => {
+    c.fadeIn = src.fadeIn; c.fadeOut = src.fadeOut; c.kenBurns = src.kenBurns;
+    c.effect = src.effect; c.fxIntensity = src.fxIntensity;
+    c.fxHue = src.fxHue || 0; c.fxSat = src.fxSat || 1;
+  });
   refreshAll();
   toast("Effects applied to all clips");
 });
 $("#fxClearBtn").addEventListener("click", () => {
+  if (!state.main.length) { toast("Add a clip first"); return; }
   const sel = selectedMain();
-  if (!sel) { toast("Select a clip first"); return; }
+  const targets = sel ? [sel] : state.main;
   pushHistory();
-  sel.fadeIn = 0; sel.fadeOut = 0; sel.kenBurns = false;
+  targets.forEach(c => {
+    c.fadeIn = 0; c.fadeOut = 0; c.kenBurns = false;
+    c.effect = "none"; c.fxHue = 0; c.fxSat = 1;
+  });
   refreshAll();
+  toast(sel ? "Effects cleared on “" + sel.name + "”" : "Effects cleared on all clips");
 });
 $$("#transRow .chip").forEach(b => {
   b.addEventListener("click", () => {
@@ -1887,9 +2675,16 @@ $$("#transRow .chip").forEach(b => {
     pushHistory();
     sel.trans = b.dataset.trans;
     refreshAll();
-    if (sel.trans !== "none" && state.main[0] === sel)
+    const idx = state.main.indexOf(sel);
+    if (sel.trans !== "none" && idx === 0)
       toast("Heads up: transitions play from the second clip onwards");
-    else toast("Transition: " + sel.trans);
+    else {
+      toast("Transition: " + sel.trans);
+      if (sel.trans !== "none" && idx > 0) {
+        seek(mainStarts()[idx] + 0.01, true);
+        setPlaying(true);
+      }
+    }
   });
 });
 $("#transAllBtn").addEventListener("click", () => {
@@ -1902,6 +2697,453 @@ $("#transAllBtn").addEventListener("click", () => {
   refreshAll();
   toast("Transition applied between all clips");
 });
+
+/* ---------------- music library + SFX (WebAudio synth, rendered to clips) ---------------- */
+const _noiseBuffers = new WeakMap();
+function noiseBufferFor(actx) {
+  let buf = _noiseBuffers.get(actx);
+  if (!buf) {
+    buf = actx.createBuffer(1, actx.sampleRate, actx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    _noiseBuffers.set(actx, buf);
+  }
+  return buf;
+}
+function synthTone(actx, dest, o) {
+  const t = o.t || 0, dur = o.dur || 0.3;
+  const osc = actx.createOscillator();
+  osc.type = o.type || "sine";
+  osc.frequency.setValueAtTime(Math.max(20, o.freq), t);
+  if (o.slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.slideTo), t + dur);
+  if (o.detune) osc.detune.value = o.detune;
+  const g = actx.createGain();
+  const peak = o.vol == null ? 0.2 : o.vol;
+  const attack = o.attack == null ? 0.005 : o.attack;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  let node = osc;
+  if (o.filterFreq) {
+    const f = actx.createBiquadFilter();
+    f.type = o.filterType || "lowpass";
+    f.frequency.setValueAtTime(o.filterFreq, t);
+    if (o.filterFreqEnd) f.frequency.exponentialRampToValueAtTime(o.filterFreqEnd, t + dur);
+    f.Q.value = o.q || 0.7;
+    osc.connect(f); node = f;
+  }
+  if (o.distort) {
+    const ws = actx.createWaveShaper();
+    const curve = new Float32Array(256);
+    for (let i = 0; i < 256; i++) { const x = i / 128 - 1; curve[i] = Math.tanh(2.6 * x); }
+    ws.curve = curve;
+    node.connect(ws); node = ws;
+  }
+  node.connect(g); g.connect(dest);
+  osc.start(t); osc.stop(t + dur + 0.05);
+}
+function synthNoise(actx, dest, o) {
+  const t = o.t || 0, dur = o.dur || 0.2;
+  const src = actx.createBufferSource();
+  src.buffer = noiseBufferFor(actx);
+  src.loop = true;
+  const f = actx.createBiquadFilter();
+  f.type = o.filterType || "bandpass";
+  f.frequency.setValueAtTime(o.freq || 1500, t);
+  if (o.freqEnd) f.frequency.exponentialRampToValueAtTime(Math.max(40, o.freqEnd), t + dur);
+  f.Q.value = o.q || 0.8;
+  const g = actx.createGain();
+  const peak = o.vol == null ? 0.2 : o.vol;
+  const attack = o.attack == null ? 0.003 : o.attack;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f); f.connect(g); g.connect(dest);
+  src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.05);
+}
+const midiHz = m => 440 * Math.pow(2, (m - 69) / 12);
+function seededRand(seed) {
+  let x = seed >>> 0 || 1;
+  return () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
+}
+const MUSIC_GENRE_DEFS = {
+  "Phonk":      { bpm: [132, 148], root: 45, scale: [0,2,3,5,7,8,10], prog: [0,0,-4,-2], bars: 8, drum: "trap", bassWave: "sawtooth", melWave: "square", cowbell: true, density: 0.62, pad: 0.0 },
+  "Trap":       { bpm: [136, 150], root: 43, scale: [0,2,3,5,7,8,10], prog: [0,-2,-4,3], bars: 8, drum: "trap", bassWave: "sine", melWave: "triangle", density: 0.45, pad: 0.035 },
+  "EDM":        { bpm: [124, 132], root: 45, scale: [0,2,3,5,7,8,10], prog: [0,-4,3,-2], bars: 8, drum: "four", bassWave: "sawtooth", melWave: "sawtooth", arp: true, density: 0.9, pad: 0.05 },
+  "Lo-fi":      { bpm: [74, 86],   root: 50, scale: [0,2,3,5,7,9,10], prog: [0,5,-4,-2], bars: 4, drum: "lofi", bassWave: "triangle", melWave: "triangle", piano: true, density: 0.5, pad: 0.07, swing: 0.035 },
+  "Cinematic":  { bpm: [68, 80],   root: 45, scale: [0,2,3,5,7,8,11], prog: [0,-4,-2,3], bars: 4, drum: "cine", bassWave: "triangle", melWave: "triangle", piano: true, density: 0.34, pad: 0.11 },
+  "Happy":      { bpm: [108, 122], root: 48, scale: [0,2,4,5,7,9,11], prog: [0,7,9,5], bars: 8, drum: "pop", bassWave: "triangle", melWave: "square", density: 0.66, pad: 0.045 },
+  "Sad Piano":  { bpm: [70, 82],   root: 45, scale: [0,2,3,5,7,8,10], prog: [0,-4,3,-2], bars: 4, drum: "none", bassWave: "triangle", melWave: "triangle", piano: true, density: 0.42, pad: 0.06 },
+  "Rock":       { bpm: [128, 146], root: 40, scale: [0,2,3,5,7,8,10], prog: [0,0,5,7], bars: 8, drum: "rock", bassWave: "sawtooth", melWave: "sawtooth", riff: true, density: 0.8, pad: 0.0 },
+  "Chill":      { bpm: [86, 98],   root: 48, scale: [0,2,4,5,7,9,11], prog: [0,9,5,7], bars: 4, drum: "lofi", bassWave: "sine", melWave: "sine", density: 0.5, pad: 0.08, swing: 0.02 },
+  "Workout":    { bpm: [138, 152], root: 43, scale: [0,2,3,5,7,8,10], prog: [0,0,3,-2], bars: 8, drum: "four", bassWave: "square", melWave: "sawtooth", arp: true, density: 0.85, pad: 0.04 }
+};
+const MUSIC_NAMES = {
+  "Phonk": ["Midnight Drift", "Neon Streets", "Cowbell Nights", "Tokyo Slide"],
+  "Trap": ["Dark Mode", "City Lights Trap", "808 Dreams", "No Sleep"],
+  "EDM": ["Festival Drop", "Laser Hearts", "Main Stage", "Electric Sky"],
+  "Lo-fi": ["Rainy Window", "Study Tape", "Coffee & Vinyl", "Sunday Morning"],
+  "Cinematic": ["Epic Horizon", "Last Stand", "Golden Trailer"],
+  "Happy": ["Sunny Day", "Birthday Bounce", "Picnic Party", "Good Vibes Only"],
+  "Sad Piano": ["Missing You", "Empty Room", "Last Letter"],
+  "Rock": ["Garage Fire", "Highway Rebel", "Stadium Roar"],
+  "Chill": ["Ocean Breeze", "Slow Sundays", "Palm Shade", "Evening Glow"],
+  "Workout": ["Beast Mode", "No Excuses", "Final Rep"]
+};
+const MUSIC_TRACKS = [];
+Object.keys(MUSIC_NAMES).forEach(genre => {
+  const def = MUSIC_GENRE_DEFS[genre];
+  MUSIC_NAMES[genre].forEach((name, vi) => {
+    const bpm = Math.round(def.bpm[0] + (def.bpm[1] - def.bpm[0]) * (vi / Math.max(1, MUSIC_NAMES[genre].length - 1)));
+    const track = {
+      id: "music-" + MUSIC_TRACKS.length, name, genre, bpm,
+      bars: def.bars, root: def.root + [0, 3, 5, -2][vi % 4],
+      seed: 1234 + MUSIC_TRACKS.length * 7919, def
+    };
+    track.duration = track.bars * 4 * 60 / bpm;
+    MUSIC_TRACKS.push(track);
+  });
+});
+function scheduleMusic(actx, dest, track) {
+  const def = track.def, rand = seededRand(track.seed);
+  const spb = 60 / track.bpm, step16 = spb / 4;
+  // gentle echo for melody
+  const delay = actx.createDelay(1);
+  delay.delayTime.value = spb * 0.75;
+  const fb = actx.createGain(); fb.gain.value = 0.32;
+  const wet = actx.createGain(); wet.gain.value = 0.16;
+  delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(dest);
+  const melDest = actx.createGain(); melDest.gain.value = 1;
+  melDest.connect(dest); melDest.connect(delay);
+  const kick = (t, vol) => synthTone(actx, dest, { t, freq: 150, slideTo: 44, dur: 0.26, type: "sine", vol: vol || 0.85 });
+  const snare = (t, vol) => {
+    synthNoise(actx, dest, { t, dur: 0.14, vol: vol || 0.4, freq: 1900, q: 0.7 });
+    synthTone(actx, dest, { t, freq: 190, slideTo: 120, dur: 0.09, type: "triangle", vol: 0.22 });
+  };
+  const hat = (t, open, vol) => synthNoise(actx, dest,
+    { t, dur: open ? 0.22 : 0.045, vol: vol || 0.16, filterType: "highpass", freq: 7200 });
+  const DRUMS = {
+    four: { kick: [0,4,8,12], snare: [4,12], hat: [2,6,10,14], open: [14] },
+    trap: { kick: [0,7,10], snare: [8], hat: [0,2,4,6,8,10,12,14,15], open: [] },
+    lofi: { kick: [0,10], snare: [4,12], hat: [0,4,8,12], open: [] },
+    pop:  { kick: [0,8], snare: [4,12], hat: [0,2,4,6,8,10,12,14], open: [] },
+    rock: { kick: [0,8,10], snare: [4,12], hat: [0,2,4,6,8,10,12,14], open: [14] },
+    cine: { kick: [0,8], snare: [], hat: [], open: [] },
+    none: { kick: [], snare: [], hat: [], open: [] }
+  };
+  const drums = DRUMS[def.drum] || DRUMS.none;
+  let degree = 4;
+  for (let bar = 0; bar < track.bars; bar++) {
+    const barT = bar * 4 * spb;
+    const chordRoot = track.root + def.prog[bar % def.prog.length];
+    const chord = [0, def.scale[2], def.scale[4]].map(iv => chordRoot + 12 + iv);
+    // pad / chords
+    if (def.pad > 0) {
+      for (const n of chord) {
+        synthTone(actx, dest, { t: barT, freq: midiHz(n), dur: 4 * spb, type: "triangle",
+          vol: def.pad, attack: Math.min(0.5, spb), filterFreq: 1600 });
+        synthTone(actx, dest, { t: barT, freq: midiHz(n), dur: 4 * spb, type: "sawtooth",
+          vol: def.pad * 0.35, attack: Math.min(0.6, spb), filterFreq: 900, detune: 7 });
+      }
+    }
+    // drums + bass on 16th grid
+    for (let st = 0; st < 16; st++) {
+      let t = barT + st * step16;
+      if (def.swing && st % 2 === 1) t += def.swing * spb;
+      if (drums.kick.includes(st)) kick(t, def.drum === "cine" ? 0.5 : 0.85);
+      if (drums.snare.includes(st)) snare(t, def.drum === "lofi" ? 0.26 : 0.42);
+      if (drums.hat.includes(st)) hat(t, drums.open.includes(st), st % 4 === 2 ? 0.2 : 0.13);
+      const bassOn = def.riff ? st % 2 === 0
+        : def.drum === "four" ? st % 4 === 2
+        : [0, 3, 6, 8, 11, 14].includes(st);
+      if (bassOn) {
+        const oct = rand() > 0.85 ? 12 : 0;
+        synthTone(actx, dest, { t, freq: midiHz(chordRoot - 12 + oct), dur: spb * 0.48,
+          type: def.bassWave, vol: def.bassWave === "sine" ? 0.55 : 0.3,
+          filterFreq: 650, distort: track.genre === "Phonk" || track.genre === "Rock" });
+      }
+    }
+    // melody / arp / riff
+    if (def.riff) {
+      for (let st = 0; st < 8; st++) {
+        const t = barT + st * spb / 2;
+        for (const iv of [0, 7, 12]) {
+          synthTone(actx, dest, { t, freq: midiHz(chordRoot + iv), dur: spb * 0.46,
+            type: "sawtooth", vol: 0.13, filterFreq: 2600, distort: true });
+        }
+      }
+    } else if (def.arp) {
+      const arpNotes = chord.concat(chord.map(n => n + 12));
+      for (let st = 0; st < 16; st++) {
+        if (rand() > def.density) continue;
+        const n = arpNotes[(st + bar * 3) % arpNotes.length] + 12;
+        synthTone(actx, melDest, { t: barT + st * step16, freq: midiHz(n), dur: step16 * 1.8,
+          type: def.melWave, vol: 0.11, filterFreq: 3800 });
+      }
+    } else {
+      for (let st = 0; st < 8; st++) {
+        if (rand() > def.density) continue;
+        degree = clamp(degree + Math.floor(rand() * 5) - 2, 0, def.scale.length + 4);
+        const n = track.root + 24 + def.scale[degree % def.scale.length] +
+          12 * Math.floor(degree / def.scale.length) + (def.prog[bar % def.prog.length] > 4 ? 0 : def.prog[bar % def.prog.length]);
+        const t = barT + st * spb / 2 + (def.swing && st % 2 ? def.swing * spb : 0);
+        if (def.cowbell) {
+          synthTone(actx, melDest, { t, freq: midiHz(n), dur: 0.32, type: "square", vol: 0.16,
+            filterType: "bandpass", filterFreq: 950, q: 1.6 });
+          synthTone(actx, melDest, { t, freq: midiHz(n) * 1.48, dur: 0.24, type: "square", vol: 0.07,
+            filterType: "bandpass", filterFreq: 1400, q: 1.6 });
+        } else if (def.piano) {
+          synthTone(actx, melDest, { t, freq: midiHz(n), dur: spb * 1.6, type: "triangle", vol: 0.24, attack: 0.004 });
+          synthTone(actx, melDest, { t, freq: midiHz(n) * 2, dur: spb * 0.8, type: "sine", vol: 0.08 });
+          synthTone(actx, melDest, { t, freq: midiHz(n) * 3, dur: spb * 0.35, type: "sine", vol: 0.03 });
+        } else {
+          synthTone(actx, melDest, { t, freq: midiHz(n), dur: spb * 0.9, type: def.melWave,
+            vol: 0.16, filterFreq: 3200 });
+        }
+      }
+    }
+  }
+}
+const SFX_LIST = [
+  { id: "pop", name: "Pop", dur: 0.25 },
+  { id: "whoosh", name: "Whoosh", dur: 0.8 },
+  { id: "ding", name: "Ding", dur: 1.3 },
+  { id: "boom", name: "Boom", dur: 1.0 },
+  { id: "scratch", name: "Record Scratch", dur: 0.9 },
+  { id: "applause", name: "Applause", dur: 1.6 },
+  { id: "click", name: "Camera Click", dur: 0.4 },
+  { id: "coin", name: "Coin", dur: 0.6 },
+  { id: "levelup", name: "Level Up", dur: 1.1 }
+];
+function scheduleSfx(actx, dest, id) {
+  const rand = seededRand(id.length * 977 + 13);
+  switch (id) {
+    case "pop":
+      synthTone(actx, dest, { t: 0, freq: 620, slideTo: 140, dur: 0.16, type: "sine", vol: 0.7 });
+      break;
+    case "whoosh":
+      synthNoise(actx, dest, { t: 0, dur: 0.75, vol: 0.55, freq: 350, freqEnd: 3200, q: 1.4, attack: 0.28 });
+      break;
+    case "ding":
+      synthTone(actx, dest, { t: 0, freq: 1568, dur: 1.2, type: "sine", vol: 0.4 });
+      synthTone(actx, dest, { t: 0, freq: 2093, dur: 0.7, type: "sine", vol: 0.16 });
+      synthTone(actx, dest, { t: 0, freq: 3136, dur: 0.35, type: "sine", vol: 0.07 });
+      break;
+    case "boom":
+      synthTone(actx, dest, { t: 0, freq: 130, slideTo: 30, dur: 0.9, type: "sine", vol: 0.95 });
+      synthNoise(actx, dest, { t: 0, dur: 0.65, vol: 0.5, filterType: "lowpass", freq: 420 });
+      break;
+    case "scratch":
+      for (let i = 0; i < 6; i++) {
+        synthNoise(actx, dest, { t: i * 0.14, dur: 0.13, vol: 0.42, q: 5,
+          freq: i % 2 ? 2600 : 700, freqEnd: i % 2 ? 800 : 2800 });
+        synthTone(actx, dest, { t: i * 0.14, dur: 0.13, type: "sawtooth", vol: 0.06,
+          freq: i % 2 ? 900 : 320, slideTo: i % 2 ? 300 : 950, filterFreq: 2400 });
+      }
+      break;
+    case "applause":
+      for (let i = 0; i < 90; i++) {
+        synthNoise(actx, dest, { t: rand() * 1.35, dur: 0.05, vol: 0.1 + rand() * 0.2,
+          freq: 1100 + rand() * 900, q: 1.1 });
+      }
+      break;
+    case "click":
+      synthNoise(actx, dest, { t: 0, dur: 0.035, vol: 0.65, filterType: "highpass", freq: 2500 });
+      synthNoise(actx, dest, { t: 0.13, dur: 0.045, vol: 0.55, filterType: "highpass", freq: 2200 });
+      synthTone(actx, dest, { t: 0.13, freq: 2400, slideTo: 900, dur: 0.05, type: "square", vol: 0.08 });
+      break;
+    case "coin":
+      synthTone(actx, dest, { t: 0, freq: 988, dur: 0.12, type: "square", vol: 0.22 });
+      synthTone(actx, dest, { t: 0.11, freq: 1319, dur: 0.45, type: "square", vol: 0.22 });
+      break;
+    case "levelup":
+      [523, 659, 784, 1047, 1319].forEach((f, i) =>
+        synthTone(actx, dest, { t: i * 0.13, freq: f, dur: 0.42, type: "triangle", vol: 0.32 }));
+      synthTone(actx, dest, { t: 0.52, freq: 1568, dur: 0.55, type: "sine", vol: 0.18 });
+      break;
+  }
+}
+const _renderCache = new Map();
+async function renderGeneratedBuffer(kind, def) {
+  const key = kind + ":" + def.id;
+  if (_renderCache.has(key)) return _renderCache.get(key);
+  const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!OC) throw new Error("WebAudio is not available in this browser");
+  const dur = kind === "music" ? def.duration : def.dur;
+  const octx = new OC(2, Math.ceil(dur * 44100), 44100);
+  const master = octx.createGain(); master.gain.value = 0.9;
+  const comp = octx.createDynamicsCompressor();
+  master.connect(comp); comp.connect(octx.destination);
+  if (kind === "music") scheduleMusic(octx, master, def);
+  else scheduleSfx(octx, master, def.id);
+  const buffer = await octx.startRendering();
+  _renderCache.set(key, buffer);
+  return buffer;
+}
+function bufferToWavBlob(buffer) {
+  const ch = Math.min(2, buffer.numberOfChannels);
+  const len = buffer.length * ch * 2 + 44;
+  const ab = new ArrayBuffer(len);
+  const v = new DataView(ab);
+  const wstr = (off, str) => { for (let i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); };
+  wstr(0, "RIFF"); v.setUint32(4, len - 8, true); wstr(8, "WAVEfmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
+  v.setUint32(24, buffer.sampleRate, true);
+  v.setUint32(28, buffer.sampleRate * ch * 2, true);
+  v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true);
+  wstr(36, "data"); v.setUint32(40, len - 44, true);
+  const chans = [];
+  for (let c = 0; c < ch; c++) chans.push(buffer.getChannelData(c));
+  let off = 44;
+  for (let i = 0; i < buffer.length; i++) {
+    for (let c = 0; c < ch; c++) {
+      const sample = clamp(chans[c][i], -1, 1);
+      v.setInt16(off, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+      off += 2;
+    }
+  }
+  return new Blob([ab], { type: "audio/wav" });
+}
+const _generatedMedia = new Map();
+async function ensureGeneratedMedia(kind, def) {
+  const key = kind + ":" + def.id;
+  if (_generatedMedia.has(key)) return _generatedMedia.get(key);
+  const buffer = await renderGeneratedBuffer(kind, def);
+  const url = URL.createObjectURL(bufferToWavBlob(buffer));
+  const el = await probeAudio(url);
+  const item = {
+    id: uid(), type: "audio", url, el, thumb: null, generated: true,
+    name: kind === "music" ? def.name + " (" + def.genre + ")" : def.name + " SFX",
+    duration: buffer.duration
+  };
+  mediaBin.set(item.id, item);
+  _generatedMedia.set(key, item);
+  if (audioCtx) connectMediaAudio(item);
+  renderBin();
+  return item;
+}
+let previewSource = null, previewId = null, previewToken = 0;
+function stopMusicPreview() {
+  previewToken++;
+  if (previewSource) { try { previewSource.stop(); } catch (e) {} previewSource = null; }
+  previewId = null;
+  $$("[data-preview-btn]").forEach(b => {
+    b.textContent = b.classList.contains("music-play") ? "▶ Play" : "▶";
+    b.classList.remove("playing");
+  });
+}
+async function togglePreview(kind, def, btn) {
+  const key = kind + ":" + def.id;
+  if (previewId === key) { stopMusicPreview(); return; }
+  stopMusicPreview();
+  const token = ++previewToken;
+  btn.disabled = true; btn.textContent = "…";
+  try {
+    const buffer = await renderGeneratedBuffer(kind, def);
+    if (token !== previewToken) return;
+    if (!ensureAudioGraph()) { toast("Audio is not available in this browser"); return; }
+    const src = audioCtx.createBufferSource();
+    src.buffer = buffer;
+    src.loop = kind === "music";
+    const g = audioCtx.createGain(); g.gain.value = 0.9;
+    src.connect(g); g.connect(audioCtx.destination);
+    src.onended = () => { if (previewSource === src) stopMusicPreview(); };
+    src.start();
+    previewSource = src; previewId = key;
+    btn.textContent = btn.classList.contains("music-play") ? "■ Stop" : "■";
+    btn.classList.add("playing");
+  } catch (e) {
+    toast("Could not play preview: " + e.message);
+    btn.textContent = btn.classList.contains("music-play") ? "▶ Play" : "▶";
+  } finally {
+    btn.disabled = false;
+  }
+}
+let musicGenre = "All", musicQuery = "";
+function renderMusicList() {
+  const list = $("#musicList");
+  list.innerHTML = "";
+  const q = musicQuery.trim().toLowerCase();
+  const tracks = MUSIC_TRACKS.filter(tr =>
+    (musicGenre === "All" || tr.genre === musicGenre) &&
+    (!q || tr.name.toLowerCase().includes(q) || tr.genre.toLowerCase().includes(q)));
+  $("#musicCount").textContent = MUSIC_TRACKS.length + " built-in music loops + " + SFX_LIST.length +
+    " sound effects, generated live — Add puts them on the audio track and into your export.";
+  for (const tr of tracks) {
+    const row = document.createElement("div");
+    row.className = "music-row";
+    const info = document.createElement("div");
+    info.className = "m-info";
+    info.innerHTML = "<b>" + esc(tr.name) + "</b><small>" + esc(tr.genre) + " · " + tr.bpm +
+      " BPM · " + fmtTime(tr.duration).replace(/\.0$/, "") + " loop</small>";
+    const play = document.createElement("button");
+    play.type = "button"; play.className = "music-play"; play.dataset.previewBtn = "1";
+    const isPlaying = previewId === "music:" + tr.id;
+    play.textContent = isPlaying ? "■ Stop" : "▶ Play";
+    if (isPlaying) play.classList.add("playing");
+    play.setAttribute("aria-label", "Preview " + tr.name);
+    play.addEventListener("click", () => togglePreview("music", tr, play));
+    const add = document.createElement("button");
+    add.type = "button"; add.className = "music-add"; add.textContent = "+ Add";
+    add.setAttribute("aria-label", "Add " + tr.name + " to timeline");
+    add.addEventListener("click", async () => {
+      add.disabled = true; add.textContent = "Adding…";
+      try {
+        const item = await ensureGeneratedMedia("music", tr);
+        addAudioClip(item, false, clamp(state.playhead, 0, totalDuration()));
+        toast(tr.name + " added to audio track at " + fmtTime(state.playhead));
+      } catch (e) { toast("Could not add music: " + e.message); }
+      add.disabled = false; add.textContent = "+ Add";
+    });
+    row.appendChild(info); row.appendChild(play); row.appendChild(add);
+    list.appendChild(row);
+  }
+  if (!tracks.length) list.innerHTML = '<p class="hint">No music matches “' + esc(musicQuery) + '”.</p>';
+}
+(function buildMusicLibrary() {
+  const row = $("#musicGenreRow");
+  for (const genre of ["All"].concat(Object.keys(MUSIC_NAMES))) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (genre === "All" ? " active" : "");
+    b.textContent = genre;
+    b.addEventListener("click", () => {
+      musicGenre = genre;
+      $$("#musicGenreRow .chip").forEach(x => x.classList.toggle("active", x === b));
+      renderMusicList();
+    });
+    row.appendChild(b);
+  }
+  $("#musicSearch").addEventListener("input", e => { musicQuery = e.target.value; renderMusicList(); });
+  renderMusicList();
+  const grid = $("#sfxGrid");
+  for (const sfx of SFX_LIST) {
+    const card = document.createElement("div");
+    card.className = "sfx-card";
+    const name = document.createElement("b");
+    name.textContent = sfx.name;
+    name.title = sfx.name + " · " + fmtDur(sfx.dur);
+    const play = document.createElement("button");
+    play.type = "button"; play.textContent = "▶"; play.dataset.previewBtn = "1";
+    play.setAttribute("aria-label", "Preview " + sfx.name);
+    play.title = "Preview " + sfx.name;
+    play.addEventListener("click", () => togglePreview("sfx", sfx, play));
+    const add = document.createElement("button");
+    add.type = "button"; add.textContent = "+";
+    add.setAttribute("aria-label", "Add " + sfx.name + " at playhead");
+    add.title = "Add at playhead";
+    add.addEventListener("click", async () => {
+      add.disabled = true;
+      try {
+        const item = await ensureGeneratedMedia("sfx", sfx);
+        addAudioClip(item, false, clamp(state.playhead, 0, totalDuration()));
+        toast(sfx.name + " added at " + fmtTime(state.playhead));
+      } catch (e) { toast("Could not add sound effect: " + e.message); }
+      add.disabled = false;
+    });
+    card.appendChild(name); card.appendChild(play); card.appendChild(add);
+    grid.appendChild(card);
+  }
+})();
 
 /* ---------------- audio controls ---------------- */
 $("#volSlider").addEventListener("input", e => {
@@ -2223,6 +3465,7 @@ function openExport() {
     return;
   }
   setPlaying(false);
+  if (typeof stopMusicPreview === "function") stopMusicPreview();
   const [w, h] = ASPECTS[state.aspect];
   $("#specRes").textContent = w + "×" + h;
   $("#specDur").textContent = fmtTime(totalDuration()).replace(/\.0$/, "");

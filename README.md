@@ -28,8 +28,19 @@
 - **Templates & elements** — one-click looks (Reel Hook, YouTube Intro,
   Cinematic, Square Post) and emoji/sticker overlays
 - **Audio track** — add music or voice-over with volume control and mute
-- **Effects & transitions** — fade in/out, slow zoom (Ken Burns),
-  fade and slide transitions between clips
+- **66 effect presets** — Shake, Glitch, RGB Split, Flash, Zoom Punch, Blur,
+  Vignette, Film Grain, VHS, Neon Glow, Retro, Mirror and variants, searchable
+  with an intensity slider; fade/Ken Burns stack on top
+- **1,295 stickers** — searchable, 9 categories, size control, plus
+  GIF-style animation (Bounce, Spin, Pulse, Shake, Float, Pop-in)
+- **Music library** — 36 built-in loops (Phonk, Trap, EDM, Lo-fi, Cinematic,
+  Happy, Sad Piano, Rock, Chill, Workout) generated live with WebAudio,
+  preview and add to timeline; mixed into the export
+- **Sound effects** — 9 generated SFX (Pop, Whoosh, Ding, Boom, Record
+  Scratch, Applause, Camera Click, Coin, Level Up)
+- **Meme pack** — top+bottom caption templates (POV, WAIT FOR IT, ME WHEN...),
+  phrase stickers and an Impact meme text style
+- **Transitions** — Fade, Slide, Zoom, Blur and Glitch between clips
 - **Filters** — Vivid, Mono, Warm, Cool, Vintage and Bright, baked into export
 - **Aspect ratios** — 16:9 (YouTube), 9:16 (Reels/Shorts) and 1:1 (posts)
 - **Export** — renders in real time in your tab and downloads as a WebM
