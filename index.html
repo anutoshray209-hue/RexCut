@@ -444,6 +444,8 @@
   .ai-progress{height:10px;background:#dcebf0;border-radius:999px;overflow:hidden;margin:8px 0 5px}
   .ai-progress i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--cyan-soft),var(--cyan));transition:width .25s}
   .ai-progress-label{font-size:11.5px;font-weight:700;color:var(--cyan-dark);min-height:15px}
+  .ai-storage-warn{margin-top:8px;background:#fff7e6;border:1px solid #f0d9a0;color:#7a5410;
+    border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.45;font-weight:600}
   .ai-byok-link{display:block;margin:8px auto 0;font-size:12px;font-weight:700;color:var(--cyan-dark);text-decoration:underline;min-height:28px}
   .ai-byok{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
   .ai-byok .field{margin-bottom:9px}
@@ -662,6 +664,7 @@
             <div class="ai-progress"><i id="aiProgressBar"></i></div>
             <div class="ai-progress-label" id="aiProgressLabel">Preparing…</div>
           </div>
+          <div class="ai-storage-warn" id="aiStorageWarn" hidden></div>
           <button type="button" class="ai-byok-link" id="aiByokToggle">Use your own API key instead</button>
         </div>
 
@@ -3914,14 +3917,65 @@ async function aiDetectDevice() {
   try {
     if (navigator.gpu && await navigator.gpu.requestAdapter()) {
       ai.device = "webgpu";
-      $("#aiDeviceInfo").textContent = "WebGPU available hai — fast chalega.";
-      return;
+      $("#aiDeviceInfo").textContent = "WebGPU available hai — fast chalega. Fail hua to WASM par khud retry hoga.";
+      return true;
     }
   } catch (e) { /* fall through to WASM */ }
   ai.device = "wasm";
   $("#aiDeviceInfo").textContent = "WebGPU nahi mila — WASM mode chalega (thoda slow, par chalega).";
+  return false;
 }
-function aiProgressHandler(labelEl, barEl, prefix) {
+/* Ask for persistent storage and check free space before a big download.
+   Honest warning only — loading still proceeds, and a cache-quota failure
+   during download retries without the browser cache instead of dying. */
+async function aiStorageCheck(neededMB) {
+  const info = { persisted: false, freeMB: null, quotaMB: null, low: false };
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      info.persisted = await navigator.storage.persist().catch(() => false);
+    }
+    if (navigator.storage && navigator.storage.estimate) {
+      const est = await navigator.storage.estimate();
+      if (est && est.quota != null) {
+        info.quotaMB = Math.round(est.quota / 1048576);
+        info.freeMB = Math.max(0, Math.round((est.quota - (est.usage || 0)) / 1048576));
+        info.low = info.freeMB < neededMB;
+      }
+    }
+  } catch (e) { /* estimate unavailable — proceed without warning */ }
+  return info;
+}
+function aiStorageWarnText(info, neededMB) {
+  return "⚠ Device storage kam lag raha hai: ~" + info.freeMB + " MB free hai, model ~" + neededMB +
+    " MB ka hai. Cache me save nahi ho paya to Rexy bina cache ke load kar lega — " +
+    "bas agli baar phir download hoga. Kuch space free kar sako to behtar rahega.";
+}
+function aiIsQuotaError(e) {
+  if (!e) return false;
+  if (e.name === "QuotaExceededError") return true;
+  return /quota|cache[^.]{0,40}(exceed|full)|exceed[^.]{0,40}cache|storage[^.]{0,30}full/i
+    .test(String(e.message || e));
+}
+/* Loading context: progress text + a 1s heartbeat so a slow download or a
+   long model-compile never looks frozen. */
+function aiLoadCtx(labelEl, barEl, base) {
+  const ctx = {
+    base: base || "Load ho raha hai…",
+    started: Date.now(),
+    timer: null,
+    render() {
+      const secs = Math.round((Date.now() - ctx.started) / 1000);
+      if (labelEl) labelEl.textContent = ctx.base +
+        (secs >= 3 ? " · " + secs + "s ho gaye, load chal raha hai…" : "");
+    },
+    setBase(text) { ctx.base = text; ctx.render(); },
+    start() { ctx.render(); ctx.timer = setInterval(ctx.render, 1000); },
+    stop() { if (ctx.timer) clearInterval(ctx.timer); ctx.timer = null; }
+  };
+  ctx.barEl = barEl || null;
+  return ctx;
+}
+function aiProgressHandler(labelEl, barEl, prefix, ctx) {
   const files = {};
   return p => {
     if (!p || !p.file) return;
@@ -3932,9 +3986,55 @@ function aiProgressHandler(labelEl, barEl, prefix) {
     for (const f of Object.values(files)) { loaded += f.loaded; total += f.total; }
     const pct = total ? Math.min(100, Math.round(loaded / total * 100)) : 0;
     if (barEl) barEl.style.width = pct + "%";
-    if (labelEl) labelEl.textContent = prefix + " " + pct + "% (" +
-      Math.round(loaded / 1048576) + " MB / " + Math.round(total / 1048576) + " MB) — " + p.file.split("/").pop();
+    const text = prefix + " " + pct + "% (" +
+      Math.round(loaded / 1048576) + " MB / " + Math.round(total / 1048576) + " MB) — " + p.file.split("/").pop() +
+      (pct >= 99 ? " · download pura, model taiyaar ho raha hai…" : "");
+    if (ctx) ctx.setBase(text);
+    else if (labelEl) labelEl.textContent = text;
   };
+}
+/* Load a Transformers.js pipeline with device/dtype fallback:
+   first attempt as given, one automatic retry on the other path, and a
+   cache-quota failure disables the browser cache and retries the same
+   path instead of killing the load (real RexCode test: 99% download,
+   then Cache QuotaExceededError in a low-quota browser). */
+async function aiLoadPipeline(lib, task, modelId, attempts, ctx, prefix) {
+  const queue = attempts.slice();
+  const errors = [];
+  let cacheDisabled = false;
+  ctx.start();
+  try {
+    while (queue.length) {
+      const attempt = queue.shift();
+      const label = attempt.device.toUpperCase() + " " + attempt.dtype;
+      ctx.setBase(prefix + " shuru… (" + label + (cacheDisabled ? ", bina cache" : "") + ")");
+      try {
+        const pipe = await lib.pipeline(task, modelId, {
+          device: attempt.device,
+          dtype: attempt.dtype,
+          progress_callback: aiProgressHandler(null, ctx.barEl, prefix, ctx)
+        });
+        return { pipe, device: attempt.device, dtype: attempt.dtype, cacheDisabled };
+      } catch (e) {
+        const realMsg = (e && e.message) ? e.message : String(e);
+        errors.push(label + (cacheDisabled ? " (no cache)" : "") + ": " + realMsg);
+        if (aiIsQuotaError(e) && !cacheDisabled) {
+          cacheDisabled = true;
+          try { if (lib.env) lib.env.useBrowserCache = false; } catch (err) { /* keep going */ }
+          ctx.setBase("Cache full ho gaya (quota) — koi baat nahi, bina cache ke phir se load kar raha hu…");
+          queue.unshift(attempt); // same path, no cache — quota must not kill loading
+          continue;
+        }
+        if (queue.length) {
+          ctx.setBase(label + " fail ho gaya (" + realMsg + ") — dusra path try kar raha hu: " +
+            queue[0].device.toUpperCase() + " " + queue[0].dtype + "…");
+        }
+      }
+    }
+  } finally {
+    ctx.stop();
+  }
+  throw new Error(errors.join(" | "));
 }
 function aiRefreshModelCard() {
   const btn = $("#aiLoadBtn");
@@ -3961,31 +4061,44 @@ async function aiLoadModel() {
   aiSetMood("coding");
   $("#aiProgressWrap").hidden = false;
   const bar = $("#aiProgressBar"), label = $("#aiProgressLabel");
+  const warn = $("#aiStorageWarn");
   bar.style.width = "0%";
   label.textContent = "Transformers.js load ho raha hai…";
+  const ctx = aiLoadCtx(label, bar, "Transformers.js load ho raha hai…");
   try {
+    const storage = await aiStorageCheck(570);
+    if (storage.low) { warn.textContent = aiStorageWarnText(storage, 570); warn.hidden = false; }
+    else warn.hidden = true;
     const lib = await aiLoadLib();
-    await aiDetectDevice();
-    label.textContent = "Model download shuru… (" + ai.device.toUpperCase() + ")";
-    ai.gen = await lib.pipeline("text-generation", AI_MODEL_ID, {
-      device: ai.device,
-      dtype: ai.device === "webgpu" ? "q4f16" : "q8",
-      progress_callback: aiProgressHandler(label, bar, "Downloading")
-    });
+    const hasWebGPU = await aiDetectDevice();
+    // WebGPU q4f16 first, WASM q8 (int8) as the automatic retry; with no
+    // WebGPU, WASM q8 first and the smaller WASM q4 as the retry.
+    const attempts = hasWebGPU
+      ? [{ device: "webgpu", dtype: "q4f16" }, { device: "wasm", dtype: "q8" }]
+      : [{ device: "wasm", dtype: "q8" }, { device: "wasm", dtype: "q4" }];
+    const loaded = await aiLoadPipeline(lib, "text-generation", AI_MODEL_ID, attempts, ctx, "Downloading");
+    ai.gen = loaded.pipe;
+    ai.device = loaded.device;
+    ai.dtype = loaded.dtype;
     ai.modelState = "ready";
     ai.provider = "local";
     bar.style.width = "100%";
-    label.textContent = "Download complete — cache me save ho gaya, agli baar turant load hoga.";
-    aiSetStatus("ready", "RexCoder Mini ready · " + ai.device.toUpperCase());
+    label.textContent = loaded.cacheDisabled
+      ? "Load ho gaya (cache full tha, isliye bina cache) — agli baar phir download hoga. Space free karke Retry karoge to cache ho jayega."
+      : "Download complete — cache me save ho gaya, agli baar turant load hoga.";
+    aiSetStatus("ready", "RexCoder Mini ready · " + ai.device.toUpperCase() + " " + ai.dtype);
     aiSetMood("happy", 2200);
     aiAddMsg("assistant", "Rex AI ready hai! 🦖 Ab kuch bhi bolo — \"reel ko viral bana do\", \"hook ideas do\", \"edit plan banao\" — main timeline sach me edit karunga.", { tag: "RexCoder Mini · on-device" });
   } catch (e) {
+    ctx.stop();
     ai.modelState = "error";
     aiSetStatus("error", "Model load failed");
-    label.textContent = "Error: " + (e && e.message ? e.message : e);
+    const realMsg = (e && e.message) ? e.message : String(e);
+    label.textContent = "Error: " + realMsg;
     aiSetMood("idle");
-    aiAddMsg("assistant", "Model download/load fail ho gaya: " + (e && e.message ? e.message : e) +
-      "\nInternet check karke Retry dabao, ya apni API key laga lo. Quick commands abhi bhi chalte hain.", { tag: "Error" });
+    aiAddMsg("assistant", "Model download/load fail ho gaya. Asli error:\n" + realMsg +
+      "\nInternet aur device storage check karke Retry dabao, ya apni API key laga lo. Quick commands abhi bhi chalte hain.",
+      { tag: "Error", actionBtn: { label: "Retry download (~570 MB)", onClick: () => aiLoadModel() } });
   }
   aiRefreshModelCard();
 }
@@ -4576,12 +4689,22 @@ async function aiAutoCaptions() {
   aiSetMood("coding");
   const msg = aiAddMsg("assistant", "Whisper tiny load ho raha hai… (pehli baar ~45 MB download)", { tag: "Auto captions · Whisper tiny" });
   try {
+    const storage = await aiStorageCheck(45);
+    if (storage.low) {
+      const warn = $("#aiStorageWarn");
+      warn.textContent = aiStorageWarnText(storage, 45);
+      warn.hidden = false;
+    }
     const lib = await aiLoadLib();
     if (!ai.whisper) {
-      ai.whisper = await lib.pipeline("automatic-speech-recognition", AI_WHISPER_ID, {
-        device: "wasm", dtype: "q8",
-        progress_callback: aiProgressHandler(msg.body, null, "Whisper download")
-      });
+      // Same treatment as RexCoder Mini: WASM q8 first, one automatic
+      // retry on the other path (fp32), cache-quota retries without
+      // cache, heartbeat while it loads.
+      const ctx = aiLoadCtx(msg.body, null, "Whisper tiny load ho raha hai… (pehli baar ~45 MB download)");
+      const loaded = await aiLoadPipeline(lib, "automatic-speech-recognition", AI_WHISPER_ID,
+        [{ device: "wasm", dtype: "q8" }, { device: "wasm", dtype: "fp32" }], ctx, "Whisper download");
+      ai.whisper = loaded.pipe;
+      ai.whisperDevice = loaded.device + " " + loaded.dtype + (loaded.cacheDisabled ? " (bina cache)" : "");
     }
     msg.body.textContent = "“" + item.name + "” ki awaaz nikal raha hu…";
     const samples = await aiExtractAudio(item, offset, dur);
@@ -4610,8 +4733,15 @@ async function aiAutoCaptions() {
     aiShowChips(msg, [{ label: list.length + " captions added from “" + item.name + "”", ok: true }]);
     aiSetMood("happy", 2200);
   } catch (e) {
-    msg.body.textContent = "Auto captions fail ho gaya: " + (e && e.message ? e.message : e) +
-      "\nInternet check karke phir try karo. (Whisper model Hugging Face se aata hai: " + AI_WHISPER_ID + ")";
+    msg.body.textContent = "Auto captions fail ho gaya. Asli error:\n" + (e && e.message ? e.message : e) +
+      "\nInternet aur storage check karke Retry dabao. (Whisper model Hugging Face se aata hai: " + AI_WHISPER_ID + ")";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "btn btn-cyan btn-block";
+    retry.style.marginTop = "9px";
+    retry.textContent = "Retry auto captions";
+    retry.addEventListener("click", () => aiAutoCaptions());
+    msg.el.appendChild(retry);
     aiSetMood("idle");
   } finally {
     ai.busy = false;
