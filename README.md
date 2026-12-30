@@ -102,3 +102,8 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Made by [Anutosh Vikram](https://github.com/anutoshray209-hue) (RexOPDev).
 RexCut is an original project and is not affiliated with CapCut or ByteDance.
+
+## Changelog
+- v1.1 (2026-12-30): Rex AI real on-device editing assistant (RexCoder Mini),
+  Whisper auto captions.
+- v1.0 (2026-12-30): 66 effects, 1,295 stickers, 36 music loops, SFX, memes.
